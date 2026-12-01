@@ -172,8 +172,18 @@
     return T[base] ? base : 'en';
   }
   var LANG = pickLang();
+  var BOOKING_CONTACT = {
+    "zh-HK": {"e_bad_party_size": "出席人數超出服務上限。請調低人數，或重新載入預約頁。", "partyHint": "請選總人數，包括你自己同同行者。", "email": "電郵地址", "contactHint": "請填電話或電郵其中一項，店舖會用嚟聯絡今次預約。", "e_contact_required": "請填電話或電郵其中一項。", "e_email_invalid": "請輸入有效嘅電郵地址。"},
+    "zh-CN": {"e_bad_party_size": "出席人数超出服务上限。请减少人数或重新加载预约页面。", "partyHint": "请选择总人数，包括你和同行者。", "email": "电子邮箱", "contactHint": "请填写电话或邮箱其中一项，商家会用来联系本次预约。", "e_contact_required": "请填写电话或邮箱其中一项。", "e_email_invalid": "请输入有效的电子邮箱地址。"},
+    "en": {"e_bad_party_size": "This group exceeds the service limit. Choose fewer attendees or reload the booking page.", "partyHint": "Include yourself and everyone coming with you.", "email": "Email address", "contactHint": "Enter a phone number or email. The shop uses it to contact you about this booking.", "e_contact_required": "Enter a phone number or email address.", "e_email_invalid": "Enter a valid email address."},
+    "ja": {"e_bad_party_size": "人数がサービスの上限を超えています。人数を減らすか、予約ページを再読み込みしてください。", "partyHint": "ご本人と同行者全員を含めて選択してください。", "email": "メールアドレス", "contactHint": "電話番号またはメールアドレスのいずれかを入力してください。店舗が予約の連絡に使用します。", "e_contact_required": "電話番号かメールアドレスを入力してください。", "e_email_invalid": "有効なメールアドレスを入力してください。"},
+    "ko": {"e_bad_party_size": "참석 인원이 서비스 한도를 초과했습니다. 인원을 줄이거나 예약 페이지를 다시 불러오세요.", "partyHint": "본인과 동행하는 모든 사람을 포함해 주세요.", "email": "이메일 주소", "contactHint": "전화번호 또는 이메일을 입력해 주세요. 업체가 이 예약에 대해 연락할 때 사용합니다.", "e_contact_required": "전화번호나 이메일을 입력해 주세요.", "e_email_invalid": "올바른 이메일 주소를 입력해 주세요."},
+    "ms": {"e_bad_party_size": "Bilangan peserta melebihi had perkhidmatan. Kurangkan bilangan atau muat semula halaman tempahan.", "partyHint": "Kira diri anda dan semua orang yang datang bersama.", "email": "Alamat e-mel", "contactHint": "Masukkan nombor telefon atau e-mel. Kedai akan menggunakannya untuk urusan tempahan ini.", "e_contact_required": "Masukkan nombor telefon atau alamat e-mel.", "e_email_invalid": "Masukkan alamat e-mel yang sah."},
+    "th": {"e_bad_party_size": "จำนวนผู้เข้าร่วมเกินขีดจำกัดของบริการ โปรดลดจำนวนหรือโหลดหน้าการจองใหม่", "partyHint": "เลือกจำนวนรวมทั้งตัวคุณและทุกคนที่มาด้วย", "email": "อีเมล", "contactHint": "กรอกเบอร์โทรศัพท์หรืออีเมลอย่างใดอย่างหนึ่ง ร้านจะใช้ติดต่อเกี่ยวกับการจองครั้งนี้", "e_contact_required": "กรอกเบอร์โทรศัพท์หรืออีเมลอย่างใดอย่างหนึ่ง", "e_email_invalid": "กรอกอีเมลที่ถูกต้อง"},
+    "vi": {"e_bad_party_size": "Số người vượt giới hạn của dịch vụ. Hãy giảm số người hoặc tải lại trang đặt lịch.", "partyHint": "Tính cả bạn và mọi người đi cùng.", "email": "Địa chỉ email", "contactHint": "Nhập số điện thoại hoặc email. Cửa hàng sẽ dùng thông tin này để liên hệ về lịch hẹn.", "e_contact_required": "Vui lòng nhập số điện thoại hoặc địa chỉ email.", "e_email_invalid": "Vui lòng nhập địa chỉ email hợp lệ."},
+  };
   function t(key, vars) {
-    var s = (T[LANG] && T[LANG][key]) || T.en[key] || key;
+    var s = (BOOKING_CONTACT[LANG] || BOOKING_CONTACT.en)[key] || (T[LANG] && T[LANG][key]) || T.en[key] || key;
     if (vars) Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
     return s;
   }
@@ -255,7 +265,7 @@
   }
 
   // ── 狀態 ────────────────────────────────────────────────────────────────
-  var S = { shop: null, services: [], schedule: [], blocked: [], svc: null, duration: 0, date: null, slot: null, slots: null, party: 1, error: null, busy: false };
+  var S = { shop: null, services: [], schedule: [], blocked: [], svc: null, duration: 0, date: null, slot: null, slots: null, party: 1, slotRequest: 0, detailsDraft: {}, error: null, busy: false };
   var params = new URLSearchParams(location.search);
   var shopId = params.get('id');
   var manageToken = params.get('t');
@@ -318,7 +328,7 @@
         el('p', { class: 'meta', text: b.business_name }),
         el('dl', { class: 'summary', style: 'margin-top:16px' }, [
           el('dt', { text: t('when') }), el('dd', { text: when }),
-          b.party_size > 1 ? el('dt', { text: t('people') }) : null, b.party_size > 1 ? el('dd', { text: String(b.party_size) }) : null,
+          el('dt', { text: t('party') }), el('dd', { text: String(b.party_size ?? 1) }),
           b.business_address ? el('dt', { text: t('where') }) : null, b.business_address ? el('dd', { text: b.business_address }) : null,
           b.business_phone ? el('dt', { text: t('phone') }) : null, b.business_phone ? el('dd', {}, [el('a', { href: 'tel:' + b.business_phone, text: b.business_phone })]) : null
         ]),
@@ -381,21 +391,29 @@
 
   // keepError：落單被拒之後重新攞時段表嗰陣，要留住「點解被拒」嗰句。第一版喺呢度
   // 無條件清咗 error，結果客人撳完確認，個表格無聲無息消失，乜解釋都冇。
+  function partyLimit(svc) {
+    var seats = svc.max_capacity > 0 ? svc.max_capacity : 50;
+    var group = svc.max_party_size > 0 ? svc.max_party_size : 1;
+    return Math.max(1, Math.min(seats, group, 50));
+  }
+
   function loadSlots(keepError) {
     S.slots = null; S.slot = null; if (!keepError) S.error = null; render();
-    var tz = tzOf(), dateKey = S.date, svc = S.svc, duration = S.duration;
+    var tz = tzOf(), dateKey = S.date, svc = S.svc, duration = S.duration, party = S.party;
+    var request = ++S.slotRequest;
+    var buffer = Math.max(0, svc.buffer_minutes || 0) * 60000;
     var from = zonedToUtc(dateKey, '00:00', tz), to = zonedToUtc(addDays(dateKey, 1), '00:00', tz);
     var q = encodeURIComponent(shopId);
     Promise.all([
       // 重疊，唔係包含：跨午夜嘅單都要計。
-      rest('busy_slots?business_id=eq.' + q + '&start_time=lt.' + encodeURIComponent(to.toISOString()) + '&end_time=gt.' + encodeURIComponent(from.toISOString()) + '&select=start_time,end_time,service_id'),
+      rest('busy_slots?business_id=eq.' + q + '&start_time=lt.' + encodeURIComponent(new Date(to.getTime() + buffer).toISOString()) + '&end_time=gt.' +
+        encodeURIComponent(new Date(from.getTime() - buffer).toISOString()) + '&select=start_time,end_time,service_id,party_size'),
       rest('reserved_slot_times?business_id=eq.' + q + '&slot_date=eq.' + dateKey + '&select=start_time,end_time')
     ]).then(function (r) {
-      if (S.date !== dateKey || S.svc !== svc || S.duration !== duration) return;   // 期間揀咗第二日
-      var busy = r[0].map(function (b) { return { s: Date.parse(b.start_time), e: Date.parse(b.end_time), svc: b.service_id }; });
+      if (request !== S.slotRequest || S.date !== dateKey || S.svc !== svc || S.duration !== duration || S.party !== party) return;
+      var busy = r[0].map(function (b) { return { s: Date.parse(b.start_time), e: Date.parse(b.end_time), svc: b.service_id, people: b.party_size || 1 }; });
       var reserved = r[1].map(function (x) { return { s: String(x.start_time).slice(0, 5), e: String(x.end_time).slice(0, 5) }; });
       var step = svc.custom_duration ? (svc.slot_step_minutes || 15) : duration;
-      var buffer = Math.max(0, svc.buffer_minutes || 0) * 60000;
       var now = Date.now(), dow = weekdayOf(dateKey), out = [];
       if (!(duration > 0) || !(step > 0)) { S.slots = []; return render(); }
 
@@ -407,8 +425,8 @@
           // 同資料庫 trigger 一樣：第二個服務撞到就直接冇；同一個服務就計位，並且前後各佔住個緩衝。
           var hit = busy.filter(function (b) { var pad = b.svc === svc.id ? buffer : 0; return startMs < b.e + pad && endMs + pad > b.s; });
           if (hit.some(function (b) { return b.svc !== svc.id; })) continue;
-          var taken = hit.filter(function (b) { return b.svc === svc.id; }).length;
-          if (svc.max_capacity != null && svc.max_capacity > 0 && taken >= svc.max_capacity) continue;
+          var taken = hit.reduce(function (total, b) { return total + b.people; }, 0);
+          if (svc.max_capacity > 0 && taken + party > svc.max_capacity) continue;
           if (reserved.some(function (x) { return label < x.e && endLabel > x.s; })) continue;
           // 網頁單一律要店主確認（migration 064），同個服務有冇開即時確認無關 —— 照實講，
           // 唔好寫「即時確認」然後畀張待確認嘅單人。
@@ -416,14 +434,26 @@
         }
       });
       S.slots = out; render();
-    }).catch(function () { S.slots = []; S.error = t('loadFail'); render(); });
+    }).catch(function () {
+      if (request !== S.slotRequest) return;
+      S.slots = []; S.error = t('loadFail'); render();
+    });
   }
 
   function submit(form) {
     if (S.busy || !S.slot) return;
-    var name = form.name.value.trim(), phone = form.phone.value.trim();
+    if (!Number.isInteger(S.party) || S.party < 1 || S.party > partyLimit(S.svc)) {
+      S.error = t('e_bad_party_size'); return render();
+    }
+    var name = form.name.value.trim(), phone = form.phone.value.trim(), email = form.email.value.trim();
     if (!name) { S.error = t('e_name_required'); return render(); }
-    if (!/^[+()\-\s\d]{6,24}$/.test(phone)) { S.error = t('e_phone_required'); return render(); }
+    if (!phone && !email) { S.error = t('e_contact_required'); return render(); }
+    if (phone && (!/^\+?[0-9(). -]{6,24}$/.test(phone) || !/^\d{6,15}$/.test(phone.replace(/\D/g, '')))) {
+      S.error = t('e_phone_required'); return render();
+    }
+    if (email && (email.length > 254 || !/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email))) {
+      S.error = t('e_email_invalid'); return render();
+    }
     store('by_name', name); store('by_phone', phone);
 
     // token 喺送出之前生成同存低。網絡斷咗再撳一次會帶住同一個 token，
@@ -441,11 +471,13 @@
     fn({
       action: 'create', token: token, serviceId: S.svc.id,
       start: new Date(slot.startMs).toISOString(), end: new Date(slot.endMs).toISOString(),
-      name: name, phone: phone, partySize: S.party, notes: form.notes.value.trim() || null
+      name: name, phone: phone || null, email: email || null, partySize: S.party, notes: form.notes.value.trim() || null
     }).then(function (r) {
       S.busy = false;
       if (r.http === 200) return done(token, r.status, slot);
-      S.error = t('e_' + (r.code || 'failed'));
+      var errorKey = 'e_' + (r.code || 'failed');
+      S.error = t(errorKey);
+      if (S.error === errorKey) S.error = t('e_failed');
       try { sessionStorage.removeItem(key); } catch (e) {}
       // 個位冇咗：攞過個新嘅時段表，唔好畀人再撳同一格。
       if (/slot_|booking_conflict|booking_past/.test(r.code || '')) return loadSlots(true);
@@ -473,6 +505,7 @@
         el('dl', { class: 'summary' }, [
           el('dt', { text: t('where') }), el('dd', { text: S.shop.name }),
           el('dt', { text: t('service') }), el('dd', { text: S.svc.name }),
+          el('dt', { text: t('party') }), el('dd', { text: String(S.party) }),
           el('dt', { text: t('when') }), el('dd', { text: fmtDate(S.date, tz, { weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' + slot.start + ' – ' + slot.end })
         ])
       ]),
@@ -500,7 +533,7 @@
 
     var svcCard = el('div', { class: 'card' }, [el('h2', { text: t('pickService') })].concat(S.services.map(function (s) {
       var len = s.custom_duration && s.min_duration_minutes ? s.min_duration_minutes + '–' + s.max_duration_minutes : s.duration_minutes;
-      return el('button', { class: 'svc', type: 'button', 'aria-pressed': String(svc === s), onclick: function () { chooseService(s); } }, [
+      return el('button', { class: 'svc', type: 'button', 'aria-pressed': String(svc === s), disabled: S.busy, onclick: function () { chooseService(s); } }, [
         el('span', {}, [el('b', { text: s.name }), el('small', { text: len + ' ' + t('min') })]),
         el('span', { class: 'price', text: fmtPrice(s, cur) })
       ]);
@@ -511,11 +544,26 @@
     if (svc) {
       var choices = durationChoices(svc);
       if (choices) {
-        var sel = el('select', { id: 'dur', onchange: function () { S.duration = Number(sel.value); if (S.date) loadSlots(); } }, choices.map(function (v) {
+        var sel = el('select', { id: 'dur', disabled: S.busy, onchange: function () { S.duration = Number(sel.value); if (S.date) loadSlots(); } }, choices.map(function (v) {
           return el('option', { value: v, selected: v === S.duration, text: v + ' ' + t('min') });
         }));
         kids.push(el('div', { class: 'card' }, [el('h2', { text: t('duration') }), sel]));
       }
+
+      var options = Array.from({ length: partyLimit(svc) }, function (_, i) {
+        return el('option', { value: i + 1, selected: S.party === i + 1, text: String(i + 1) });
+      });
+      kids.push(el('div', { class: 'card' }, [
+        el('label', { for: 'party-size', text: t('party') }),
+        el('select', { id: 'party-size', name: 'partySize', required: true, disabled: S.busy,
+          'aria-describedby': 'party-size-help',
+          onchange: function (event) {
+            S.party = Number(event.target.value);
+            if (S.date) loadSlots();
+          }
+        }, options),
+        el('p', { id: 'party-size-help', class: 'note', text: t('partyHint') })
+      ]));
 
       var today = zonedDateKey(new Date(), tz), days = [];
       for (var i = 0; i < DAYS_AHEAD; i++) days.push(addDays(today, i));
@@ -523,7 +571,7 @@
         el('h2', { text: t('pickDate') }),
         el('div', { class: 'days' }, days.map(function (d) {
           var open = dayOpen(d);
-          return el('button', { class: 'day', type: 'button', disabled: !open, 'aria-pressed': String(S.date === d),
+          return el('button', { class: 'day', type: 'button', disabled: !open || S.busy, 'aria-pressed': String(S.date === d),
             'aria-label': fmtDate(d, tz, { weekday: 'long', month: 'long', day: 'numeric' }) + (open ? '' : ' — ' + t('closedDay')),
             onclick: function () { S.date = d; loadSlots(); } }, [
             el('small', { text: fmtDate(d, tz, { weekday: 'short' }) }),
@@ -540,7 +588,7 @@
       if (S.slots === null) body = el('div', { class: 'spinner', role: 'status' });
       else if (!S.slots.length) body = el('p', { class: 'meta', text: t('noSlots') });
       else body = el('div', { class: 'slots' }, S.slots.map(function (sl) {
-        return el('button', { class: 'slot', type: 'button', 'aria-pressed': String(S.slot === sl), onclick: function () { S.slot = sl; S.error = null; render(); setTimeout(function () { var f = document.getElementById('details'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); } }, [
+        return el('button', { class: 'slot', type: 'button', disabled: S.busy, 'aria-pressed': String(S.slot === sl), onclick: function () { S.slot = sl; S.error = null; render(); setTimeout(function () { var f = document.getElementById('details'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); } }, [
           sl.start, el('small', { text: sl.needs ? t('needsConfirm') : t('instant') })
         ]);
       }));
@@ -550,22 +598,21 @@
     }
 
     if (svc && S.slot) {
-      var maxParty = svc.max_party_size && svc.max_party_size > 1 ? svc.max_party_size : 1;
-      var out = el('output', { text: String(S.party) });
       var form = el('form', { id: 'details', class: 'card', novalidate: true, onsubmit: function (e) { e.preventDefault(); submit(form); } }, [
         el('h2', { text: t('yourDetails') }),
         el('label', { for: 'name', text: t('name') }), el('input', { id: 'name', name: 'name', autocomplete: 'name', maxlength: 80, required: true, value: store('by_name') || '' }),
-        el('label', { for: 'phone', text: t('phone') }), el('input', { id: 'phone', name: 'phone', type: 'tel', inputmode: 'tel', autocomplete: 'tel', maxlength: 24, required: true, value: store('by_phone') || '' }),
-        maxParty > 1 ? el('label', { text: t('party') }) : null,
-        maxParty > 1 ? el('div', { class: 'stepper' }, [
-          el('button', { type: 'button', 'aria-label': '−', text: '−', onclick: function () { S.party = Math.max(1, S.party - 1); out.textContent = String(S.party); } }),
-          out,
-          el('button', { type: 'button', 'aria-label': '+', text: '+', onclick: function () { S.party = Math.min(maxParty, S.party + 1); out.textContent = String(S.party); } })
-        ]) : null,
+        el('p', { id: 'booking-contact-help', class: 'note', text: t('contactHint') }),
+        el('label', { for: 'phone', text: t('phone') }),
+        el('input', { id: 'phone', name: 'phone', type: 'tel', inputmode: 'tel', autocomplete: 'tel',
+          maxlength: 24, 'aria-describedby': 'booking-contact-help', value: store('by_phone') || '' }),
+        el('label', { for: 'email', text: t('email') }),
+        el('input', { id: 'email', name: 'email', type: 'email', inputmode: 'email', autocomplete: 'email',
+          maxlength: 254, 'aria-describedby': 'booking-contact-help' }),
         el('label', { for: 'notes', text: t('notes') }), el('textarea', { id: 'notes', name: 'notes', maxlength: 500 }),
         S.error ? el('div', { class: 'banner err', role: 'alert', style: 'margin:14px 0 0', text: S.error }) : null,
         el('dl', { class: 'summary', style: 'margin:16px 0' }, [
           el('dt', { text: t('service') }), el('dd', { text: svc.name + ' · ' + fmtPrice(svc, cur) }),
+          el('dt', { text: t('party') }), el('dd', { text: String(S.party) }),
           el('dt', { text: t('when') }), el('dd', { text: fmtDate(S.date, tz, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + S.slot.start + ' – ' + S.slot.end })
         ]),
         el('button', { class: 'btn', type: 'submit', disabled: S.busy, text: S.busy ? t('booking') : t('book') }),
@@ -578,7 +625,11 @@
 
     kids.push(appLinks());
     // 重畫會清走輸入緊嘅字；保住佢。
-    var keep = {}; ['name', 'phone', 'notes'].forEach(function (k) { var n = document.getElementById(k); if (n) keep[k] = n.value; });
+    var keep = S.detailsDraft;
+    ['name', 'phone', 'email', 'notes'].forEach(function (k) {
+      var n = document.getElementById(k);
+      if (n) keep[k] = n.value;
+    });
     var y = window.scrollY;
     app.replaceChildren.apply(app, kids.filter(Boolean));
     Object.keys(keep).forEach(function (k) { var n = document.getElementById(k); if (n && keep[k]) n.value = keep[k]; });
