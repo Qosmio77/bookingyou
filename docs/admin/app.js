@@ -4,8 +4,8 @@ import {esc,fmtDate,showError,loading} from './ui.mjs'
 import {renderAccounts,renderAccount,resetAccounts} from './accounts.mjs'
 import {renderBusinesses,renderBusiness,renderBookings,renderComplaints,renderReviews,resetLists} from './lists.mjs'
 import {renderRegionMap,wireRegionMap} from './region-map.mjs'
-import {startWorldClock} from './world-clock.mjs'
-import {bookingOutcomeChart,bookingPeriodChart,merchantBookingChart} from './dashboard-charts.mjs'
+import {startWorldClock} from './world-clock.mjs?v=2'
+import {bookingOutcomeChart,bookingPeriodChart,merchantBookingChart} from './dashboard-charts.mjs?v=2'
 const SUPABASE_URL = 'https://gzwebxflrltxaglrukde.supabase.co'
 const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6d2VieGZscmx0eGFnbHJ1a2RlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMjA2MDcsImV4cCI6MjA5Njc5NjYwN30.BJoQTqVDw3NAEW_LC0DxhWDgQDHOv-7Str6B6sHDVoU'
 const SENTRY_URL = 'https://sentry.io'   // v1: plain link out
@@ -73,9 +73,7 @@ document.querySelectorAll('#mainNav button').forEach(b=>b.onclick=()=>route(b.da
 // 一個 RPC 交齊四段：生意健康度、增長漏斗、商戶成效、營運異常。
 // 分開四次攞會攞到四個唔同時刻嘅同一個資料庫。
 let dashDays = 30
-let bookingTab = 'trend'
 let merchTab = 'bookings'
-let geoTab = 'geo'
 
 // 兩個字母嘅代碼直接砌到國旗，唔使查表 —— 將來多咗個國家都自動有旗。
 // 中文名要查表，查唔到就照出代碼：出個代碼好過亂改個名。
@@ -115,13 +113,14 @@ function delta(cur, prev, { pt = false, upGood = true, days = 30 } = {}) {
 
 function gmvText(gmv) {
   if (!gmv || !gmv.length) return '0'
-  return gmv.map(g => `${esc(g.currency)} ${compact(g.amount)}`).join(' · ')
+  return `<span class="gmv-units">${gmv.map(g => `<span>${esc(g.currency)} ${compact(g.amount)}</span>`).join(' ')}</span>`
 }
 
 /** 每日堆疊柱：完成 / 取消 / 其餘。空白日都畫，唔畫個形就係假嘅。 */
 function dailyChart(series) {
   if (!series.length) return '<div class="block-err">呢段時間冇預約</div>'
-  const max = Math.max(...series.map(d => d.created), 1)
+  const peak = Math.max(...series.map(d => d.created), 0)
+  const max = Math.max(peak, 1)
   const w = 100 / series.length
   const bars = series.map((d, i) => {
     const x = i * w, h = (d.created / max) * 88
@@ -134,29 +133,26 @@ function dailyChart(series) {
     return seg(cx, 'b-cancel') + seg(done, 'b-done') + seg(rest, 'b-other')
   }).join('')
   const first = series[0].day.slice(5, 10), last = series[series.length - 1].day.slice(5, 10)
-  return `<svg class="chart" viewBox="0 0 100 100" preserveAspectRatio="none">
+  return `<svg class="chart" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="每日預約趨勢，單日最高 ${nf(peak)} 宗">
       <line x1="0" y1="92" x2="100" y2="92" class="axis"/>${bars}</svg>
-    <div class="chart-x"><span>${first}</span><span>高峰 ${max}</span><span>${last}</span></div>
-    <div class="legend"><i class="b-done"></i>完成 <i class="b-cancel"></i>取消 <i class="b-other"></i>其他</div>`
+    <div class="chart-x"><span>${first}</span><span>高峰 ${nf(peak)}</span><span>${last}</span></div>
+    <div class="legend"><span><i class="b-done"></i>完成</span><span><i class="b-cancel"></i>取消</span><span><i class="b-other"></i>其他</span></div>`
 }
 
 /** 漏斗：每級闊度按第一級計，跌幅寫喺級與級之間。 */
 function funnelHtml(f) {
   const steps = [['註冊用戶', f.signups], ['開咗商戶', f.became_merchant],
                  ['出咗服務', f.published_service], ['收到預約', f.got_booking]]
-  const top = Math.max(steps[0][1], 1)
-  // 每級一行：名／條／數。條打橫擺（唔係一級一大舊）先夠位一版過睇晒四級同三個流失。
-  return steps.map(([label, v], i) => {
-    const prev = i ? steps[i - 1][1] : null
-    const drop = prev ? (prev - v) : 0
-    const dropPct = prev && prev > 0 ? Math.round((drop / prev) * 100) : 0
-    return `${i ? `<div class="funnel-drop">↓ 流失 ${nf(drop)}（${dropPct}%）</div>` : ''}
-      <div class="funnel-step">
-        <span class="funnel-name">${esc(label)}</span>
-        <span class="funnel-track"><span class="funnel-bar" style="width:${Math.max((v / top) * 100, 2)}%"></span></span>
-        <b class="funnel-val">${nf(v)}</b>
-      </div>`
-  }).join('')
+  const top = Math.max(f.signups ?? 0, 1)
+  return `<table class="funnel-table"><thead><tr><th scope="col">階段</th>
+    <th scope="col">累計</th><th scope="col">較上一步流失</th></tr></thead><tbody>${steps.map(([label, value], index) => {
+    const previous = index ? steps[index - 1][1] : null
+    const loss = previous > 0 && value != null ? previous - value : null
+    const share = value == null ? 0 : Math.max(0, Math.min(100, value / top * 100))
+    return `<tr><th scope="row">${esc(label)}<span class="funnel-track" aria-hidden="true">
+      <i class="funnel-bar" style="width:${share}%"></i></span></th><td>${nf(value)}</td>
+      <td>${loss == null ? '—' : nf(loss) + '（' + Math.round(100 * loss / previous) + '%）'}</td></tr>`
+  }).join('')}</tbody></table>`
 }
 
 /** 分頁掣。所有分頁嘅內容都已經喺 DOM 度，撳掣淨係開關 hidden：
@@ -222,9 +218,11 @@ async function renderOverview(c, ctx) {
     ['預約商戶錯配', a.booking_biz_mismatch, 'bad'], ['已完成但喺未來', a.completed_in_future, 'bad'],
     ['停用舖仲有待確認', a.inactive_with_pending, 'bad'],
   ]
-  const anomBad = ANOM.filter(([, v]) => v > 0).length
+  const anomBad = ANOM.filter(([, value]) => value > 0).length
+  const anomalySummary = anomBad ? `${anomBad} 項需留意`
+    : ANOM.every(([, value]) => value != null) ? '全部為零' : '部分數據未提供'
 
-  // 三個榜疊落去就一定要拉，所以改做分頁。三個都即場整定，撳掣淨係開關 hidden，唔會再打一次 RPC。
+  // The same merchant rows power both the table and its optional chart.
   const merchantRanking = merchantBookingChart(m.top_by_bookings)
   const merchantTable = tableHtml([
     { h: '商戶', f: r => esc(r.name) },
@@ -235,7 +233,7 @@ async function renderOverview(c, ctx) {
   ], m.top_by_bookings, '呢段時間冇任何商戶收到預約')
   const MERCH = [
     ['bookings', '預約最多', merchantRanking
-      ? `${merchantRanking}<details class="analytics-details"><summary>查看商戶明細</summary>${merchantTable}</details>`
+      ? `${merchantTable}<details class="analytics-details"><summary>查看預約排行圖</summary>${merchantRanking}</details>`
       : merchantTable],
     ['rating', '評分最高', tableHtml([
       { h: '商戶', f: r => esc(r.name) },
@@ -243,7 +241,6 @@ async function renderOverview(c, ctx) {
       { h: '評價數', num: 1, f: r => nf(r.reviews) },
     ], m.top_by_rating, '未有商戶夠 3 個評價')],
     ['never', `從來冇人約 ${nf(m.never_booked)}`,
-      `<div class="pane-note">由開舖到收到第一單，中位數 ${m.median_days_to_first_booking ?? '—'} 日</div>` +
       tableHtml([
         { h: '商戶', f: r => esc(r.name) },
         { h: '地區', f: r => esc(r.country ?? '—') },
@@ -256,8 +253,8 @@ async function renderOverview(c, ctx) {
   // 漏斗個標題講結論：邊一步流失得最緊要，而唔係「增長漏斗」四隻字重複一次。
   const FSTEP = [['註冊', f.signups], ['開舖', f.became_merchant],
                  ['上架', f.published_service], ['收單', f.got_booking]]
-  let worstStep = '由開站至今'
-  let worst = -1
+  let worstStep = ''
+  let worst = 0
   for (let i = 1; i < FSTEP.length; i++) {
     const prev = FSTEP[i - 1][1]
     const r = prev > 0 ? (prev - FSTEP[i][1]) / prev : 0
@@ -269,45 +266,51 @@ async function renderOverview(c, ctx) {
     <div class="dgrid">
       <div class="dbar">
         ${[7, 30, 90].map(d =>
-          `<button class="${d === dashDays ? 'active' : ''}" data-d="${d}">${d} 日</button>`).join('')}
+          `<button type="button" aria-pressed="${d === dashDays}" class="${d === dashDays ? 'active' : ''}" data-d="${d}">${d} 日</button>`).join('')}
         <span class="stamp">最近 ${W} 日 · 更新於 ${fmtDT(data.generated_at)}</span>
       </div>
 
       <div class="kpis">${KPI.map(([l, v, alert, sm, dlt]) =>
         `<div class="kpi${alert ? ' alert' : ''}">
-           <div class="num${sm ? ' sm' : ''}">${v}</div>
-           <div class="lbl"><span>${esc(l)}</span>${dlt ?? ''}</div></div>`).join('')}
+           <div class="lbl">${esc(l)}</div><div class="num${sm ? ' sm' : ''}">${v}</div>
+           ${dlt ?? ''}</div>`).join('')}
       </div>
 
       <section class="pane pa-chart">
-        <div class="pane-hd"><h2>預約分析</h2>
-          <div class="pane-tabs">
-            ${[['trend','每日趨勢'],['outcomes','結果比例'],['period','期間對比']].map(([key, label]) =>
-              `<button type="button" class="${key === bookingTab ? 'active' : ''}" aria-pressed="${key === bookingTab}" data-bt="${key}">${label}</button>`).join('')}
-          </div>
+        <div class="pane-hd"><h2>預約分析</h2><span class="pane-sub">最近 ${W} 日</span></div>
+        <div class="pane-bd booking-breakdown">
+          <div class="trend"><h3>每日趨勢</h3>${dailyChart(h.series)}</div>
+          <div class="outcomes"><h3>預約結果</h3>${bookingOutcomeChart(h)}</div>
         </div>
-        <div class="pane-bd bt-trend${bookingTab === 'trend' ? '' : ' hidden'}">
-          <p class="analytics-note">${W} 日 ${nf(h.created)} 單，${nf(h.completed)} 完成 · ${nf(h.cancelled)} 取消</p>
-          ${dailyChart(h.series)}
-        </div>
-        <div class="pane-bd bt-outcomes${bookingTab === 'outcomes' ? '' : ' hidden'}">${bookingOutcomeChart(h)}</div>
-        <div class="pane-bd bt-period${bookingTab === 'period' ? '' : ' hidden'}">${bookingPeriodChart(h, W)}</div>
+      </section>
+
+      <section class="pane pa-period">
+        <div class="pane-hd"><h2>期間對比</h2><span class="pane-sub">每期 ${W} 日</span></div>
+        <div class="pane-bd">${bookingPeriodChart(h, W)}</div>
       </section>
 
       <section class="pane pa-funnel">
-        <div class="pane-hd">
-          <h2 class="gt-funnel${geoTab === 'funnel' ? '' : ' hidden'}">增長</h2>
-          <h2 class="gt-geo${geoTab === 'geo' ? '' : ' hidden'}">全球用戶分佈</h2>
-          <span class="pane-sub gt-funnel${geoTab === 'funnel' ? '' : ' hidden'}">${worstStep}</span>
-          <div class="pane-tabs">
-            <button class="${geoTab === 'funnel' ? 'active' : ''}" data-gt="funnel">漏斗</button>
-            <button class="${geoTab === 'geo' ? 'active' : ''}" data-gt="geo">地圖</button>
-          </div></div>
-        <div class="pane-bd gt-funnel${geoTab === 'funnel' ? '' : ' hidden'}">${funnelHtml(f)}
-          <div class="funnel-note">最近 ${W} 日新註冊 ${nf(f.recent.signups)} 人，
-            其中 ${nf(f.recent.became_merchant)} 開咗舖、${nf(f.recent.got_booking)} 收到過預約</div>
+        <div class="pane-hd"><h2>增長漏斗</h2><span class="pane-sub">開站至今</span></div>
+        <div class="pane-bd">${funnelHtml(f)}
+          ${worstStep ? `<p class="funnel-note">${worstStep}</p>` : ''}
+          <p class="recent-funnel">近 ${W} 日註冊 ${nf(f.recent.signups)} 人 · 開舖 ${nf(f.recent.became_merchant)} · 收單 ${nf(f.recent.got_booking)}</p>
         </div>
-        <div class="pane-bd p0 gt-geo${geoTab === 'geo' ? '' : ' hidden'}">
+      </section>
+
+      <section class="pane pa-merch">
+        <div class="pane-hd"><h2>商戶成效</h2></div>
+        <div class="merchant-controls">
+          <div class="pane-tabs" role="group" aria-label="商戶排行榜">${MERCH.map(([k, label]) =>
+            `<button type="button" aria-pressed="${k === merchTab}" class="${k === merchTab ? 'active' : ''}" data-mt="${k}">${esc(label)}</button>`).join('')}</div>
+        </div>
+        ${MERCH.map(([k, , body]) =>
+          `<div class="pane-bd mt-${k}${k === merchTab ? '' : ' hidden'}">${body}</div>`).join('')}
+        <p class="merchant-note">首單中位數 ${nf(m.median_days_to_first_booking)} 日</p>
+      </section>
+
+      <section class="pane pa-geo">
+        <div class="pane-hd"><h2>全球用戶分佈</h2></div>
+        <div class="pane-bd p0">
           ${renderRegionMap(G, countryName)}
           <details class="region-map-details"><summary>查看各地區明細</summary>
           <div class="pane-note">「居民」＝註冊時自己揀嘅所在地區，2026-08-31 之後開嘅戶口先有，之前嗰批係空白。「約過」＝喺當地約過嘢嘅唯一人數 —— 一個人約兩個地方兩邊都計，所以加埋唔等於用戶總數。兩個數答緊唔同問題，冇一個可以代替另一個。</div>
@@ -325,27 +328,17 @@ async function renderOverview(c, ctx) {
 
       <section class="pane pa-anom">
         <div class="pane-hd"><h2>營運異常</h2>
-          <span class="pane-sub">${anomBad ? `${anomBad} 項唔係零` : '全部係零 🎉'}</span></div>
+          <span class="pane-sub${anomBad ? ' has-alerts' : ''}">${anomalySummary}</span></div>
         <div class="pane-bd anom">${ANOM.map(([l, v, k]) =>
           `<div class="anom-row ${v ? k : ''}"><span>${esc(l)}</span><b>${nf(v)}</b></div>`).join('')}
         </div>
       </section>
 
-      <section class="pane pa-merch">
-        <div class="pane-hd"><h2>商戶成效</h2>
-          <div class="pane-tabs">${MERCH.map(([k, label]) =>
-            `<button class="${k === merchTab ? 'active' : ''}" data-mt="${k}">${esc(label)}</button>`).join('')}
-          </div></div>
-        ${MERCH.map(([k, , body]) =>
-          `<div class="pane-bd mt-${k}${k === merchTab ? '' : ' hidden'}">${body}</div>`).join('')}
-      </section>
     </div>`
 
   c.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
     dashDays = Number(b.dataset.d); route('overview')
   })
   wireTabs(c, 'mt', MERCH.map(([k]) => k), (k) => { merchTab = k })
-  wireTabs(c, 'gt', ['funnel', 'geo'], (k) => { geoTab = k })
-  wireTabs(c, 'bt', ['trend', 'outcomes', 'period'], (k) => { bookingTab = k })
   wireRegionMap(c)
 }

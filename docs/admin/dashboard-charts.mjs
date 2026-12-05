@@ -53,20 +53,19 @@ export function bookingPeriodChart(health, days) {
     ['新預約', 'created', ' 單'],
     ['完成率', 'completion_rate', '%'],
     ['取消率', 'cancel_rate', '%'],
+    ['有預約商戶', 'businesses_with_bookings', ' 間'],
+    ['每間平均單數', 'avg_bookings_per_trading_business', ' 單'],
   ]
-  return `<p class="analytics-note">最近 ${number.format(days)} 日，同再之前 ${number.format(days)} 日比較</p>
-    <div class="period-charts">${metrics.map(([label, key, unit]) => {
+  return `<table class="period-table" aria-label="最近 ${number.format(days)} 日與之前同長期間比較">
+    <thead><tr><th scope="col">指標</th><th scope="col">今期</th><th scope="col">上期</th></tr></thead>
+    <tbody>${metrics.map(([label, key, unit]) => {
       const values = [amount(health[key]), amount(previous[key])]
       const max = unit === '%' ? 100 : Math.max(...values, 1)
-      return `<section class="period-metric"><h3>${label}</h3>
-        ${values.map((value, index) => {
-          const width = value === null ? 0 : Math.min(100, 100 * value / max)
-          return `<div class="period-row"><span>${index ? '上期' : '今期'}</span>
-            <span class="analytics-track" aria-hidden="true"><i class="${index ? 'period-prior' : ''}" style="width:${width}%"></i></span>
-            <b>${value === null ? '—' : number.format(value) + unit}</b></div>`
-        }).join('')}
-      </section>`
-    }).join('')}</div>`
+      return `<tr><th scope="row">${label}</th>${values.map((value, index) =>
+        `<td>${value === null ? '—' : number.format(value) + unit}<span class="analytics-track" aria-hidden="true">
+          <i class="${index ? 'period-prior' : ''}" style="width:${value === null ? 0 : Math.min(100, 100 * value / max)}%"></i>
+        </span></td>`).join('')}</tr>`
+    }).join('')}</tbody></table>`
 }
 
 export function merchantBookingChart(rows) {
