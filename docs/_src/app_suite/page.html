@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="$lang" data-pos-media="$pos_media">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="$canonical">
+  $alternate
+  <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
+  <link rel="stylesheet" href="/apps/suite.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BookingYou">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:image" content="$social_image">
+  <script src="/apps/suite.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="suite-brand" href="$home" aria-label="BookingYou">
+        <img src="/apps/assets/bookingyou-icon.png" alt="" width="38" height="38">
+        <span>Booking<strong>You</strong></span>
+      </a>
+      <nav class="primary-nav" aria-label="$menu">$nav_links</nav>
+      <div class="head-actions">
+        <nav class="segments locale" aria-label="$language">$language_links</nav>
+        <details class="locale-menu">
+          <summary aria-label="$language · $locale_current"><b aria-hidden="true"></b></summary>
+          <nav aria-label="$language">$all_language_links</nav>
+        </details>
+        <details class="mobile-menu">
+          <summary aria-label="$menu"><span aria-hidden="true"></span></summary>
+          <nav aria-label="$menu">$nav_links</nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>$hero_title</h1>
+          <p>$intro</p>
+          <button type="button" class="demo-button" data-video-open><span class="play" aria-hidden="true"></span>$demo <small>$video_time</small></button>
+        </div>
+        <div class="workbench" id="preview" data-preview>
+          <div class="workbench-head">
+            <div class="segments app-tabs" role="group" aria-label="$preview_label">
+              <button type="button" data-app="bookingyou" aria-pressed="false">BookingYou</button>
+              <button type="button" data-app="pos" aria-pressed="true">BOOKING-POS</button>
+            </div>
+            <div class="segments device-tabs" role="group" aria-label="$device_label" data-device-options>
+              <button type="button" data-device="ipad" aria-pressed="true">iPad</button>
+              <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
+            </div>
+          </div>
+          <div class="showroom" data-app-view="pos">
+            <div class="hardware-pair" data-selected-device="ipad">
+              $device_images
+            </div>
+            <div class="scene-tabs" role="group" aria-label="$scene_label">$scene_tabs_html</div>
+          </div>
+          <div class="showroom book-showroom" data-app-view="bookingyou" hidden>
+            $booking_preview_images
+          </div>
+          <p class="frame-note" data-preview-note aria-live="polite">
+            <span data-note-app="pos">$pos_note</span>
+            <span data-note-app="bookingyou" hidden>$booking_note</span>
+            <span data-note-error hidden>$image_error</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products wrap" id="products">
+      <header class="section-head">
+        <h2>$products_title</h2>
+        <p>$products_intro</p>
+      </header>
+      <div class="pair">
+        <article class="app-intro appointment" id="bookingyou">
+          <header><img src="/apps/assets/bookingyou-icon.png" alt="" width="54" height="54"><h3>$booking_title</h3></header>
+          <p>$booking_intro</p>
+          <ul>$booking_facts_html</ul>
+          <a class="inline-link" href="$home">$booking_cta <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="app-intro register">
+          <header><img src="/apps/assets/app-icon-1024.png" alt="" width="54" height="54"><h3>$pos_title</h3></header>
+          <p>$pos_intro</p>
+          <ul>$pos_facts_html</ul>
+          <a class="inline-link" href="#booking-pos">$pos_cta <span aria-hidden="true">↓</span></a>
+        </article>
+      </div>
+      <div class="workflow">
+        <h3>$workflow_title</h3>
+        <ol>$workflow_html</ol>
+      </div>
+    </section>
+
+    <div class="pos-story" id="booking-pos">
+      <section class="section pos-lead">
+        <div class="wrap">
+          <header class="section-head">
+            <h2>$pos_heading</h2>
+            <p>$pos_lead</p>
+          </header>
+          <article class="pnl-showcase">
+            <div class="pnl-copy">
+              <h3>$pnl_title</h3>
+              <p>$pnl_intro</p>
+              <a class="inline-link" href="#preview" data-jump-scene="forecast">$preview_cta <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="pnl-screen" href="#preview" data-jump-scene="pnl">$pnl_image</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="download">
+        <header class="section-head">
+          <h2>$mobile_plan</h2>
+        </header>
+        <div class="platform-grid">$platforms_html</div>
+      </section>
+
+      <section class="section modules" id="features">
+        <div class="wrap">
+          <header class="section-head">
+            <h2>$modules_title</h2>
+            <p>$modules_intro</p>
+          </header>
+          <div class="module-grid">$modules_html</div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="industries">
+        <header class="section-head">
+          <h2>$industry_title</h2>
+          <p>$industry_intro</p>
+        </header>
+        <div class="industry-picker">
+          <div class="industry-controls" role="group" aria-label="$industry_title">$industry_controls</div>
+          <div class="industry-panels" aria-live="polite">$industry_panels</div>
+        </div>
+      </section>
+
+      <section class="section data-section" id="data">
+        <div class="wrap data-grid">
+          <div class="section-head">
+            <h2>$privacy_title</h2>
+            <p>$privacy_body</p>
+            <a href="$privacy_url" class="inline-link">$privacy <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="language-list">
+            <h3>$languages_title</h3>
+            <ul>$languages_html</ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap price-section" id="pricing">
+        <header class="section-head">
+          <h2>$pricing_title</h2>
+        </header>
+        <div class="mobile-price-head">
+          <div><h3>$mobile_plan</h3><p>$mobile_trial</p></div>
+          <div class="segments billing" role="group" aria-label="$billing">
+            <button type="button" data-billing="month" aria-pressed="true">$monthly</button>
+            <button type="button" data-billing="year" aria-pressed="false">$annual</button>
+          </div>
+        </div>
+        <div class="plans" aria-live="polite">$plans_html</div>
+        <p class="price-note">$price_note</p>
+      </section>
+
+      <aside class="wrap roadmap">
+        <div class="roadmap-inner">
+          <div><h2>$roadmap_title</h2><p class="roadmap-status">$roadmap</p><p>$roadmap_body</p></div>
+        </div>
+      </aside>
+
+      <section class="section wrap faq" id="faq">
+        <header class="section-head"><h2>$faq</h2><a class="inline-link" href="$legal_url">$support <span aria-hidden="true">↗</span></a></header>
+        <div class="faq-list">$faq_html</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="$home"><img src="/apps/assets/bookingyou-icon.png" alt="" width="30" height="30"><img src="/apps/assets/app-icon-1024.png" alt="" width="30" height="30"><span>$series</span></a>
+        <p>© 2026 booking-POS</p>
+      </div>
+      <nav aria-label="$support"><a href="$home">$back</a><a href="$legal_url">$support</a><a href="$privacy_url">$privacy</a><a href="$terms_url">$terms</a><a href="mailto:ky@live.hk">ky@live.hk</a></nav>
+    </div>
+  </footer>
+
+  <dialog id="video-dialog" class="media-dialog" aria-labelledby="video-heading">
+    <div class="dialog-head"><div><h2 id="video-heading">$video_title</h2></div><button class="close-dialog" type="button" data-dialog-close aria-label="$close">×</button></div>
+    <video controls playsinline preload="none" width="998" height="1930" data-demo-video title="$video_title">
+      <source src="/apps/assets/$video_file" type="video/mp4">
+      <a href="/apps/assets/$video_file">$demo</a>
+    </video>
+  </dialog>
+  <dialog id="image-dialog" class="media-dialog image-dialog" aria-labelledby="image-heading">
+    <div class="dialog-head"><h2 id="image-heading">$zoom</h2><button class="close-dialog" type="button" data-dialog-close aria-label="$close">×</button></div>
+    <img data-large-image alt="" hidden>
+  </dialog>
+</body>
+</html>

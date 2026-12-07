@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "BookingYou-Apps | Termine und BOOKING-POS",
+    "description": "BookingYou für Termine, BOOKING-POS für Offline-Kasse, Bestand, GuV und Prognosen.",
+    "language": "Sprache wechseln",
+    "media_note": "Sprache der Bildschirmfotos",
+    "skip": "Zum Inhalt",
+    "series": "BookingYou-Apps",
+    "menu": "Menü",
+    "nav": [
+      "Apps",
+      "Mobile Apps",
+      "Preise",
+      "FAQ"
+    ],
+    "hero": [
+      "Von der Buchung zum Verkauf",
+      "und zum Gewinn."
+    ],
+    "intro": "Termine verwalten Sie mit BookingYou. Mit BOOKING-POS kassieren Sie offline und verwalten Bestand sowie Gewinn und Verlust.",
+    "demo": "Kassendemo ansehen",
+    "video_title": "BOOKING-POS auf einem iPhone",
+    "close": "Schließen",
+    "preview_label": "App-Vorschau wechseln",
+    "device_label": "Gerät auswählen",
+    "scene_label": "Ansicht auswählen",
+    "zoom": "Bildschirmfoto vergrößern",
+    "image_error": "Das Bild konnte nicht geladen werden. Bitte erneut versuchen.",
+    "sample": "Echte Produktansichten mit Beispieldaten.",
+    "booking_preview": "Online-Buchung in BookingYou",
+    "scene_tabs": [
+      "Kasse",
+      "Beleg",
+      "Lieferschein",
+      "GuV",
+      "Prognose",
+      "Übersicht"
+    ],
+    "products_title": "Zwei Apps für den Kundenbesuch.",
+    "products_intro": "Nutzen Sie beide Apps einzeln oder zusammen im Tagesablauf. Termine und Verkäufe werden in der jeweiligen App geführt.",
+    "booking_title": "BookingYou für Termine",
+    "booking_intro": "Veröffentlichen Sie freie Zeiten und bündeln Sie Buchungen per Telefon, Nachricht, vor Ort und online im Kalender. Kunden fragen per Link oder QR-Code im Browser an. Der Betrieb bestätigt den Termin.",
+    "booking_facts": [
+      "Kalender, stellvertretende Buchung, Umbuchung und Erinnerungen",
+      "Kostenlose Basisfunktionen ohne Buchungsprovision",
+      "iOS, Android und Online-Termine"
+    ],
+    "booking_cta": "BookingYou entdecken",
+    "pos_title": "BOOKING-POS für den Handel",
+    "pos_intro": "Kassieren Sie offline. Verwalten Sie Bestand, Einkauf, Angebote, Tagesabschluss, Gewinn und Verlust sowie Liquiditätsprognosen.",
+    "pos_facts": [
+      "Konsequent offline, keine Erhebung von Geschäftsdaten",
+      "iPhone / iPad / Android",
+      "14 Tage voller Funktionsumfang"
+    ],
+    "pos_cta": "BOOKING-POS entdecken",
+    "workflow_title": "Ein Tag im Geschäft",
+    "workflow": [
+      [
+        "Termine annehmen und bestätigen",
+        "BookingYou"
+      ],
+      [
+        "Termine planen und erinnern",
+        "BookingYou"
+      ],
+      [
+        "Kunden bedienen und kassieren",
+        "BOOKING-POS"
+      ],
+      [
+        "Kasse abschließen und Ergebnisse prüfen",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Offline verkaufen. Den Gewinn im Blick behalten.",
+    "pos_lead": "Für kleine Läden, Salons, Einzel- und Großhandel in Hongkong und Asien. Vom Verkauf bis zum Nettogewinn bleiben die Geschäftsdaten vor Ort.",
+    "modules_title": "Vom ersten Verkauf zur Buchhaltung.",
+    "modules_intro": "Zehn verfügbare Module. Öffnen Sie die Details oder sehen Sie die echte Produktansicht.",
+    "preview_cta": "Produktansicht öffnen",
+    "details": "Funktionsdetails",
+    "pnl_title": "Neben dem Umsatz auch den Nettogewinn sehen.",
+    "pnl_intro": "Bündeln Sie Erlöse, Kosten und Ausgaben in der GuV. Vergleichen Sie Liquiditätsszenarien über 3 bis 12 Monate.",
+    "industry_title": "Mit einer Branchenvorlage beginnen.",
+    "industry_intro": "Wählen Sie eine von sechs Branchenvorlagen oder starten Sie mit einer leeren Datenbank.",
+    "privacy_title": "Geschäftsdaten bleiben auf Ihrem Gerät.",
+    "privacy_body": "BOOKING-POS speichert Geschäftsdaten lokal und erhebt sie nicht. Sie können eine JSON-Sicherung exportieren.",
+    "languages_title": "Oberfläche und Belege in 15 Sprachen",
+    "pricing_title": "Tarife und Preise",
+    "mobile_plan": "Apps für iOS, iPadOS und Android",
+    "mobile_trial": "Alle Tarife bieten 14 kostenlose Testtage mit sämtlichen Funktionen und ohne Vorabzahlung in der Testphase.",
+    "billing": "Abrechnungszeitraum für Mobilgeräte",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "month": "/Monat",
+    "year": "/Jahr",
+    "price_note": "Preise in Hongkong-Dollar (HKD). Jährliche Zahlung kostet weniger als monatliche Zahlung.",
+    "roadmap": "v1.1 in Vorbereitung",
+    "roadmap_title": "Beauty- und Fitnesskarten, zuerst für iOS.",
+    "roadmap_body": "Geplant sind Mehrfachkarten, Leistungspakete, Prepaid-Guthaben, Ablaufdaten und Einlösen mit einem Tippen an der Kasse.",
+    "faq": "Häufige Fragen",
+    "support": "BOOKING-POS-Support",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "back": "Zurück zu BookingYou"
+  },
+  "frames": [
+    "Kasse und Preisverlauf je Artikel",
+    "Kasse und Beleg",
+    "Lieferschein ohne Preise",
+    "Gewinn und Verlust",
+    "Liquiditäts- und Gewinnprognose",
+    "Übersicht für die Geschäftsleitung"
+  ],
+  "modules": [
+    [
+      "Kasse",
+      "Barcodes scannen, Vorgänge unterbrechen, Zahlungen aufteilen und frühere Preise sehen.",
+      "Barcode-Scan per Kamera, vier Kassenansichten, Posten- oder Gesamtrabatte, Steuern und Servicegebühren. Erfasst Bargeld, FPS, PayMe, AlipayHK, WeChat Pay, Karten und Apple Pay."
+    ],
+    [
+      "Aufträge, Lieferscheine und Erstattungen",
+      "Thermobelege, Rechnungen und Lieferscheine ohne Preise ausgeben.",
+      "57/80-mm-Belege und A4/A5-Rechnungen drucken oder exportieren. Auftrag stornieren oder einzelne Posten erstatten, auf Wunsch mit Rückbuchung ins Lager."
+    ],
+    [
+      "Angebote",
+      "Kundenpreise und Rabatte übernehmen und Angebote in Aufträge umwandeln.",
+      "Fünf Großhandelspreisgruppen, Status, Kopie und Export als A4-PDF oder Excel."
+    ],
+    [
+      "Einkauf und Wareneingang",
+      "Niedrige Bestände auffüllen und Teilmengen annehmen.",
+      "Aus niedrigen Beständen Bestellungen erstellen. Teil- oder Gesamtlieferung erfassen und den gleitenden gewogenen Durchschnittspreis aktualisieren."
+    ],
+    [
+      "Verkaufs- und Bestandsberichte",
+      "Umsatz, Rohertrag und Lagerwert prüfen. Acht Excel-Tabellen exportieren.",
+      "Zeitraum wählen, um Wareneinsatz, Einkäufe, Angebotsquote, Zahlungsarten sowie wichtigste Artikel und Kunden zu prüfen."
+    ],
+    [
+      "GuV und Prognose",
+      "Miete, Löhne und weitere Ausgaben buchen. Den Nettogewinn berechnen.",
+      "Wiederkehrende Kosten kopieren und vorsichtige, neutrale und optimistische Liquiditäts- und Gewinnszenarien für 3 bis 12 Monate vergleichen."
+    ],
+    [
+      "Tagesabschluss",
+      "Zahlungsarten abgleichen und Kassendifferenzen erkennen.",
+      "Der Z-Bericht speichert Anfangsbestand, Einnahmen je Zahlungsart, gezähltes Bargeld und Differenz."
+    ],
+    [
+      "Bestand und zweistufige Prüfung",
+      "Bestandskorrekturen benötigen zwei Bestätigungen und einen Grund im Bewegungsprotokoll.",
+      "Waren und Dienstleistungen getrennt führen. Bis zu drei Barcodes und fünf Preisstufen je Artikel. Der Modus ohne Bilder unterstützt 50.000 bis 100.000 SKU."
+    ],
+    [
+      "Kunden und Personalprovision",
+      "Käufe, Punkte und Rabatte verfolgen. Personal beim Kassieren zuweisen.",
+      "Fünf Kundenpreisgruppen und Standardrabatte, Provisionssätze und Excel-Export der Abrechnung für den gewählten Zeitraum."
+    ],
+    [
+      "Übersicht und Berechtigungen",
+      "Umsatz, Rohertrag, offene Bestellungen und niedrigen Bestand prüfen.",
+      "Manager-PIN und Kassenmodus begrenzen Kostenansicht, Stornos, Rabatte und Einstellungen. Face ID oder Touch ID auf kompatiblen Geräten und Offline-Wiederherstellungscode."
+    ]
+  ],
+  "plans": [
+    [
+      "Basis",
+      "Kleine Läden und Pop-ups",
+      "Kasse, Rechnungen, Steuern und Servicegebühren"
+    ],
+    [
+      "Salon",
+      "Beauty, Nägel, Friseur und Massage",
+      "Provision, Artikelpreisverlauf, Berichte und Excel, Teilerstattung und Manager-PIN"
+    ],
+    [
+      "Einzelhandel",
+      "Mode, Einzelhandel und Gemischtwaren",
+      "Einkauf, Bestandsprüfung, Berichte und Excel, Teilerstattung und Manager-PIN"
+    ],
+    [
+      "Großhandel",
+      "Großhandel und B2B",
+      "Angebote, fünf Großhandelspreise, Kundenpreisverlauf, Einkauf, Bewegungen und Excel-Berichte"
+    ],
+    [
+      "Komplett",
+      "Gemischte Geschäfte und mehrere Angebote",
+      "Alle Module einschließlich Provision, Bestand, Angeboten, Buchhaltung und Prognosen"
+    ]
+  ],
+  "platforms": [
+    [
+      "14 Tage voller Funktionsumfang",
+      "Kamera-Dauerscan, AirPrint, Face ID oder Touch ID und gestaffelte Abos über StoreKit 2.",
+      "Demnächst im App Store"
+    ],
+    [
+      "14 Tage voller Funktionsumfang",
+      "CameraX und ML Kit, Offline-Datenbank und JSON-Sicherung. Tarifwahl nach dem Test.",
+      "Google Play / APK in Vorbereitung"
+    ]
+  ],
+  "industries": [
+    [
+      "Beauty und Friseur",
+      "Behandlungen in BookingYou planen. Personal an der Kasse zuweisen und Provision in BOOKING-POS abrechnen.",
+      "Termine, Provision, Teilerstattung"
+    ],
+    [
+      "Einzelhandel",
+      "Mit BOOKING-POS verkaufen und Bestand führen. Anproben oder Beratungen in BookingYou buchen.",
+      "Barcode-Kasse, Einkauf, Bestandsprüfung"
+    ],
+    [
+      "Großhandel",
+      "Angebote zu Kundenpreisen erstellen, in Aufträge umwandeln und ohne Preise ausliefern.",
+      "Großhandelspreise, Angebote, Lieferscheine"
+    ],
+    [
+      "Dienstleistungen und Praxen",
+      "Beratungstermine in BookingYou organisieren und Leistungen ohne Bestand in BOOKING-POS abrechnen.",
+      "Termine, Dienstleistungen, Rechnungen"
+    ],
+    [
+      "Cafés und kleine Gastronomie",
+      "Mit mehreren Zahlungsarten kassieren und am Tagesende abrechnen.",
+      "Schnelle Kasse, geteilte Zahlungen, Tagesabschluss"
+    ],
+    [
+      "Pop-ups und Märkte",
+      "Bei einem Internetausfall weiter kassieren und zum Abschluss Berichte exportieren.",
+      "Offline-Kasse, Thermobelege, Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "Kann ich offline kassieren und Berichte ansehen?",
+      "Ja. Kasse, Bestand, Berichte und GuV nutzen die lokale Datenbank."
+    ],
+    [
+      "Wo liegen meine Geschäftsdaten?",
+      "Die Daten liegen auf Ihrem Gerät. BOOKING-POS erhebt keine Geschäftsdaten und lädt sie nicht zu Dritten hoch."
+    ],
+    [
+      "Was tun, wenn ich die Manager-PIN vergesse?",
+      "Nutzen Sie das vorab aktivierte Face ID oder Touch ID auf einem unterstützten Gerät oder den Offline-Wiederherstellungscode."
+    ],
+    [
+      "Wie ziehe ich auf ein neues Gerät um?",
+      "Exportieren Sie ein BOOKING-POS-Backup als JSON und stellen Sie es auf dem neuen Gerät wieder her."
+    ]
+  ]
+}

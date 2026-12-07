@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "Applications BookingYou | Réservation et BOOKING-POS",
+    "description": "BookingYou gère les rendez-vous. BOOKING-POS couvre la caisse hors ligne, les stocks, le résultat et les prévisions.",
+    "language": "Changer de langue",
+    "media_note": "Langue des captures d’écran",
+    "skip": "Aller au contenu",
+    "series": "Applications BookingYou",
+    "menu": "Menu",
+    "nav": [
+      "Applications",
+      "Apps mobiles",
+      "Tarifs",
+      "FAQ"
+    ],
+    "hero": [
+      "Des rendez-vous aux ventes,",
+      "jusqu’au résultat net."
+    ],
+    "intro": "Rendez-vous avec BookingYou. Caisse, stocks et résultat hors ligne avec BOOKING-POS.",
+    "demo": "Voir la démo de caisse",
+    "video_title": "BOOKING-POS sur un iPhone",
+    "close": "Fermer",
+    "preview_label": "Changer d’application",
+    "device_label": "Choisir un appareil",
+    "scene_label": "Choisir un écran",
+    "zoom": "Agrandir la capture",
+    "image_error": "Impossible de charger la capture. Réessayez.",
+    "sample": "Écrans du produit avec des données de démonstration.",
+    "booking_preview": "Réservation en ligne BookingYou",
+    "scene_tabs": [
+      "Caisse",
+      "Ticket",
+      "Bon de livraison",
+      "Résultat",
+      "Prévisions",
+      "Tableau de bord"
+    ],
+    "products_title": "Deux applications, de la réservation à l’encaissement.",
+    "products_intro": "Utilisez chaque application seule ou combinez-les au quotidien. Les rendez-vous et les ventes ont leurs propres registres.",
+    "booking_title": "BookingYou pour les rendez-vous",
+    "booking_intro": "Publiez vos créneaux et regroupez vos réservations par téléphone, message, sur place et en ligne. Vos clients font leur demande dans le navigateur par lien ou QR code. Vous la confirmez.",
+    "booking_facts": [
+      "Agenda, réservation pour un client, report et rappels",
+      "Fonctions de base gratuites, sans commission de réservation",
+      "iOS, Android et réservation en ligne"
+    ],
+    "booking_cta": "Découvrir BookingYou",
+    "pos_title": "BOOKING-POS pour les commerces",
+    "pos_intro": "Encaissez hors ligne. Gérez stock, achats, devis, clôture, compte de résultat et prévisions de trésorerie.",
+    "pos_facts": [
+      "Conçu pour fonctionner 100 % hors ligne, sans collecte de données commerciales",
+      "iPhone / iPad / Android",
+      "14 jours d’essai complet"
+    ],
+    "pos_cta": "Découvrir BOOKING-POS",
+    "workflow_title": "Une journée en boutique",
+    "workflow": [
+      [
+        "Prendre et confirmer les rendez-vous",
+        "BookingYou"
+      ],
+      [
+        "Planifier et envoyer les rappels",
+        "BookingYou"
+      ],
+      [
+        "Accueillir et encaisser",
+        "BOOKING-POS"
+      ],
+      [
+        "Clôturer et consulter le résultat",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Encaissez hors ligne et suivez votre résultat.",
+    "pos_lead": "Pensé pour les petits commerces, salons, détaillants et grossistes de Hong Kong et d’Asie. Gardez vos données sur l’appareil, de la première vente au bénéfice net.",
+    "modules_title": "De la première vente à la comptabilité.",
+    "modules_intro": "Dix modules disponibles. Consultez les détails et les écrans du produit.",
+    "preview_cta": "Voir l’écran réel",
+    "details": "Détails",
+    "pnl_title": "Le bénéfice net, au-delà du chiffre d’affaires.",
+    "pnl_intro": "Regroupez ventes, coûts et charges dans le compte de résultat. Comparez vos scénarios de trésorerie sur 3 à 12 mois.",
+    "industry_title": "Un modèle adapté à votre activité.",
+    "industry_intro": "Partez de l’un des six modèles sectoriels ou d’une base de données vide.",
+    "privacy_title": "Vos écritures restent sur votre appareil.",
+    "privacy_body": "BOOKING-POS conserve vos données localement sans les collecter. Vous pouvez exporter une sauvegarde JSON.",
+    "languages_title": "Interface et tickets en 15 langues",
+    "pricing_title": "Formules et tarifs",
+    "mobile_plan": "Applications iOS, iPadOS et Android",
+    "mobile_trial": "Chaque formule donne droit à 14 jours d’essai gratuit avec toutes les fonctions, sans prélèvement à l’avance pendant l’essai.",
+    "billing": "Période de facturation mobile",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "month": "/mois",
+    "year": "/an",
+    "price_note": "Prix en dollars de Hong Kong (HKD). Le tarif annuel est inférieur au coût de douze mensualités.",
+    "roadmap": "v1.1 Bientôt disponible",
+    "roadmap_title": "Cartes de séances beauté et fitness, d’abord sur iOS.",
+    "roadmap_body": "Au programme, cartes de séances, forfaits multiservices, crédit prépayé, date d’expiration et décompte en caisse en un geste.",
+    "faq": "Questions fréquentes",
+    "support": "Assistance BOOKING-POS",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "back": "Retour à BookingYou"
+  },
+  "frames": [
+    "Caisse et historique des prix par référence",
+    "Encaissement et ticket",
+    "Bon de livraison sans prix",
+    "Compte de résultat",
+    "Prévision de trésorerie et de bénéfice",
+    "Tableau de bord de gestion"
+  ],
+  "modules": [
+    [
+      "Encaissement",
+      "Scannez, mettez les ventes en attente et enregistrez les paiements mixtes. Retrouvez les anciens prix.",
+      "Lecture des codes-barres avec la caméra, quatre présentations de caisse, remises par ligne ou commande, taxes et frais de service. Enregistrez espèces, FPS, PayMe, AlipayHK, WeChat Pay, cartes et Apple Pay."
+    ],
+    [
+      "Commandes, livraisons et remboursements",
+      "Éditez tickets thermiques, factures et bons de livraison sans prix.",
+      "Exportez ou imprimez les tickets 57/80 mm et factures A4/A5. Annulez une commande ou remboursez certaines lignes avec remise en stock facultative."
+    ],
+    [
+      "Devis",
+      "Appliquez les tarifs et remises du client puis convertissez le devis en commande.",
+      "Cinq tarifs de gros, suivi de statut, duplication et export PDF A4 ou Excel."
+    ],
+    [
+      "Achats et réceptions",
+      "Réapprovisionnez les articles en rupture prochaine et gérez les livraisons partielles.",
+      "Préremplissez des commandes d’achat selon le stock. Réceptionnez tout ou partie et mettez à jour le coût moyen pondéré mobile."
+    ],
+    [
+      "Rapports de vente et de stock",
+      "Suivez le chiffre d’affaires, la marge brute et la valeur du stock. Exportez huit feuilles Excel.",
+      "Filtrez par période pour voir coûts, achats, conversion des devis, moyens de paiement, articles et clients principaux."
+    ],
+    [
+      "Résultat et prévisions",
+      "Enregistrez loyer, salaires et autres charges. Calculez le bénéfice net.",
+      "Copiez les charges récurrentes et comparez sur 3 à 12 mois les scénarios prudent, central et optimiste de trésorerie et de bénéfice."
+    ],
+    [
+      "Clôture quotidienne",
+      "Rapprochez les paiements et repérez les écarts de caisse.",
+      "Le rapport Z enregistre fonds de caisse, ventes par moyen de paiement, espèces comptées et écart."
+    ],
+    [
+      "Stock et contrôle en deux étapes",
+      "Deux confirmations et un motif pour ajuster le stock. Le mouvement reste dans le registre.",
+      "Gérez les articles et les services séparément. Trois codes-barres et cinq tarifs par article. Mode sans images pour 50 000 à 100 000 références."
+    ],
+    [
+      "Clients et commissions",
+      "Suivez achats, points et remises. Associez la vente au membre de l’équipe.",
+      "Configurez cinq tarifs client, remises et taux de commission. Exportez le relevé sur une période vers Excel."
+    ],
+    [
+      "Tableau de bord et droits",
+      "Consultez ventes, marge brute, achats en attente et alertes de stock.",
+      "PIN de gestion et mode caisse pour limiter coûts, annulations, plafonds de remise et réglages. Face ID ou Touch ID compatible et code de secours hors ligne."
+    ]
+  ],
+  "plans": [
+    [
+      "Essentiel",
+      "Petites boutiques et boutiques éphémères",
+      "Caisse, factures, taxes et frais de service"
+    ],
+    [
+      "Salon",
+      "Beauté, ongles, coiffure et massage",
+      "Commissions, historique des prix, rapports Excel, remboursements partiels et PIN de gestion"
+    ],
+    [
+      "Commerce",
+      "Commerce de détail, mode et épiceries",
+      "Achats, audit de stock, rapports Excel, remboursements partiels et PIN de gestion"
+    ],
+    [
+      "Grossiste",
+      "Vente en gros et B2B",
+      "Devis, cinq prix de gros, historique des prix par client, achats, mouvements de stock et rapports Excel"
+    ],
+    [
+      "Complet",
+      "Commerces mixtes et multiservices",
+      "Tous les modules, dont commissions, stock, devis, comptabilité et prévisions"
+    ]
+  ],
+  "platforms": [
+    [
+      "14 jours d’essai complet",
+      "Scan continu, AirPrint, Face ID ou Touch ID et abonnements StoreKit 2.",
+      "Bientôt sur l’App Store"
+    ],
+    [
+      "14 jours d’essai complet",
+      "CameraX et ML Kit, base hors ligne et sauvegarde JSON. Choisissez une formule après l’essai.",
+      "Google Play / APK à venir"
+    ]
+  ],
+  "industries": [
+    [
+      "Salons de beauté et de coiffure",
+      "Planifiez les soins dans BookingYou. Affectez le membre de l’équipe à la vente et calculez sa commission dans BOOKING-POS.",
+      "Rendez-vous, commissions et remboursements partiels"
+    ],
+    [
+      "Commerces de détail",
+      "Gérez les ventes et le stock dans BOOKING-POS. Planifiez essayages et conseils dans BookingYou.",
+      "Codes-barres, achats et suivi du stock"
+    ],
+    [
+      "Commerce de gros",
+      "Établissez un devis au tarif du client, créez sa commande puis éditez un bon sans prix.",
+      "Tarifs de gros, devis, bons de livraison"
+    ],
+    [
+      "Professions libérales et cliniques",
+      "Gérez vos consultations dans BookingYou et facturez les prestations sans stock dans BOOKING-POS.",
+      "Rendez-vous, prestations et factures"
+    ],
+    [
+      "Cafés et petite restauration",
+      "Encaissez avec plusieurs moyens de paiement et rapprochez les recettes en fin de journée.",
+      "Caisse, paiements mixtes, clôture"
+    ],
+    [
+      "Boutiques éphémères et marchés",
+      "Encaissez si le lieu perd sa connexion. Conservez les ventes et exportez vos rapports en fin de journée.",
+      "Caisse hors ligne, tickets thermiques, Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "Puis-je encaisser et lire mes rapports hors ligne ?",
+      "Oui. La caisse, le stock, les rapports et le résultat utilisent la base locale."
+    ],
+    [
+      "Où sont conservées mes données ?",
+      "Sur votre appareil. BOOKING-POS ne collecte ni ne transmet vos données à des tiers."
+    ],
+    [
+      "Que faire si j’oublie le PIN de gestion ?",
+      "Utilisez Face ID ou Touch ID si activé sur un appareil compatible, ou votre code de récupération hors ligne."
+    ],
+    [
+      "Comment transférer les données sur un nouvel appareil ?",
+      "Exportez la sauvegarde JSON BOOKING-POS et restaurez-la sur le nouvel appareil."
+    ]
+  ]
+}

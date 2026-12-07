@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "Aplikasi BookingYou | Tempahan dan BOOKING-POS",
+    "description": "BookingYou mengurus tempahan. BOOKING-POS mengurus jualan luar talian, stok, untung rugi dan unjuran.",
+    "language": "Tukar bahasa",
+    "media_note": "Bahasa tangkapan skrin",
+    "skip": "Langkau ke kandungan",
+    "series": "Aplikasi BookingYou",
+    "menu": "Menu",
+    "nav": [
+      "Aplikasi",
+      "Aplikasi mudah alih",
+      "Harga",
+      "Soalan"
+    ],
+    "hero": [
+      "Daripada tempahan ke jualan,",
+      "hingga keuntungan."
+    ],
+    "intro": "Urus janji temu dalam BookingYou. Gunakan BOOKING-POS untuk kaunter, stok dan untung rugi di luar talian.",
+    "demo": "Tonton demo POS",
+    "video_title": "BOOKING-POS pada iPhone sebenar",
+    "close": "Tutup",
+    "preview_label": "Tukar aplikasi pratonton",
+    "device_label": "Pilih peranti",
+    "scene_label": "Pilih paparan fungsi",
+    "zoom": "Besarkan tangkapan skrin",
+    "image_error": "Tangkapan skrin tidak dapat dimuatkan. Cuba lagi.",
+    "sample": "Paparan produk sebenar dengan data demonstrasi.",
+    "booking_preview": "Tempahan web BookingYou",
+    "scene_tabs": [
+      "Kaunter",
+      "Resit",
+      "Nota penghantaran",
+      "Untung rugi",
+      "Unjuran",
+      "Papan pemuka"
+    ],
+    "products_title": "Dua aplikasi untuk perjalanan pelanggan.",
+    "products_intro": "Gunakan setiap aplikasi secara berasingan atau bersama dalam operasi harian. Rekod janji temu dan jualan diurus dalam aplikasi masing-masing.",
+    "booking_title": "BookingYou untuk janji temu",
+    "booking_intro": "Terbitkan slot masa dan urus tempahan melalui telefon, mesej, di kedai dan web dalam satu kalendar. Pelanggan membuat permintaan melalui pautan atau QR dalam pelayar. Kedai mengesahkannya.",
+    "booking_facts": [
+      "Kalendar, tempahan bagi pihak pelanggan, penjadualan semula dan peringatan",
+      "Fungsi asas percuma tanpa komisen tempahan",
+      "iOS, Android dan tempahan web"
+    ],
+    "booking_cta": "Terokai BookingYou",
+    "pos_title": "BOOKING-POS untuk kedai",
+    "pos_intro": "Rekod jualan tanpa internet. Urus stok, pembelian, sebut harga, penutupan harian, untung rugi dan unjuran aliran tunai.",
+    "pos_facts": [
+      "Operasi 100% luar talian, tanpa pengumpulan data perniagaan",
+      "iPhone / iPad / Android",
+      "Percubaan 14 hari dengan semua fungsi"
+    ],
+    "pos_cta": "Terokai BOOKING-POS",
+    "workflow_title": "Sehari di kedai",
+    "workflow": [
+      [
+        "Terima dan sahkan tempahan",
+        "BookingYou"
+      ],
+      [
+        "Susun jadual dan hantar peringatan",
+        "BookingYou"
+      ],
+      [
+        "Layan pelanggan dan rekod jualan",
+        "BOOKING-POS"
+      ],
+      [
+        "Tutup kaunter dan semak keuntungan",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Teruskan jualan di luar talian. Pantau keuntungan.",
+    "pos_lead": "Untuk kedai kecil, salon, peruncit dan pemborong di Hong Kong dan Asia. Rekod perniagaan berada pada peranti, daripada jualan pertama hingga keuntungan bersih.",
+    "modules_title": "Daripada jualan pertama hingga akaun.",
+    "modules_intro": "Sepuluh modul yang tersedia. Buka butiran atau lihat paparan produk sebenar.",
+    "preview_cta": "Lihat paparan sebenar",
+    "details": "Butiran fungsi",
+    "pnl_title": "Semak keuntungan bersih di samping hasil jualan.",
+    "pnl_intro": "Satukan jualan, kos dan perbelanjaan dalam penyata untung rugi. Bandingkan unjuran aliran tunai untuk 3 hingga 12 bulan.",
+    "industry_title": "Mulakan dengan templat untuk kedai anda.",
+    "industry_intro": "Pilih satu daripada enam templat industri atau mulakan dengan pangkalan data kosong.",
+    "privacy_title": "Rekod perniagaan kekal pada peranti anda.",
+    "privacy_body": "BOOKING-POS menyimpan rekod secara setempat tanpa mengumpulkannya. Anda boleh mengeksport sandaran JSON.",
+    "languages_title": "Antara muka dan resit dalam 15 bahasa",
+    "pricing_title": "Pelan dan harga",
+    "mobile_plan": "Aplikasi iOS, iPadOS dan Android",
+    "mobile_trial": "Setiap pelan termasuk percubaan percuma 14 hari dengan semua fungsi tanpa bayaran pendahuluan dalam tempoh percubaan.",
+    "billing": "Kitaran bil mudah alih",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "month": "/bulan",
+    "year": "/tahun",
+    "price_note": "Harga dalam dolar Hong Kong (HKD). Bayaran tahunan lebih rendah daripada dua belas bayaran bulanan.",
+    "roadmap": "v1.1 Akan datang",
+    "roadmap_title": "Pakej kecantikan dan kecergasan, bermula pada iOS.",
+    "roadmap_body": "Ciri yang dirancang termasuk pas sesi, pakej perkhidmatan, kredit prabayar, tarikh luput dan penebusan di kaunter dengan satu ketikan.",
+    "faq": "Soalan lazim",
+    "support": "Sokongan BOOKING-POS",
+    "privacy": "Dasar privasi",
+    "terms": "Terma penggunaan",
+    "back": "Kembali ke BookingYou"
+  },
+  "frames": [
+    "Kaunter dan sejarah harga SKU",
+    "Bayaran dan resit",
+    "Nota penghantaran tanpa harga",
+    "Untung rugi dan keuntungan bersih",
+    "Unjuran aliran tunai dan keuntungan",
+    "Papan pemuka pengurus"
+  ],
+  "modules": [
+    [
+      "Kaunter POS",
+      "Imbas kod bar, tangguh pesanan, rekod bayaran gabungan dan semak harga lama.",
+      "Imbas kod bar dengan kamera, empat susun atur, diskaun, cukai dan caj perkhidmatan. Rekod tunai, FPS, PayMe, AlipayHK, WeChat Pay, kad dan Apple Pay."
+    ],
+    [
+      "Pesanan, penghantaran dan bayaran balik",
+      "Cetak resit terma, invois dan nota penghantaran tanpa harga.",
+      "Eksport atau cetak resit 57/80 mm dan invois A4/A5. Batalkan pesanan atau pulangkan bayaran item tertentu dengan pilihan menambah semula stok."
+    ],
+    [
+      "Sebut harga",
+      "Guna harga dan diskaun pelanggan, kemudian tukar sebut harga kepada pesanan.",
+      "Lima tahap harga borong, penjejakan status, salinan sebut harga dan eksport PDF A4 atau Excel."
+    ],
+    [
+      "Pesanan belian",
+      "Tambah stok rendah dan rekod penerimaan separa.",
+      "Hasilkan pesanan belian daripada item stok rendah. Terima semua atau sebahagian dan kemas kini kos purata bergerak wajaran."
+    ],
+    [
+      "Laporan jualan dan stok",
+      "Semak hasil, untung kasar dan nilai stok. Eksport lapan helaian Excel.",
+      "Tapis mengikut tarikh untuk melihat kos jualan, pembelian, penukaran sebut harga, kaedah bayaran, produk dan pelanggan utama."
+    ],
+    [
+      "Perakaunan dan unjuran",
+      "Rekod sewa, gaji dan perbelanjaan untuk mengira keuntungan bersih.",
+      "Salin perbelanjaan berkala. Bandingkan unjuran konservatif, asas dan optimistik untuk tunai dan untung bagi 3 hingga 12 bulan."
+    ],
+    [
+      "Penutupan harian",
+      "Padankan kutipan mengikut kaedah bayaran dan kesan perbezaan tunai.",
+      "Laporan Z merekodkan wang pembukaan, kutipan, tunai dikira dan perbezaannya."
+    ],
+    [
+      "Stok dan audit dua langkah",
+      "Pelarasan stok perlu dua pengesahan dan sebab dalam lejar pergerakan stok.",
+      "Urus barangan fizikal dan perkhidmatan secara berasingan. Tiga kod bar dan lima harga setiap item. Mod tanpa imej menyokong 50,000 hingga 100,000 SKU."
+    ],
+    [
+      "Pelanggan dan komisen kakitangan",
+      "Semak sejarah belian, mata dan diskaun. Tetapkan kakitangan semasa pembayaran.",
+      "Tetapkan lima tahap harga, diskaun dan kadar komisen. Eksport penyata mengikut tempoh ke Excel."
+    ],
+    [
+      "Papan pemuka dan kawalan akses",
+      "Lihat jualan, untung kasar, pesanan belian dan amaran stok rendah.",
+      "PIN pengurus dan mod juruwang mengehadkan paparan kos, pembatalan, had diskaun dan tetapan. Face ID, Touch ID dan kod pemulihan luar talian."
+    ]
+  ],
+  "plans": [
+    [
+      "Asas",
+      "Kedai kecil dan kedai sementara",
+      "Kaunter POS, invois, cukai dan caj perkhidmatan"
+    ],
+    [
+      "Salon",
+      "Kecantikan, kuku, rambut dan urut",
+      "Komisen, sejarah harga SKU, laporan dan Excel, bayaran balik separa dan PIN pengurus"
+    ],
+    [
+      "Runcit",
+      "Runcit, fesyen dan kedai am",
+      "Pesanan belian, audit stok, laporan dan Excel, bayaran balik separa dan PIN pengurus"
+    ],
+    [
+      "Borong",
+      "Borong dan B2B",
+      "Sebut harga, lima harga borong, sejarah harga pelanggan, belian, lejar stok dan laporan Excel"
+    ],
+    [
+      "Lengkap",
+      "Kedai pelbagai produk dan perkhidmatan",
+      "Semua modul termasuk komisen, stok, sebut harga, perakaunan dan unjuran"
+    ]
+  ],
+  "platforms": [
+    [
+      "Percubaan 14 hari dengan semua fungsi",
+      "Imbasan kamera berterusan, AirPrint, Face ID atau Touch ID dan langganan StoreKit 2.",
+      "Akan datang di App Store"
+    ],
+    [
+      "Percubaan 14 hari dengan semua fungsi",
+      "CameraX dan ML Kit, pangkalan data luar talian dan sandaran JSON. Pilih pelan selepas percubaan.",
+      "Google Play / APK akan datang"
+    ]
+  ],
+  "industries": [
+    [
+      "Salon kecantikan dan rambut",
+      "Atur rawatan dalam BookingYou. Tetapkan kakitangan dan kira komisen dalam BOOKING-POS.",
+      "Tempahan rawatan, komisen, bayaran balik separa"
+    ],
+    [
+      "Kedai runcit",
+      "Urus jualan, stok dan belian dalam BOOKING-POS. Tempah sesi mencuba pakaian atau rundingan dalam BookingYou.",
+      "Kaunter kod bar, belian, audit stok"
+    ],
+    [
+      "Pemborong",
+      "Sediakan sebut harga mengikut harga pelanggan, tukar kepada pesanan dan cetak nota penghantaran tanpa harga.",
+      "Harga borong, sebut harga dan nota penghantaran"
+    ],
+    [
+      "Perkhidmatan profesional dan klinik",
+      "Urus jadual rundingan dalam BookingYou dan caj perkhidmatan tanpa stok dalam BOOKING-POS.",
+      "Tempahan rundingan, perkhidmatan dan invois"
+    ],
+    [
+      "Kafe dan hidangan ringan",
+      "Rekod bayaran melalui beberapa kaedah, kemudian padankan kutipan semasa menutup kedai.",
+      "Kaunter, bayaran gabungan, penutupan harian"
+    ],
+    [
+      "Kedai sementara dan pasar",
+      "Rekod jualan apabila internet terputus. Simpan transaksi dan eksport laporan pada akhir hari.",
+      "Kaunter luar talian, resit terma dan Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "Bolehkah saya merekod jualan dan melihat laporan tanpa internet?",
+      "Ya. Kaunter, stok, laporan dan untung rugi menggunakan pangkalan data setempat."
+    ],
+    [
+      "Di manakah rekod perniagaan disimpan?",
+      "Pada peranti anda. BOOKING-POS tidak mengumpul atau menghantar data perniagaan kepada pihak ketiga."
+    ],
+    [
+      "Bagaimana jika saya terlupa PIN pengurus?",
+      "Gunakan Face ID atau Touch ID jika sudah aktif pada peranti yang disokong, atau kod pemulihan luar talian."
+    ],
+    [
+      "Bagaimanakah saya memindahkan data ke peranti baharu?",
+      "Eksport sandaran JSON BOOKING-POS dan pulihkan pada peranti baharu."
+    ]
+  ]
+}

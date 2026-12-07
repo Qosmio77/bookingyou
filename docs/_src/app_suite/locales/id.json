@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "Aplikasi BookingYou | Reservasi dan BOOKING-POS",
+    "description": "Atur reservasi dengan BookingYou dan kelola kasir, stok, laba rugi serta proyeksi secara offline dengan BOOKING-POS.",
+    "language": "Ganti bahasa",
+    "media_note": "Bahasa tangkapan layar",
+    "skip": "Lewati ke konten",
+    "series": "Aplikasi BookingYou",
+    "menu": "Menu",
+    "nav": [
+      "Aplikasi",
+      "Aplikasi seluler",
+      "Harga",
+      "Pertanyaan"
+    ],
+    "hero": [
+      "Dari reservasi ke penjualan,",
+      "hingga laba bersih."
+    ],
+    "intro": "Kelola janji temu di BookingYou. Gunakan BOOKING-POS untuk kasir, stok, dan laba rugi secara offline.",
+    "demo": "Tonton demo POS",
+    "video_title": "BOOKING-POS di iPhone",
+    "close": "Tutup",
+    "preview_label": "Ganti aplikasi yang ditampilkan",
+    "device_label": "Pilih perangkat",
+    "scene_label": "Pilih tampilan fitur",
+    "zoom": "Perbesar tangkapan layar",
+    "image_error": "Gambar tidak dapat dimuat. Silakan coba lagi.",
+    "sample": "Tampilan produk asli dengan data demonstrasi.",
+    "booking_preview": "Reservasi web BookingYou",
+    "scene_tabs": [
+      "Kasir",
+      "Struk",
+      "Surat jalan",
+      "Laba rugi",
+      "Proyeksi",
+      "Dasbor"
+    ],
+    "products_title": "Dua aplikasi untuk setiap tahap kunjungan.",
+    "products_intro": "Gunakan aplikasi secara terpisah atau bersama dalam kegiatan harian. Catatan reservasi dan penjualan disimpan di aplikasi masing-masing.",
+    "booking_title": "BookingYou untuk reservasi",
+    "booking_intro": "Tampilkan jadwal yang tersedia dan kelola reservasi telepon, pesan, langsung, atau web di satu kalender. Pelanggan mengajukan dari browser lewat tautan atau QR, lalu toko mengonfirmasi.",
+    "booking_facts": [
+      "Kalender, reservasi atas nama pelanggan, penjadwalan ulang, dan pengingat",
+      "Fitur dasar gratis dan tanpa komisi reservasi",
+      "iOS, Android, dan reservasi web"
+    ],
+    "booking_cta": "Kenali BookingYou",
+    "pos_title": "BOOKING-POS untuk toko",
+    "pos_intro": "Catat transaksi tanpa internet. Kelola stok, pembelian, penawaran, penutupan kas, laba rugi, dan proyeksi arus kas.",
+    "pos_facts": [
+      "Dirancang beroperasi 100% offline tanpa pengumpulan data usaha",
+      "iPhone / iPad / Android",
+      "Uji coba 14 hari dengan semua fitur"
+    ],
+    "pos_cta": "Kenali BOOKING-POS",
+    "workflow_title": "Sehari di toko",
+    "workflow": [
+      [
+        "Terima dan konfirmasi reservasi",
+        "BookingYou"
+      ],
+      [
+        "Atur jadwal dan kirim pengingat",
+        "BookingYou"
+      ],
+      [
+        "Layani pelanggan dan catat transaksi",
+        "BOOKING-POS"
+      ],
+      [
+        "Tutup kas dan tinjau laba",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Tetap berjualan offline. Pantau laba usaha.",
+    "pos_lead": "Untuk toko kecil, salon, peritel, dan pedagang grosir di Hong Kong dan Asia. Catatan usaha tersimpan di perangkat, dari transaksi pertama hingga laba bersih.",
+    "modules_title": "Dari transaksi pertama hingga pembukuan.",
+    "modules_intro": "Sepuluh modul tersedia. Buka rincian atau lihat tampilan produk asli.",
+    "preview_cta": "Lihat tampilan asli",
+    "details": "Rincian fitur",
+    "pnl_title": "Ketahui laba bersih di balik omzet.",
+    "pnl_intro": "Gabungkan penjualan, biaya, dan pengeluaran dalam laporan laba rugi. Bandingkan skenario arus kas untuk 3 hingga 12 bulan ke depan.",
+    "industry_title": "Mulai dari templat untuk usaha Anda.",
+    "industry_intro": "Pilih satu dari enam templat industri atau gunakan basis data kosong.",
+    "privacy_title": "Catatan usaha tetap di perangkat Anda.",
+    "privacy_body": "BOOKING-POS menyimpan catatan usaha secara lokal dan tidak mengumpulkannya. Anda dapat mengekspor cadangan JSON.",
+    "languages_title": "Antarmuka dan struk dalam 15 bahasa",
+    "pricing_title": "Paket dan harga",
+    "mobile_plan": "Aplikasi iOS, iPadOS, dan Android",
+    "mobile_trial": "Semua paket mencakup uji coba gratis 14 hari dengan fitur lengkap, tanpa penagihan di muka selama masa uji coba.",
+    "billing": "Periode tagihan paket seluler",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "month": "/bulan",
+    "year": "/tahun",
+    "price_note": "Harga dalam dolar Hong Kong (HKD). Tagihan tahunan lebih hemat daripada membayar setiap bulan.",
+    "roadmap": "v1.1 Segera hadir",
+    "roadmap_title": "Paket kecantikan dan kebugaran, dimulai dari iOS.",
+    "roadmap_body": "Rencana fitur mencakup paket sesi, bundel layanan, saldo prabayar, masa berlaku, dan penukaran sekali ketuk di kasir.",
+    "faq": "Pertanyaan yang sering diajukan",
+    "support": "Dukungan BOOKING-POS",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan penggunaan",
+    "back": "Kembali ke BookingYou"
+  },
+  "frames": [
+    "Kasir dan riwayat harga SKU",
+    "Kasir dan struk",
+    "Surat jalan tanpa harga",
+    "Laba rugi dan laba bersih",
+    "Proyeksi arus kas dan laba",
+    "Dasbor manajer"
+  ],
+  "modules": [
+    [
+      "Kasir POS",
+      "Pindai, tahan pesanan, catat pembayaran gabungan, dan lihat harga sebelumnya.",
+      "Pemindaian kode batang dengan kamera, empat tata letak, diskon, pajak, dan biaya layanan. Catat tunai, FPS, PayMe, AlipayHK, WeChat Pay, kartu, dan Apple Pay."
+    ],
+    [
+      "Pesanan, surat jalan, dan pengembalian dana",
+      "Cetak struk termal, faktur, serta surat jalan tanpa harga.",
+      "Ekspor atau cetak struk 57/80 mm dan faktur A4/A5. Batalkan pesanan atau kembalikan dana per item dengan opsi mengembalikan stok."
+    ],
+    [
+      "Penawaran",
+      "Terapkan harga dan diskon pelanggan, lalu ubah penawaran menjadi pesanan penjualan.",
+      "Lima tingkat harga grosir, pelacakan status, duplikasi, dan ekspor PDF A4 atau Excel."
+    ],
+    [
+      "Pesanan pembelian",
+      "Tambah stok menipis dan catat penerimaan sebagian.",
+      "Buat pesanan dari stok menipis. Terima sebagian atau seluruh barang dan perbarui biaya rata-rata bergerak tertimbang."
+    ],
+    [
+      "Laporan penjualan dan stok",
+      "Lihat omzet, laba kotor, dan nilai persediaan. Ekspor delapan lembar Excel.",
+      "Pilih periode untuk melihat HPP, pembelian, konversi penawaran, metode pembayaran, produk dan pelanggan utama."
+    ],
+    [
+      "Akuntansi dan proyeksi",
+      "Catat sewa, gaji, dan biaya lain untuk menghitung laba bersih.",
+      "Salin biaya rutin dan bandingkan proyeksi konservatif, dasar, serta optimistis untuk arus kas dan laba selama 3–12 bulan."
+    ],
+    [
+      "Penutupan kas harian",
+      "Cocokkan pembayaran dan temukan selisih kas.",
+      "Laporan Z mencatat uang kas awal, penerimaan menurut metode bayar, kas terhitung, dan selisihnya."
+    ],
+    [
+      "Stok dan audit dua langkah",
+      "Penyesuaian stok memerlukan dua konfirmasi dan alasan yang dicatat dalam mutasi stok.",
+      "Pisahkan barang fisik dan jasa. Tiga kode batang dan lima tingkat harga per barang. Mode tanpa gambar mendukung 50.000 hingga 100.000 SKU."
+    ],
+    [
+      "Pelanggan dan komisi staf",
+      "Kelola riwayat belanja, poin, diskon, dan staf penanggung jawab.",
+      "Atur harga per tingkat, diskon, dan komisi. Ekspor rekap komisi periode tertentu ke Excel."
+    ],
+    [
+      "Dasbor dan akses manajer",
+      "Lihat penjualan, laba kotor, pesanan masuk, dan stok menipis.",
+      "PIN manajer dan mode kasir membatasi akses biaya, pembatalan, diskon, dan setelan. Face ID, Touch ID, serta kode pemulihan offline."
+    ]
+  ],
+  "plans": [
+    [
+      "Dasar",
+      "Toko kecil dan gerai sementara",
+      "Kasir, faktur, pajak, dan biaya layanan"
+    ],
+    [
+      "Salon",
+      "Kecantikan, kuku, rambut, dan pijat",
+      "Komisi, riwayat harga SKU, laporan dan Excel, pengembalian dana sebagian, dan PIN manajer"
+    ],
+    [
+      "Ritel",
+      "Ritel, fesyen, dan toko kelontong",
+      "Pembelian, audit stok, laporan dan Excel, pengembalian dana sebagian, dan PIN manajer"
+    ],
+    [
+      "Grosir",
+      "Grosir dan B2B",
+      "Penawaran, lima harga grosir, riwayat harga pelanggan, pembelian, mutasi stok, dan laporan Excel"
+    ],
+    [
+      "Lengkap",
+      "Usaha campuran dan multilayanan",
+      "Semua modul termasuk komisi, stok, penawaran, akuntansi, dan proyeksi"
+    ]
+  ],
+  "platforms": [
+    [
+      "Uji coba 14 hari dengan semua fitur",
+      "Pemindaian kamera berkelanjutan, AirPrint, Face ID atau Touch ID, dan langganan StoreKit 2.",
+      "Segera hadir di App Store"
+    ],
+    [
+      "Uji coba 14 hari dengan semua fitur",
+      "CameraX dan ML Kit, basis data offline, dan cadangan JSON. Pilih paket setelah uji coba.",
+      "Google Play / APK segera hadir"
+    ]
+  ],
+  "industries": [
+    [
+      "Salon kecantikan dan rambut",
+      "Jadwalkan perawatan di BookingYou. Tetapkan staf dan hitung komisi di BOOKING-POS.",
+      "Reservasi perawatan, komisi, pengembalian dana sebagian"
+    ],
+    [
+      "Toko ritel",
+      "Kelola penjualan, stok, serta pembelian di BOOKING-POS. Jadwalkan sesi mencoba produk atau konsultasi di BookingYou.",
+      "Kasir kode batang, pembelian, audit stok"
+    ],
+    [
+      "Grosir",
+      "Buat penawaran dengan harga pelanggan, ubah ke pesanan, lalu cetak surat jalan tanpa harga.",
+      "Harga grosir, penawaran, dan surat jalan"
+    ],
+    [
+      "Jasa profesional dan klinik",
+      "Atur konsultasi di BookingYou dan tagih jasa tanpa stok di BOOKING-POS.",
+      "Reservasi konsultasi, jasa, dan faktur"
+    ],
+    [
+      "Kafe dan makanan ringan",
+      "Catat pembayaran dengan beberapa metode dan cocokkan penerimaan saat tutup.",
+      "Kasir, pembayaran gabungan, penutupan harian"
+    ],
+    [
+      "Gerai sementara dan pasar",
+      "Tetap jualan saat koneksi terputus. Simpan transaksi secara lokal dan ekspor laporan sesudah tutup.",
+      "Kasir offline, struk termal, dan Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "Bisakah saya menjual dan melihat laporan tanpa internet?",
+      "Bisa. Kasir, stok, laporan, dan laba rugi menggunakan basis data lokal."
+    ],
+    [
+      "Di mana catatan usaha disimpan?",
+      "Di perangkat Anda. BOOKING-POS tidak mengumpulkan data usaha atau mengirimkannya ke pihak ketiga."
+    ],
+    [
+      "Jika saya lupa PIN manajer?",
+      "Gunakan Face ID atau Touch ID yang telah diaktifkan di perangkat yang mendukung, atau kode pemulihan offline yang sudah disimpan."
+    ],
+    [
+      "Bagaimana memindahkan data ke perangkat baru?",
+      "Ekspor cadangan JSON BOOKING-POS dari perangkat lama dan pulihkan di perangkat baru."
+    ]
+  ]
+}
