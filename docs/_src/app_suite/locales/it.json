@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "App BookingYou | Prenotazioni e BOOKING-POS",
+    "description": "Gestisci appuntamenti con BookingYou e cassa offline, scorte, conto economico e previsioni con BOOKING-POS.",
+    "language": "Cambia lingua",
+    "media_note": "Lingua delle schermate",
+    "skip": "Vai al contenuto",
+    "series": "App BookingYou",
+    "menu": "Menu",
+    "nav": [
+      "Le app",
+      "App mobili",
+      "Prezzi",
+      "Domande"
+    ],
+    "hero": [
+      "Dalla prenotazione alla vendita,",
+      "fino all’utile netto."
+    ],
+    "intro": "Gestisci gli appuntamenti con BookingYou. Usa BOOKING-POS per cassa offline, scorte e conto economico.",
+    "demo": "Guarda la demo del POS",
+    "video_title": "BOOKING-POS su un iPhone",
+    "close": "Chiudi",
+    "preview_label": "Cambia anteprima",
+    "device_label": "Scegli dispositivo",
+    "scene_label": "Scegli schermata",
+    "zoom": "Ingrandisci schermata",
+    "image_error": "Impossibile caricare la schermata. Riprova.",
+    "sample": "Schermate reali del prodotto con dati dimostrativi.",
+    "booking_preview": "Prenotazione web BookingYou",
+    "scene_tabs": [
+      "Cassa",
+      "Ricevuta",
+      "Bolla",
+      "Utile e perdita",
+      "Previsioni",
+      "Riepilogo"
+    ],
+    "products_title": "Due app per le diverse fasi della visita.",
+    "products_intro": "Usa una sola app o entrambe nel lavoro quotidiano. Prenotazioni e vendite restano nei rispettivi registri.",
+    "booking_title": "BookingYou per appuntamenti",
+    "booking_intro": "Pubblica le disponibilità e riunisci in agenda le richieste per telefono, messaggio, in negozio e online. Dal link o QR, il cliente fa richiesta nel browser e il negozio la conferma.",
+    "booking_facts": [
+      "Agenda, prenotazione per conto del cliente, modifiche e promemoria",
+      "Funzioni base gratuite senza commissioni sulle prenotazioni",
+      "iOS, Android e prenotazioni web"
+    ],
+    "booking_cta": "Scopri BookingYou",
+    "pos_title": "BOOKING-POS per negozi",
+    "pos_intro": "Incassa offline. Gestisci magazzino, acquisti, preventivi, chiusura, conto economico e previsioni di cassa.",
+    "pos_facts": [
+      "Progettato per operare al 100% offline, senza raccolta di dati aziendali",
+      "iPhone / iPad / Android",
+      "14 giorni con tutte le funzioni"
+    ],
+    "pos_cta": "Scopri BOOKING-POS",
+    "workflow_title": "Una giornata in negozio",
+    "workflow": [
+      [
+        "Ricevi e conferma le prenotazioni",
+        "BookingYou"
+      ],
+      [
+        "Organizza le visite e invia promemoria",
+        "BookingYou"
+      ],
+      [
+        "Servi i clienti e incassa",
+        "BOOKING-POS"
+      ],
+      [
+        "Chiudi la cassa e verifica i risultati",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Vendi offline e tieni d’occhio l’utile.",
+    "pos_lead": "Per piccoli negozi, saloni, rivenditori e grossisti di Hong Kong e dell’Asia. I dati aziendali restano in locale, dalla prima vendita all’utile netto.",
+    "modules_title": "Dalla prima vendita alla contabilità.",
+    "modules_intro": "Dieci moduli disponibili. Apri i dettagli o guarda le schermate reali.",
+    "preview_cta": "Vedi schermata reale",
+    "details": "Dettagli",
+    "pnl_title": "Controlla l’utile netto oltre al fatturato.",
+    "pnl_intro": "Riunisci ricavi, costi e spese nel conto economico. Confronta scenari di flusso di cassa per i prossimi 3–12 mesi.",
+    "industry_title": "Un modello per la tua attività.",
+    "industry_intro": "Scegli tra sei modelli di settore o comincia da un database vuoto.",
+    "privacy_title": "I dati aziendali restano sul tuo dispositivo.",
+    "privacy_body": "BOOKING-POS conserva i dati in locale e non li raccoglie. Puoi esportare un backup JSON.",
+    "languages_title": "Interfaccia e ricevute in 15 lingue",
+    "pricing_title": "Piani e prezzi",
+    "mobile_plan": "App per iOS, iPadOS e Android",
+    "mobile_trial": "Ogni piano include 14 giorni di prova gratuita con tutte le funzioni, senza addebiti anticipati durante la prova.",
+    "billing": "Periodo di fatturazione delle app mobili",
+    "monthly": "Mensile",
+    "annual": "Annuale",
+    "month": "/mese",
+    "year": "/anno",
+    "price_note": "Prezzi in dollari di Hong Kong (HKD). Il pagamento annuale costa meno di dodici mensilità.",
+    "roadmap": "v1.1 In arrivo",
+    "roadmap_title": "Pacchetti bellezza e fitness, prima su iOS.",
+    "roadmap_body": "Previsti carnet di sedute, pacchetti di servizi, credito prepagato, scadenze e riscatto in cassa con un tocco.",
+    "faq": "Domande frequenti",
+    "support": "Assistenza BOOKING-POS",
+    "privacy": "Informativa sulla privacy",
+    "terms": "Condizioni d’uso",
+    "back": "Torna a BookingYou"
+  },
+  "frames": [
+    "Cassa e storico dei prezzi per SKU",
+    "Cassa e ricevuta",
+    "Bolla senza prezzi",
+    "Conto economico e utile netto",
+    "Previsione di cassa e utile",
+    "Dashboard gestionale"
+  ],
+  "modules": [
+    [
+      "Cassa POS",
+      "Scansiona, sospendi ordini, registra pagamenti misti e consulta i prezzi precedenti.",
+      "Scansione dei codici a barre con la fotocamera, quattro layout, sconti, imposte e costi di servizio. Registra contanti, FPS, PayMe, AlipayHK, WeChat Pay, carte e Apple Pay."
+    ],
+    [
+      "Ordini, bolle e rimborsi",
+      "Stampa ricevute termiche, fatture e bolle senza prezzi.",
+      "Stampa o esporta ricevute da 57/80 mm e fatture A4/A5. Annulla ordini o rimborsa singole voci con reintegro facoltativo."
+    ],
+    [
+      "Preventivi",
+      "Applica prezzi e sconti del cliente e converti il preventivo in ordine.",
+      "Cinque fasce per l’ingrosso, stato, duplicazione, esportazione PDF A4 o Excel."
+    ],
+    [
+      "Ordini d’acquisto",
+      "Rifornisci le scorte e gestisci le consegne parziali.",
+      "Crea ordini da prodotti a scorta bassa. Ricevi tutto o parte e aggiorna il costo medio ponderato mobile."
+    ],
+    [
+      "Report di vendita e scorte",
+      "Verifica fatturato, margine lordo e valore di magazzino. Esporta otto fogli Excel.",
+      "Filtra per periodo e consulta costi del venduto, acquisti, conversione preventivi, metodi di pagamento, articoli e clienti principali."
+    ],
+    [
+      "Contabilità e previsioni",
+      "Registra affitto, stipendi e altre spese per calcolare l’utile netto.",
+      "Copia i costi ricorrenti e confronta tre scenari di cassa e utile, prudente, base e ottimistico, da 3 a 12 mesi."
+    ],
+    [
+      "Chiusura giornaliera",
+      "Riconcilia i pagamenti e rileva differenze di cassa.",
+      "Il report Z registra il fondo iniziale, gli incassi per metodo, il contante contato e lo scostamento."
+    ],
+    [
+      "Inventario e verifica in due passaggi",
+      "Motivo e doppia conferma per le rettifiche, con registrazione nel libro dei movimenti.",
+      "Separa beni e servizi. Fino a tre codici a barre e cinque listini per articolo. La modalità senza immagini supporta da 50.000 a 100.000 SKU."
+    ],
+    [
+      "Clienti e commissioni del personale",
+      "Gestisci acquisti, punti e sconti. Assegna la vendita alla persona di riferimento.",
+      "Configura cinque fasce di prezzo, sconti e commissioni. Esporta il riepilogo per periodo in Excel."
+    ],
+    [
+      "Dashboard e permessi",
+      "Consulta fatturato, margine, acquisti da ricevere e scorte basse.",
+      "PIN del responsabile e modalità cassiere per costi, annullamenti, sconti e impostazioni. Face ID, Touch ID e codice di recupero offline."
+    ]
+  ],
+  "plans": [
+    [
+      "Base",
+      "Piccoli negozi e pop-up",
+      "Cassa, fatture, imposte e costi di servizio"
+    ],
+    [
+      "Salone",
+      "Estetica, unghie, parrucchieri e massaggi",
+      "Commissioni, storico prezzi SKU, report ed Excel, rimborsi parziali e PIN"
+    ],
+    [
+      "Dettaglio",
+      "Dettaglio, moda e alimentari",
+      "Ordini d’acquisto, verifica scorte, report ed Excel, rimborsi parziali e PIN"
+    ],
+    [
+      "Ingrosso",
+      "Ingrosso e B2B",
+      "Preventivi, cinque listini, storico prezzi cliente, acquisti, movimenti e report Excel"
+    ],
+    [
+      "Completo",
+      "Negozi misti e più servizi",
+      "Tutti i moduli, comprese commissioni, scorte, preventivi, contabilità e previsioni"
+    ]
+  ],
+  "platforms": [
+    [
+      "14 giorni con tutte le funzioni",
+      "Scansione continua, AirPrint, Face ID o Touch ID e abbonamenti StoreKit 2.",
+      "In arrivo su App Store"
+    ],
+    [
+      "14 giorni con tutte le funzioni",
+      "CameraX e ML Kit, database offline e backup JSON. Scegli il piano dopo la prova.",
+      "Google Play / APK in arrivo"
+    ]
+  ],
+  "industries": [
+    [
+      "Saloni di bellezza e parrucchieri",
+      "Prenota trattamenti in BookingYou. In BOOKING-POS assegna il collaboratore e calcola le commissioni.",
+      "Prenotazioni, commissioni, rimborsi parziali"
+    ],
+    [
+      "Negozi al dettaglio",
+      "Gestisci vendite, scorte e acquisti con BOOKING-POS. Organizza prove o consulenze con BookingYou.",
+      "Codici a barre, acquisti, verifica scorte"
+    ],
+    [
+      "Ingrosso",
+      "Crea preventivi con il listino del cliente, convertili in ordini e stampa una bolla senza prezzi.",
+      "Listini ingrosso, preventivi e bolle"
+    ],
+    [
+      "Servizi professionali e studi",
+      "Organizza consulenze in BookingYou e fattura prestazioni senza scorte in BOOKING-POS.",
+      "Prenotazioni, servizi e fatture"
+    ],
+    [
+      "Caffetterie e ristoro",
+      "Incassa con più metodi e riconcilia i ricavi a fine giornata.",
+      "Cassa, pagamenti misti e chiusura"
+    ],
+    [
+      "Pop-up e mercati",
+      "Vendi se la connessione cade. Conserva le vendite ed esporta i report a fine giornata.",
+      "Cassa offline, ricevute termiche, Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "Posso incassare e consultare i report senza internet?",
+      "Sì. Cassa, scorte, report e conto economico usano il database locale."
+    ],
+    [
+      "Dove vengono conservati i dati?",
+      "Sul tuo dispositivo. BOOKING-POS non raccoglie dati aziendali e non li trasferisce a terzi."
+    ],
+    [
+      "Se dimentico il PIN del responsabile?",
+      "Usa Face ID o Touch ID già abilitato su un dispositivo compatibile, oppure il codice offline che hai salvato."
+    ],
+    [
+      "Come trasferisco i dati su un nuovo dispositivo?",
+      "Esporta il backup JSON di BOOKING-POS e ripristinalo sul nuovo dispositivo."
+    ]
+  ]
+}

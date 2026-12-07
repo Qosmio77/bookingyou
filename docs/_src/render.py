@@ -171,3 +171,6 @@ build_remaining()
 
 from industry_guides.build import build as build_industry_guides
 build_industry_guides()
+
+from app_suite.build import build as build_app_suite
+build_app_suite()

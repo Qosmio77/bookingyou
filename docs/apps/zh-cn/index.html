@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" data-pos-media="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BookingYou 应用系列｜预约管理与 BOOKING-POS 收银</title>
+  <meta name="description" content="BookingYou 管理预约及排期，BOOKING-POS 处理离线结帐、进销存、损益及预测。">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://bookingyou.app/apps/zh-cn/">
+  <link rel="alternate" hreflang="zh-HK" href="https://bookingyou.app/apps/"><link rel="alternate" hreflang="zh-TW" href="https://bookingyou.app/apps/zh-tw/"><link rel="alternate" hreflang="zh-CN" href="https://bookingyou.app/apps/zh-cn/"><link rel="alternate" hreflang="en" href="https://bookingyou.app/apps/en/"><link rel="alternate" hreflang="ja" href="https://bookingyou.app/apps/ja/"><link rel="alternate" hreflang="ko" href="https://bookingyou.app/apps/ko/"><link rel="alternate" hreflang="es" href="https://bookingyou.app/apps/es/"><link rel="alternate" hreflang="fr" href="https://bookingyou.app/apps/fr/"><link rel="alternate" hreflang="de" href="https://bookingyou.app/apps/de/"><link rel="alternate" hreflang="pt" href="https://bookingyou.app/apps/pt/"><link rel="alternate" hreflang="it" href="https://bookingyou.app/apps/it/"><link rel="alternate" hreflang="ms" href="https://bookingyou.app/apps/ms/"><link rel="alternate" hreflang="th" href="https://bookingyou.app/apps/th/"><link rel="alternate" hreflang="vi" href="https://bookingyou.app/apps/vi/"><link rel="alternate" hreflang="id" href="https://bookingyou.app/apps/id/"><link rel="alternate" hreflang="x-default" href="https://bookingyou.app/apps/">
+  <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
+  <link rel="stylesheet" href="/apps/suite.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BookingYou">
+  <meta property="og:title" content="BookingYou 应用系列｜预约管理与 BOOKING-POS 收银">
+  <meta property="og:description" content="BookingYou 管理预约及排期，BOOKING-POS 处理离线结帐、进销存、损益及预测。">
+  <meta property="og:url" content="https://bookingyou.app/apps/zh-cn/">
+  <meta property="og:image" content="https://bookingyou.app/apps/assets/app-icon-1024.png">
+  <script src="/apps/suite.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="suite-brand" href="/zh-cn/" aria-label="BookingYou">
+        <img src="/apps/assets/bookingyou-icon.png" alt="" width="38" height="38">
+        <span>Booking<strong>You</strong></span>
+      </a>
+      <nav class="primary-nav" aria-label="选单"><a href="#products">两款 App</a><a href="#download">移动应用</a><a href="#pricing">方案价格</a><a href="#faq">常见问题</a></nav>
+      <div class="head-actions">
+        <nav class="segments locale" aria-label="切换语言"><a href="/apps/" lang="zh-HK" hreflang="zh-HK" aria-label="繁體中文（香港）" data-lang-link>繁中</a><a href="/apps/en/" lang="en" hreflang="en" aria-label="English" data-lang-link>EN</a></nav>
+        <details class="locale-menu">
+          <summary aria-label="切换语言 · 简体中文"><b aria-hidden="true"></b></summary>
+          <nav aria-label="切换语言"><a href="/apps/" lang="zh-HK" hreflang="zh-HK" aria-label="繁體中文（香港）" data-lang-link>繁體中文（香港）</a><a href="/apps/zh-tw/" lang="zh-TW" hreflang="zh-TW" aria-label="繁體中文（台灣）" data-lang-link>繁體中文（台灣）</a><a href="/apps/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" data-lang-link aria-current="page">简体中文</a><a href="/apps/en/" lang="en" hreflang="en" aria-label="English" data-lang-link>English</a><a href="/apps/ja/" lang="ja" hreflang="ja" aria-label="日本語" data-lang-link>日本語</a><a href="/apps/ko/" lang="ko" hreflang="ko" aria-label="한국어" data-lang-link>한국어</a><a href="/apps/es/" lang="es" hreflang="es" aria-label="Español" data-lang-link>Español</a><a href="/apps/fr/" lang="fr" hreflang="fr" aria-label="Français" data-lang-link>Français</a><a href="/apps/de/" lang="de" hreflang="de" aria-label="Deutsch" data-lang-link>Deutsch</a><a href="/apps/pt/" lang="pt" hreflang="pt" aria-label="Português" data-lang-link>Português</a><a href="/apps/it/" lang="it" hreflang="it" aria-label="Italiano" data-lang-link>Italiano</a><a href="/apps/ms/" lang="ms" hreflang="ms" aria-label="Bahasa Melayu" data-lang-link>Bahasa Melayu</a><a href="/apps/th/" lang="th" hreflang="th" aria-label="ไทย" data-lang-link>ไทย</a><a href="/apps/vi/" lang="vi" hreflang="vi" aria-label="Tiếng Việt" data-lang-link>Tiếng Việt</a><a href="/apps/id/" lang="id" hreflang="id" aria-label="Bahasa Indonesia" data-lang-link>Bahasa Indonesia</a></nav>
+        </details>
+        <details class="mobile-menu">
+          <summary aria-label="选单"><span aria-hidden="true"></span></summary>
+          <nav aria-label="选单"><a href="#products">两款 App</a><a href="#download">移动应用</a><a href="#pricing">方案价格</a><a href="#faq">常见问题</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>从预约到收银，再到盈亏分析。</h1>
+          <p>用 BookingYou 管理预约和日程。BOOKING-POS 支持离线收银、库存管理、日结和盈亏预测。</p>
+          <button type="button" class="demo-button" data-video-open><span class="play" aria-hidden="true"></span>观看 BOOKING-POS 真机演示 <small>0:55</small></button>
+        </div>
+        <div class="workbench" id="preview" data-preview>
+          <div class="workbench-head">
+            <div class="segments app-tabs" role="group" aria-label="切换产品预览">
+              <button type="button" data-app="bookingyou" aria-pressed="false">BookingYou</button>
+              <button type="button" data-app="pos" aria-pressed="true">BOOKING-POS</button>
+            </div>
+            <div class="segments device-tabs" role="group" aria-label="选择设备" data-device-options>
+              <button type="button" data-device="ipad" aria-pressed="true">iPad</button>
+              <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
+            </div>
+          </div>
+          <div class="showroom" data-app-view="pos">
+            <div class="hardware-pair" data-selected-device="ipad">
+              <button type="button" class="hardware ipad" data-zoom aria-label="放大截图: iPad"><img src="/apps/assets/ipad-13-zh-HK/01_pos_checkout.png" alt="iPad · 结帐主界面及 SKU 历史售价" width="2752" height="2064" decoding="async" fetchpriority="high" data-screen="ipad"></button><button type="button" class="hardware iphone" data-zoom aria-label="放大截图: iPhone"><img src="/apps/assets/iphone-69-zh-HK/01_pos_checkout.png" alt="iPhone · 结帐主界面及 SKU 历史售价" width="1320" height="2868" decoding="async"  data-screen="iphone"></button>
+            </div>
+            <div class="scene-tabs" role="group" aria-label="选择功能界面"><button type="button" data-scene="checkout" data-file="01_pos_checkout.png" data-alt="结帐主界面及 SKU 历史售价" aria-pressed="true">结帐</button><button type="button" data-scene="receipt" data-file="02_receipt_checkout_complete.png" data-alt="结帐与小票" aria-pressed="false">小票</button><button type="button" data-scene="delivery" data-file="03_delivery_note_no_price.png" data-alt="无金额送货单" aria-pressed="false">送货单</button><button type="button" data-scene="pnl" data-file="04_accounting_pnl_net_profit.png" data-alt="财务损益与净利润" aria-pressed="false">损益</button><button type="button" data-scene="forecast" data-file="05_accounting_forecast.png" data-alt="现金流与利润预测" aria-pressed="false">预测</button><button type="button" data-scene="dashboard" data-file="06_manager_dashboard.png" data-alt="店长总览" aria-pressed="false">总览</button></div>
+          </div>
+          <div class="showroom book-showroom" data-app-view="bookingyou" hidden>
+            <button class="booking-screen" type="button" data-zoom aria-label="放大截图"><img src="/assets/webbook/zh-CN-1.jpg" alt="BookingYou 网络预约界面" width="640" height="823" loading="lazy" decoding="async"></button><button class="booking-screen" type="button" data-zoom aria-label="放大截图"><img src="/assets/webbook/zh-CN-2.jpg" alt="BookingYou 网络预约界面" width="640" height="674" loading="lazy" decoding="async"></button>
+          </div>
+          <p class="frame-note" data-preview-note aria-live="polite">
+            <span data-note-app="pos">实际产品界面，内容为示范数据。 截图语言 · <span lang="zh-HK">繁體中文（香港）</span></span>
+            <span data-note-app="bookingyou" hidden>实际产品界面，内容为示范数据。 截图语言 · <span lang="zh-CN">简体中文</span></span>
+            <span data-note-error hidden>无法加载界面，请再试一次。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products wrap" id="products">
+      <header class="section-head">
+        <h2>从顾客预约到门店结帐，各有一款工具。</h2>
+        <p>两款应用可独立使用，也可按门店流程搭配。预约与销售记录分别在各自的应用中管理。</p>
+      </header>
+      <div class="pair">
+        <article class="app-intro appointment" id="bookingyou">
+          <header><img src="/apps/assets/bookingyou-icon.png" alt="" width="54" height="54"><h3>BookingYou 预约管理</h3></header>
+          <p>开放预约时段，在同一个日历处理电话、消息、到店及在线预约。顾客可通过链接或二维码提交，门店确认后生效。</p>
+          <ul><li>日历、代客预约、改期与提醒</li><li>基本功能免费，不收预约佣金</li><li>iOS、Android 及网络预约</li></ul>
+          <a class="inline-link" href="/zh-cn/">了解 BookingYou <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="app-intro register">
+          <header><img src="/apps/assets/app-icon-1024.png" alt="" width="54" height="54"><h3>BOOKING-POS 门店零售整合系统</h3></header>
+          <p>断网也能开立单据。处理库存、采购、报价、日结、财务损益及现金流预测。</p>
+          <ul><li>100% 离线优先，不收集营运数据</li><li>iPhone / iPad / Android</li><li>14 天全功能免费试用</li></ul>
+          <a class="inline-link" href="#booking-pos">了解 BOOKING-POS <span aria-hidden="true">↓</span></a>
+        </article>
+      </div>
+      <div class="workflow">
+        <h3>门店的一日流程</h3>
+        <ol><li><span>BookingYou</span><strong>预约及确认</strong></li><li><span>BookingYou</span><strong>安排时间及提醒</strong></li><li><span>BOOKING-POS</span><strong>到店服务及结帐</strong></li><li><span>BOOKING-POS</span><strong>日结与损益分析</strong></li></ol>
+      </div>
+    </section>
+
+    <div class="pos-story" id="booking-pos">
+      <section class="section pos-lead">
+        <div class="wrap">
+          <header class="section-head">
+            <h2>断网也能收银，利润一目了然。</h2>
+            <p>为香港及亚洲小型店家、沙龙、零售及批发设计。营运数据保存在本机，由第一张单追踪到净利润。</p>
+          </header>
+          <article class="pnl-showcase">
+            <div class="pnl-copy">
+              <h3>在营业额之外，掌握净利润。</h3>
+              <p>将销售、成本和费用汇总到损益表，对比未来 3 至 12 个月的现金流情景。</p>
+              <a class="inline-link" href="#preview" data-jump-scene="forecast">查看真实界面 <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="pnl-screen" href="#preview" data-jump-scene="pnl"><img src="/apps/assets/ipad-13-zh-HK/04_accounting_pnl_net_profit.png" alt="财务损益与净利润" width="2752" height="2064" decoding="async" loading="lazy" ></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="download">
+        <header class="section-head">
+          <h2>iOS／iPadOS／Android 移动应用</h2>
+        </header>
+        <div class="platform-grid"><article class="platform"><header><h3>iOS / iPadOS</h3><p class="compat">iPhone / iPad</p></header><p class="access">14 天全功能免费试用</p><div><p>相机连续扫描条码、AirPrint、Face ID / Touch ID 及 StoreKit 2 分级订阅。</p><p class="platform-state">App Store 即将上架</p></div></article><article class="platform"><header><h3>Android</h3><p class="compat">Android</p></header><p class="access">14 天全功能免费试用</p><div><p>CameraX 与 ML Kit 扫描条码、本机离线数据库、JSON 备份，试用后可选订阅。</p><p class="platform-state">Google Play / APK 即将推出</p></div></article></div>
+      </section>
+
+      <section class="section modules" id="features">
+        <div class="wrap">
+          <header class="section-head">
+            <h2>由一张单，做到一盘帐。</h2>
+            <p>十个已实作模块。展开了解细节，或查看原档功能界面。</p>
+          </header>
+          <div class="module-grid"><article class="module checkout"><h3>POS 极速结帐</h3><p>扫描条码、暂存交易、折扣同混合付款，开立单据时亦可查询历史售价。</p><details><summary>功能细节</summary><p>用相机扫描条码，四种布局，支援单品或整单折扣、税项与服务费。可记录现金、FPS、PayMe、AlipayHK、WeChat Pay、信用卡、Apple Pay、自订及混合付款。可查 SKU 历史售价及会员历史成交价并套用。</p></details><a class="inline-link" href="#preview" data-jump-scene="checkout">查看真实界面 <span aria-hidden="true">↗</span></a></article><article class="module orders"><h3>单据、无金额送货单与退款</h3><p>热敏小票、正式发票及不显示金额的送货单。</p><details><summary>功能细节</summary><p>导出或打印 57/80 mm 热敏小票、A4/A5 发票及无金额送货单。可全单作废或指定项目部分退款，并选择是否退回库存。</p></details><a class="inline-link" href="#preview" data-jump-scene="delivery">查看真实界面 <span aria-hidden="true">↗</span></a></article><article class="module quotes"><h3>报价单</h3><p>选品时带入客户价目及折扣，确认后转正式销售单。</p><details><summary>功能细节</summary><p>支援五级批发价、状态追踪、复制报价及 A4 PDF / Excel 导出。</p></details></article><article class="module purchase"><h3>采购单及进货</h3><p>低库存补货、分批收货及更新平均成本。</p><details><summary>功能细节</summary><p>一键将低库存商品加入 PO。分批或全单收货入库，按加权移动平均法更新成本。</p></details></article><article class="module reports"><h3>营业与库存报表</h3><p>查看营业额、毛利及库存估值，一次导出八张 Excel 工作表。</p><details><summary>功能细节</summary><p>按今日、近七日、本月、上月或自订日期分析净营业额、毛利、销售成本、采购总额、报价转换率及库存估值。另有每日趋势、付款占比、畅销商品及主要客户排行。</p></details></article><article class="module accounting"><h3>财务损益与预测</h3><p>记入租金、人事费等支出，由销售额与成本计出净利润。</p><details><summary>功能细节</summary><p>可复制每月固定支出，串联营业额与销售成本。以保守、基准、乐观三种情境比较 3 至 12 个月现金流与利润预测。</p></details><a class="inline-link" href="#preview" data-jump-scene="pnl">查看真实界面 <span aria-hidden="true">↗</span></a></article><article class="module closing"><h3>每日结帐</h3><p>按付款方式核对款项，发现现金溢短。</p><details><summary>功能细节</summary><p>日结报告核对期初现金、各付款方式收款及实际盘点现金，标示差异并存档。</p></details></article><article class="module inventory"><h3>库存与两步审计</h3><p>盘点调整须两步确认及填写理由，出入库纪录留在 Stock Ledger。</p><details><summary>功能细节</summary><p>实物计库存，服务项目不计库存。每件商品最多三组条码、五级价目。无图模式支援 50,000 至 100,000 SKU。</p></details></article><article class="module clients"><h3>会员与员工佣金</h3><p>记录购买历史、积分、折扣与负责员工。</p><details><summary>功能细节</summary><p>含客户档案、五级价目及默认折扣。设置员工佣金比率，结帐时选负责人，并导出指定期间的佣金 Excel。</p></details></article><article class="module security"><h3>店长总览与权限</h3><p>查看营收、毛利、待收 PO 同低库存，依角色限制操作。</p><details><summary>功能细节</summary><p>店长 PIN 与结帐员模式可限制查看成本、作废、折扣上限及设置。支援适用设备上的 Face ID / Touch ID，以及离线恢复代码。营运数据保存在本机。</p></details><a class="inline-link" href="#preview" data-jump-scene="dashboard">查看真实界面 <span aria-hidden="true">↗</span></a></article></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="industries">
+        <header class="section-head">
+          <h2>为您的行业选择合适的模板。</h2>
+          <p>可从六套行业模板中选择，也可从空白数据库开始。</p>
+        </header>
+        <div class="industry-picker">
+          <div class="industry-controls" role="group" aria-label="为您的行业选择合适的模板。"><button type="button" data-industry="0" aria-controls="industry-0" aria-pressed="true">美容美发沙龙</button><button type="button" data-industry="1" aria-controls="industry-1" aria-pressed="false">零售精品</button><button type="button" data-industry="2" aria-controls="industry-2" aria-pressed="false">批发贸易</button><button type="button" data-industry="3" aria-controls="industry-3" aria-pressed="false">专业服务／诊所</button><button type="button" data-industry="4" aria-controls="industry-4" aria-pressed="false">咖啡轻食餐饮</button><button type="button" data-industry="5" aria-controls="industry-5" aria-pressed="false">快闪市集</button></div>
+          <div class="industry-panels" aria-live="polite"><article id="industry-0" data-industry-panel><h3>美容美发沙龙</h3><p>BookingYou 安排疗程及时段，BOOKING-POS 指定负责美容师、记录销售及结算佣金。</p><p class="industry-tools">服务预约／员工佣金／指定项目退款</p></article><article id="industry-1" data-industry-panel hidden><h3>零售精品</h3><p>BOOKING-POS 扫描条码开立单据、管理库存及低库存补货。门店如有试身或谘询服务，可用 BookingYou 排期。</p><p class="industry-tools">条码结帐／采购 PO／库存审计</p></article><article id="industry-2" data-industry-panel hidden><h3>批发贸易</h3><p>按客户级别报价，转销售单后输出无金额送货单，方便仓务执货。</p><p class="industry-tools">五级批发价／报价转单／无金额送货单</p></article><article id="industry-3" data-industry-panel hidden><h3>专业服务／诊所</h3><p>用 BookingYou 管理谘询时间，BOOKING-POS 以不计库存的服务项目开立单据及发票。</p><p class="industry-tools">谘询排期／服务项目／正式发票</p></article><article id="industry-4" data-industry-panel hidden><h3>咖啡轻食餐饮</h3><p>相机或条码扫描枪开立单据，记录混合付款，收铺按付款方式核对款项。</p><p class="industry-tools">快速开立单据／混合付款／日结</p></article><article id="industry-5" data-industry-panel hidden><h3>快闪市集</h3><p>场地断网都可开立单据。本机保存交易，收市后导出报表。</p><p class="industry-tools">离线结帐／热敏小票／Excel 报表</p></article></div>
+        </div>
+      </section>
+
+      <section class="section data-section" id="data">
+        <div class="wrap data-grid">
+          <div class="section-head">
+            <h2>经营数据保留在您的设备上。</h2>
+            <p>BOOKING-POS 在本机管理经营数据，且不收集经营数据。您可以导出 JSON 备份。</p>
+            <a href="https://qosmio77.github.io/booking-pos-legal/privacy.html" class="inline-link">隐私政策 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="language-list">
+            <h3>界面和单据支持 15 种语言</h3>
+            <ul><li lang="zh-HK">繁體中文（香港）</li><li lang="zh-TW">繁體中文（台灣）</li><li lang="zh-CN">简体中文</li><li lang="en">English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="es">Español</li><li lang="fr">Français</li><li lang="de">Deutsch</li><li lang="pt">Português</li><li lang="it">Italiano</li><li lang="ms">Bahasa Melayu</li><li lang="th">ไทย</li><li lang="vi">Tiếng Việt</li><li lang="id">Bahasa Indonesia</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap price-section" id="pricing">
+        <header class="section-head">
+          <h2>方案及价格</h2>
+        </header>
+        <div class="mobile-price-head">
+          <div><h3>iOS／iPadOS／Android 移动应用</h3><p>五个方案均有 14 天全功能免费试用，试用期间不必预先扣费。</p></div>
+          <div class="segments billing" role="group" aria-label="移动套餐收费周期">
+            <button type="button" data-billing="month" aria-pressed="true">月费</button>
+            <button type="button" data-billing="year" aria-pressed="false">年费</button>
+          </div>
+        </div>
+        <div class="plans" aria-live="polite"><article class="plan"><h4>Starter<span class="plan-subtitle">轻量版</span></h4><p class="plan-audience">小型店家／快闪店</p><p class="plan-price"><strong>HK$<data value="48" data-month="48" data-year="480">48</data></strong><span data-period data-month-label="／月" data-year-label="／年">／月</span></p><p>核心 POS 结帐、正式发票、税项与服务费</p></article><article class="plan"><h4>Salon<span class="plan-subtitle">美业服务版</span></h4><p class="plan-audience">美容、美甲、发廊与按摩</p><p class="plan-price"><strong>HK$<data value="98" data-month="98" data-year="980">98</data></strong><span data-period data-month-label="／月" data-year-label="／年">／月</span></p><p>员工佣金、SKU 历史售价、报表及 Excel、部分退款、店长 PIN</p></article><article class="plan"><h4>Retail<span class="plan-subtitle">零售进销存版</span></h4><p class="plan-audience">零售、时装及杂货店</p><p class="plan-price"><strong>HK$<data value="98" data-month="98" data-year="980">98</data></strong><span data-period data-month-label="／月" data-year-label="／年">／月</span></p><p>采购 PO、SKU 出入库纪录审计、报表及 Excel、部分退款、店长 PIN</p></article><article class="plan"><h4>Pro<span class="plan-subtitle">专业批发版</span></h4><p class="plan-audience">批发贸易及 B2B</p><p class="plan-price"><strong>HK$<data value="138" data-month="138" data-year="1380">138</data></strong><span data-period data-month-label="／月" data-year-label="／年">／月</span></p><p>报价单、五级批发价、客户旧价、PO、出入库纪录、报表及 Excel</p></article><article class="plan"><h4>Flagship<span class="plan-subtitle">全能旗舰版</span></h4><p class="plan-audience">复合型门店及多业务</p><p class="plan-price"><strong>HK$<data value="188" data-month="188" data-year="1888">188</data></strong><span data-period data-month-label="／月" data-year-label="／年">／月</span></p><p>全模块解锁，含佣金、进销存、报价、财务损益及预测</p></article></div>
+        <p class="price-note">以港币（HKD）列示。年付比按月付款更优惠。</p>
+      </section>
+
+      <aside class="wrap roadmap">
+        <div class="roadmap-inner">
+          <div><h2>美容／健身次卡，iOS 优先。</h2><p class="roadmap-status">v1.1 即将推出</p><p>预告计次卡、多项目组合、预付储值卡、有效期管理及 POS 一键扣除使用次数。</p></div>
+        </div>
+      </aside>
+
+      <section class="section wrap faq" id="faq">
+        <header class="section-head"><h2>常见问题</h2><a class="inline-link" href="https://qosmio77.github.io/booking-pos-legal/">BOOKING-POS 支援 <span aria-hidden="true">↗</span></a></header>
+        <div class="faq-list"><details><summary>没有网络时可以收银和查看报表吗？</summary><p>可以。BOOKING-POS 的结帐、进销存、报表及损益分析使用本机数据库。</p></details><details><summary>BOOKING-POS 营运数据放在哪里？</summary><p>经营数据存储在您的设备上。BOOKING-POS 不收集经营数据，也不会将账目上传给第三方。</p></details><details><summary>忘了店长 PIN 怎么办？</summary><p>可使用已启用的 Face ID 或 Touch ID（视乎设备），或使用预先保存的离线恢复代码。</p></details><details><summary>如何由旧设备搬数据去新设备？</summary><p>先在旧设备导出 BOOKING-POS JSON 备份，再在新设备还原。</p></details></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="footer-brand" href="/zh-cn/"><img src="/apps/assets/bookingyou-icon.png" alt="" width="30" height="30"><img src="/apps/assets/app-icon-1024.png" alt="" width="30" height="30"><span>BookingYou 应用程式系列</span></a>
+        <p>© 2026 booking-POS</p>
+      </div>
+      <nav aria-label="BOOKING-POS 支援"><a href="/zh-cn/">返回 BookingYou 官网</a><a href="https://qosmio77.github.io/booking-pos-legal/">BOOKING-POS 支援</a><a href="https://qosmio77.github.io/booking-pos-legal/privacy.html">隐私政策</a><a href="https://qosmio77.github.io/booking-pos-legal/terms.html">使用条款</a><a href="mailto:ky@live.hk">ky@live.hk</a></nav>
+    </div>
+  </footer>
+
+  <dialog id="video-dialog" class="media-dialog" aria-labelledby="video-heading">
+    <div class="dialog-head"><div><h2 id="video-heading">BOOKING-POS 真机演示</h2></div><button class="close-dialog" type="button" data-dialog-close aria-label="关闭">×</button></div>
+    <video controls playsinline preload="none" width="998" height="1930" data-demo-video title="BOOKING-POS 真机演示">
+      <source src="/apps/assets/BOOKING-POS_iPhone_Demo.mp4" type="video/mp4">
+      <a href="/apps/assets/BOOKING-POS_iPhone_Demo.mp4">观看 BOOKING-POS 真机演示</a>
+    </video>
+  </dialog>
+  <dialog id="image-dialog" class="media-dialog image-dialog" aria-labelledby="image-heading">
+    <div class="dialog-head"><h2 id="image-heading">放大截图</h2><button class="close-dialog" type="button" data-dialog-close aria-label="关闭">×</button></div>
+    <img data-large-image alt="" hidden>
+  </dialog>
+</body>
+</html>

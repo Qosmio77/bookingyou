@@ -76,3 +76,10 @@ about 288 KB combined). They are fictional AI-generated scenes, described as
 such in localized alt text. Generation used built-in imagegen; prompt manifest:
 `output/bookingyou-hero-carousel-prompts.json` in the parent AI workspace.
 Rebuild with the existing `render.py`; this work remains a local draft.
+
+
+## BookingYou 應用系列
+
+`app_suite/content.py` 維護共同產品資料、方案價格、港繁及英文文案。`app_suite/locales/` 維護其餘 13 種語言，生成時會驗證翻譯欄位及項目數。`app_suite/page.html` 為共用模板。完整 `render.py` 會生成 15 語應用系列頁、首頁導覽入口及 sitemap。單獨重建系列頁可從 `docs/_src` 執行 `python3 -B -m app_suite.build`。
+
+BOOKING-POS 官方 Icon、24 張繁中／英文截圖原檔及由真機片段剪輯的 iPhone 示範位於 `docs/apps/assets/`。其他語言頁引用現有原圖並標明截圖語言。BookingYou 使用 `docs/assets/webbook/` 內的官方網頁預約截圖。下載連結依正式發佈狀態更新。

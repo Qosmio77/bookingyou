@@ -1,0 +1,256 @@
+{
+  "ui": {
+    "title": "Aplicaciones BookingYou | Reservas y BOOKING-POS",
+    "description": "Gestiona citas con BookingYou y usa BOOKING-POS para ventas sin conexión, inventario, pérdidas y ganancias y previsiones.",
+    "language": "Cambiar idioma",
+    "media_note": "Idioma de las capturas",
+    "skip": "Ir al contenido",
+    "series": "Aplicaciones BookingYou",
+    "menu": "Menú",
+    "nav": [
+      "Aplicaciones",
+      "Apps móviles",
+      "Precios",
+      "Preguntas"
+    ],
+    "hero": [
+      "De la reserva al cobro,",
+      "y del cobro al beneficio."
+    ],
+    "intro": "Organiza las citas con BookingYou. Gestiona ventas sin conexión, existencias y resultados con BOOKING-POS.",
+    "demo": "Ver la demo del TPV",
+    "video_title": "BOOKING-POS en un iPhone real",
+    "close": "Cerrar",
+    "preview_label": "Cambiar la aplicación de la vista previa",
+    "device_label": "Elegir dispositivo",
+    "scene_label": "Elegir pantalla",
+    "zoom": "Ampliar captura",
+    "image_error": "No se pudo cargar la captura. Vuelve a intentarlo.",
+    "sample": "Pantallas reales con datos de demostración.",
+    "booking_preview": "Reserva web de BookingYou",
+    "scene_tabs": [
+      "Caja",
+      "Recibo",
+      "Albarán",
+      "Resultados",
+      "Previsión",
+      "Panel"
+    ],
+    "products_title": "Dos aplicaciones para cada etapa de la visita.",
+    "products_intro": "Úsalas por separado o combínalas en el trabajo diario. Cada aplicación conserva sus propios registros de citas o ventas.",
+    "booking_title": "BookingYou para reservas",
+    "booking_intro": "Publica horarios y reúne citas de teléfono, mensajes, visitas y web en un calendario. Los clientes solicitan una cita en el navegador por enlace o QR y el negocio la confirma.",
+    "booking_facts": [
+      "Calendario, citas en nombre del cliente, cambios y recordatorios",
+      "Funciones básicas gratuitas, sin comisión por cita",
+      "iOS, Android y reservas web"
+    ],
+    "booking_cta": "Conocer BookingYou",
+    "pos_title": "BOOKING-POS para tiendas",
+    "pos_intro": "Cobra sin conexión. Gestiona existencias, compras, presupuestos, cierres, pérdidas y ganancias y previsiones de tesorería.",
+    "pos_facts": [
+      "100 % diseñado para trabajar sin conexión, sin recopilar datos del negocio",
+      "iPhone / iPad / Android",
+      "14 días con todas las funciones"
+    ],
+    "pos_cta": "Conocer BOOKING-POS",
+    "workflow_title": "Un día en el negocio",
+    "workflow": [
+      [
+        "Recibir y confirmar reservas",
+        "BookingYou"
+      ],
+      [
+        "Organizar citas y enviar recordatorios",
+        "BookingYou"
+      ],
+      [
+        "Atender y cobrar",
+        "BOOKING-POS"
+      ],
+      [
+        "Cerrar la caja y revisar resultados",
+        "BOOKING-POS"
+      ]
+    ],
+    "pos_heading": "Sigue vendiendo sin conexión. Conoce tu beneficio.",
+    "pos_lead": "Para pequeños comercios, salones, minoristas y mayoristas de Hong Kong y Asia. Guarda los registros en el dispositivo, desde la primera venta hasta el beneficio neto.",
+    "modules_title": "De la primera venta a la contabilidad.",
+    "modules_intro": "Diez módulos disponibles. Consulta cada función y sus pantallas reales.",
+    "preview_cta": "Ver pantalla real",
+    "details": "Detalles de la función",
+    "pnl_title": "Conoce el beneficio neto además de las ventas.",
+    "pnl_intro": "Reúne ingresos, costes y gastos en la cuenta de resultados. Compara escenarios de tesorería a entre 3 y 12 meses.",
+    "industry_title": "Empieza con una plantilla para tu negocio.",
+    "industry_intro": "Elige una de las seis plantillas sectoriales o parte de una base de datos vacía.",
+    "privacy_title": "Los registros se quedan en tu dispositivo.",
+    "privacy_body": "BOOKING-POS guarda los datos del negocio localmente y no los recopila. Puedes exportar una copia de seguridad en JSON.",
+    "languages_title": "Interfaz y recibos en 15 idiomas",
+    "pricing_title": "Planes y precios",
+    "mobile_plan": "Aplicaciones para iOS, iPadOS y Android",
+    "mobile_trial": "Cada plan incluye 14 días gratis con todas las funciones y sin cobro por adelantado durante la prueba.",
+    "billing": "Periodo de facturación móvil",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "month": "/mes",
+    "year": "/año",
+    "price_note": "Precios en dólares de Hong Kong (HKD). El pago anual cuesta menos que el pago mes a mes.",
+    "roadmap": "v1.1 Próximamente",
+    "roadmap_title": "Bonos de estética y fitness, primero en iOS.",
+    "roadmap_body": "Planeamos bonos por sesiones, paquetes de servicios, saldo prepago, fechas de caducidad y canje en caja con un toque.",
+    "faq": "Preguntas frecuentes",
+    "support": "Soporte de BOOKING-POS",
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "back": "Volver a BookingYou"
+  },
+  "frames": [
+    "Cobro e historial de precios por SKU",
+    "Cobro y recibo",
+    "Albarán sin importes",
+    "Pérdidas y ganancias",
+    "Previsión de tesorería y beneficios",
+    "Panel de gestión"
+  ],
+  "modules": [
+    [
+      "Cobro en TPV",
+      "Escanea códigos, pausa pedidos, registra pagos divididos y consulta precios anteriores.",
+      "Lectura de códigos con la cámara, cuatro diseños, descuentos por artículo o pedido, impuestos y servicios. Registra efectivo, FPS, PayMe, AlipayHK, WeChat Pay, tarjetas y Apple Pay."
+    ],
+    [
+      "Pedidos, albaranes y devoluciones",
+      "Imprime recibos térmicos, facturas y albaranes sin importes.",
+      "Exporta o imprime recibos de 57/80 mm y facturas A4/A5. Anula un pedido o devuelve artículos y elige si repones existencias."
+    ],
+    [
+      "Presupuestos",
+      "Aplica tarifas y descuentos por cliente y convierte el presupuesto en pedido de venta.",
+      "Cinco tarifas mayoristas, seguimiento de estado, duplicado de presupuestos y exportación a PDF A4 o Excel."
+    ],
+    [
+      "Órdenes de compra",
+      "Repón inventario y recibe mercancía en entregas parciales.",
+      "Crea una orden con los artículos bajo mínimos. Registra la recepción parcial o total y actualiza el coste medio ponderado móvil."
+    ],
+    [
+      "Informes de ventas e inventario",
+      "Consulta ventas, margen bruto y valoración de existencias. Exporta ocho hojas Excel.",
+      "Filtra por fecha para ver coste de ventas, compras, conversión de presupuestos, medios de pago, productos y mejores clientes."
+    ],
+    [
+      "Contabilidad y previsiones",
+      "Registra gastos como alquiler y salarios para calcular el beneficio neto.",
+      "Copia gastos recurrentes y compara escenarios conservador, base y optimista de tesorería y beneficio a entre 3 y 12 meses."
+    ],
+    [
+      "Cierre diario",
+      "Concilia pagos y detecta diferencias de efectivo.",
+      "El informe Z registra fondo inicial, ingresos por medio de pago, efectivo contado y diferencia de caja."
+    ],
+    [
+      "Inventario y auditoría en dos pasos",
+      "Dos confirmaciones y un motivo para ajustar el stock. El ajuste queda en el registro de movimientos.",
+      "Distingue productos y servicios. Hasta tres códigos de barras y cinco tarifas por producto. El modo sin imágenes admite entre 50 000 y 100 000 SKU."
+    ],
+    [
+      "Clientes y comisiones del personal",
+      "Consulta compras, puntos y descuentos. Asigna un responsable en caja.",
+      "Configura cinco tarifas, descuentos y comisiones. Exporta la liquidación del periodo a Excel."
+    ],
+    [
+      "Panel de gestión y permisos",
+      "Revisa ventas, margen bruto, pedidos pendientes y existencias bajas.",
+      "El PIN de gestión restringe costes, anulaciones, descuentos y ajustes. Face ID o Touch ID en equipos compatibles y código de recuperación sin conexión."
+    ]
+  ],
+  "plans": [
+    [
+      "Inicial",
+      "Pequeñas tiendas y puestos temporales",
+      "Caja, facturas, impuestos y recargos de servicio"
+    ],
+    [
+      "Estética",
+      "Estética, uñas, peluquería y masajes",
+      "Comisiones, historial de precios por SKU, informes y Excel, devoluciones parciales y PIN de gestión"
+    ],
+    [
+      "Comercio",
+      "Comercios, moda y tiendas de barrio",
+      "Órdenes de compra, auditoría de stock, informes y Excel, devoluciones parciales y PIN de gestión"
+    ],
+    [
+      "Mayorista",
+      "Venta mayorista y B2B",
+      "Presupuestos, cinco tarifas mayoristas, historial de precios por cliente, compras, movimientos e informes Excel"
+    ],
+    [
+      "Completo",
+      "Negocios mixtos y multiservicio",
+      "Todos los módulos, incluidas comisiones, inventario, presupuestos, contabilidad y previsiones"
+    ]
+  ],
+  "platforms": [
+    [
+      "14 días con todas las funciones",
+      "Escaneo continuo con cámara, AirPrint, Face ID o Touch ID y suscripciones StoreKit 2.",
+      "Próximamente en App Store"
+    ],
+    [
+      "14 días con todas las funciones",
+      "CameraX y ML Kit, base de datos sin conexión y copia de seguridad en JSON. Elige un plan tras la prueba.",
+      "Google Play / APK próximamente"
+    ]
+  ],
+  "industries": [
+    [
+      "Estética y peluquería",
+      "Reserva tratamientos con BookingYou. Asigna al personal en BOOKING-POS y liquida su comisión.",
+      "Citas, comisiones y devoluciones parciales"
+    ],
+    [
+      "Comercio minorista",
+      "Gestiona ventas, compras y stock en BOOKING-POS. Reserva pruebas o consultas con BookingYou.",
+      "Códigos de barras, compras y auditoría"
+    ],
+    [
+      "Mayoristas",
+      "Prepara presupuestos con tarifas por cliente, pásalos a pedidos y emite un albarán sin importes.",
+      "Tarifas mayoristas, pedidos y albaranes"
+    ],
+    [
+      "Servicios profesionales y clínicas",
+      "Organiza las consultas con BookingYou y factura servicios sin inventario con BOOKING-POS.",
+      "Citas, servicios y facturas"
+    ],
+    [
+      "Cafeterías y comida ligera",
+      "Registra cobros con varios medios de pago y concilia la caja al cerrar.",
+      "Caja rápida, pagos divididos y cierre"
+    ],
+    [
+      "Mercados y tiendas efímeras",
+      "Cobra aunque el recinto se quede sin internet. Guarda las ventas y exporta el informe al cierre.",
+      "TPV sin conexión, recibos térmicos e informes Excel"
+    ]
+  ],
+  "faq": [
+    [
+      "¿Se puede cobrar y consultar informes sin internet?",
+      "Sí. La base local gestiona ventas, inventario, informes y resultados."
+    ],
+    [
+      "¿Dónde guarda BOOKING-POS mis registros?",
+      "En tu dispositivo. BOOKING-POS no recopila datos del negocio ni los envía a terceros."
+    ],
+    [
+      "¿Qué hago si olvido el PIN de gestión?",
+      "Usa Face ID o Touch ID si ya está activado en un equipo compatible, o el código de recuperación sin conexión."
+    ],
+    [
+      "¿Cómo traslado los datos a otro dispositivo?",
+      "Exporta una copia JSON de BOOKING-POS y restáurala en el dispositivo nuevo."
+    ]
+  ]
+}
