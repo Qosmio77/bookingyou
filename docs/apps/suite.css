@@ -239,7 +239,6 @@ img { display: block; max-width: 100%; height: auto; }
   background: #225add;
 }
 .demo-button:hover { background: #194ac3; }
-.demo-button small { color: #e3edff; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
 .play {
   flex: none;
   border-block: 5px solid transparent;

@@ -3,7 +3,6 @@
 LEGAL = 'https://qosmio77.github.io/booking-pos-legal/'
 VIDEO = 'BOOKING-POS_iPhone_Demo.mp4'
 VIDEO_REVISION = '2cc2cb6eaebb'
-VIDEO_TIME = '0:46'
 FRAMES = {
     'checkout': ('01_pos_checkout.png', '收銀主畫面及 SKU 舊價', 'Checkout and SKU price history'),
     'receipt': ('02_receipt_checkout_complete.png', '結帳與收據', 'Checkout and receipt'),
