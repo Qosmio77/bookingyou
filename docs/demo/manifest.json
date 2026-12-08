@@ -1,0 +1,19 @@
+{
+  "name": "BOOKING-POS 門市收銀系統",
+  "short_name": "BOOKING-POS",
+  "description": "跨平台門市 POS 收銀、庫存管理、會員積分與日結系統",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "./"
+}
