@@ -16,7 +16,7 @@
   const note = preview.querySelector('[data-preview-note]');
   const mediaNotes = [...note.querySelectorAll('[data-note-app]')];
   const mediaError = note.querySelector('[data-note-error]');
-  const pair = preview.querySelector('.hardware-pair');
+  const stage = preview.querySelector('.device-stage');
   let currentScene = scenes[0];
   let sceneRequest = 0;
   let billing = 'month';
@@ -52,8 +52,8 @@
 
   function setDevice(value) {
     device = value === 'iphone' ? value : 'ipad';
-    pair.dataset.selectedDevice = device;
     for (const button of devices) button.setAttribute('aria-pressed', String(button.dataset.device === device));
+    for (const screen of screens) screen.closest('button').hidden = screen.dataset.screen !== device;
     updateLanguageLinks();
   }
 
@@ -61,11 +61,11 @@
     if (!button) return;
     const request = ++sceneRequest;
     if (button === currentScene) {
-      pair.removeAttribute('aria-busy');
+      stage.removeAttribute('aria-busy');
       showMediaNote();
       return;
     }
-    pair.setAttribute('aria-busy', 'true');
+    stage.setAttribute('aria-busy', 'true');
     try {
       const updates = screens.map((element) => {
         const name = element.dataset.screen === 'ipad' ? 'ipad-13' : 'iphone-69';
@@ -87,7 +87,7 @@
     } catch {
       if (request === sceneRequest) showMediaNote(app === 'pos');
     } finally {
-      if (request === sceneRequest) pair.removeAttribute('aria-busy');
+      if (request === sceneRequest) stage.removeAttribute('aria-busy');
     }
   }
 
@@ -109,6 +109,7 @@
   for (const link of document.querySelectorAll('[data-jump-scene]')) {
     link.addEventListener('click', () => {
       setApp('pos');
+      setDevice('ipad');
       setScene(scenes.find(button => button.dataset.scene === link.dataset.jumpScene));
     });
   }
@@ -123,17 +124,8 @@
     });
   }
 
-  const videoDialog = document.querySelector('#video-dialog');
-  const video = videoDialog.querySelector('video');
   const imageDialog = document.querySelector('#image-dialog');
   const largeImage = imageDialog.querySelector('[data-large-image]');
-  document.querySelector('[data-video-open]').addEventListener('click', () => {
-    videoDialog.showModal();
-    video.play().catch(() => {
-      // Native controls remain ready if the browser blocks autoplay.
-    });
-  });
-  videoDialog.addEventListener('close', () => video.pause());
   for (const button of document.querySelectorAll('[data-zoom]')) {
     button.addEventListener('click', () => {
       const image = button.querySelector('img');
@@ -143,15 +135,13 @@
       imageDialog.showModal();
     });
   }
-  for (const dialog of [videoDialog, imageDialog]) {
-    dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => {
-      if (event.target !== dialog) return;
-      const bounds = dialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-    });
-  }
+  imageDialog.querySelector('[data-dialog-close]').addEventListener('click', () => imageDialog.close());
+  imageDialog.addEventListener('click', (event) => {
+    if (event.target !== imageDialog) return;
+    const bounds = imageDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) imageDialog.close();
+  });
   const menus = [...document.querySelectorAll('.mobile-menu, .locale-menu')];
   for (const menu of menus) {
     for (const link of menu.querySelectorAll('a')) link.addEventListener('click', () => { menu.open = false; });

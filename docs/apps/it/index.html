@@ -9,14 +9,14 @@
   <link rel="canonical" href="https://bookingyou.app/apps/it/">
   <link rel="alternate" hreflang="zh-HK" href="https://bookingyou.app/apps/"><link rel="alternate" hreflang="zh-TW" href="https://bookingyou.app/apps/zh-tw/"><link rel="alternate" hreflang="zh-CN" href="https://bookingyou.app/apps/zh-cn/"><link rel="alternate" hreflang="en" href="https://bookingyou.app/apps/en/"><link rel="alternate" hreflang="ja" href="https://bookingyou.app/apps/ja/"><link rel="alternate" hreflang="ko" href="https://bookingyou.app/apps/ko/"><link rel="alternate" hreflang="es" href="https://bookingyou.app/apps/es/"><link rel="alternate" hreflang="fr" href="https://bookingyou.app/apps/fr/"><link rel="alternate" hreflang="de" href="https://bookingyou.app/apps/de/"><link rel="alternate" hreflang="pt" href="https://bookingyou.app/apps/pt/"><link rel="alternate" hreflang="it" href="https://bookingyou.app/apps/it/"><link rel="alternate" hreflang="ms" href="https://bookingyou.app/apps/ms/"><link rel="alternate" hreflang="th" href="https://bookingyou.app/apps/th/"><link rel="alternate" hreflang="vi" href="https://bookingyou.app/apps/vi/"><link rel="alternate" hreflang="id" href="https://bookingyou.app/apps/id/"><link rel="alternate" hreflang="x-default" href="https://bookingyou.app/apps/">
   <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
-  <link rel="stylesheet" href="/apps/suite.css">
+  <link rel="stylesheet" href="/apps/suite.css?v=20261208-ipad">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BookingYou">
   <meta property="og:title" content="App BookingYou | Prenotazioni e BOOKING-POS">
   <meta property="og:description" content="Gestisci appuntamenti con BookingYou e cassa offline, scorte, conto economico e previsioni con BOOKING-POS.">
   <meta property="og:url" content="https://bookingyou.app/apps/it/">
   <meta property="og:image" content="https://bookingyou.app/apps/assets/app-icon-1024.png">
-  <script src="/apps/suite.js" defer></script>
+  <script src="/apps/suite.js?v=20261208-ipad" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
@@ -47,7 +47,6 @@
         <div class="hero-copy">
           <h1>Dalla prenotazione alla vendita, fino all’utile netto.</h1>
           <p>Gestisci gli appuntamenti con BookingYou. Usa BOOKING-POS per cassa offline, scorte e conto economico.</p>
-          <button type="button" class="demo-button" data-video-open><span class="play" aria-hidden="true"></span>Guarda la demo del POS</button>
         </div>
         <div class="workbench" id="preview" data-preview>
           <div class="workbench-head">
@@ -56,13 +55,13 @@
               <button type="button" data-app="pos" aria-pressed="true">BOOKING-POS</button>
             </div>
             <div class="segments device-tabs" role="group" aria-label="Scegli dispositivo" data-device-options>
-              <button type="button" data-device="ipad" aria-pressed="true">iPad</button>
+              <button type="button" data-device="ipad" aria-pressed="true">Demo su iPad</button>
               <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
             </div>
           </div>
           <div class="showroom" data-app-view="pos">
-            <div class="hardware-pair" data-selected-device="ipad">
-              <button type="button" class="hardware ipad" data-zoom aria-label="Ingrandisci schermata: iPad"><img src="/apps/assets/ipad-13-en/01_pos_checkout.png" alt="iPad · Cassa e storico dei prezzi per SKU" width="2752" height="2064" decoding="async" fetchpriority="high" data-screen="ipad"></button><button type="button" class="hardware iphone" data-zoom aria-label="Ingrandisci schermata: iPhone"><img src="/apps/assets/iphone-69-en/01_pos_checkout.png" alt="iPhone · Cassa e storico dei prezzi per SKU" width="1320" height="2868" decoding="async"  data-screen="iphone"></button>
+            <div class="device-stage">
+              <button type="button" class="hardware ipad" data-zoom aria-label="Ingrandisci schermata: iPad"><img src="/apps/assets/ipad-13-en/01_pos_checkout.png" alt="iPad · Cassa e storico dei prezzi per SKU" width="2752" height="2064" decoding="async" fetchpriority="high" data-screen="ipad"></button><button type="button" class="hardware iphone" data-zoom aria-label="Ingrandisci schermata: iPhone" hidden><img src="/apps/assets/iphone-69-en/01_pos_checkout.png" alt="iPhone · Cassa e storico dei prezzi per SKU" width="1320" height="2868" decoding="async"  data-screen="iphone"></button>
             </div>
             <div class="scene-tabs" role="group" aria-label="Scegli schermata"><button type="button" data-scene="checkout" data-file="01_pos_checkout.png" data-alt="Cassa e storico dei prezzi per SKU" aria-pressed="true">Cassa</button><button type="button" data-scene="receipt" data-file="02_receipt_checkout_complete.png" data-alt="Cassa e ricevuta" aria-pressed="false">Ricevuta</button><button type="button" data-scene="delivery" data-file="03_delivery_note_no_price.png" data-alt="Bolla senza prezzi" aria-pressed="false">Bolla</button><button type="button" data-scene="pnl" data-file="04_accounting_pnl_net_profit.png" data-alt="Conto economico e utile netto" aria-pressed="false">Utile e perdita</button><button type="button" data-scene="forecast" data-file="05_accounting_forecast.png" data-alt="Previsione di cassa e utile" aria-pressed="false">Previsioni</button><button type="button" data-scene="dashboard" data-file="06_manager_dashboard.png" data-alt="Dashboard gestionale" aria-pressed="false">Riepilogo</button></div>
           </div>
@@ -201,13 +200,6 @@
     </div>
   </footer>
 
-  <dialog id="video-dialog" class="media-dialog" aria-labelledby="video-heading">
-    <div class="dialog-head"><div><h2 id="video-heading">BOOKING-POS su un iPhone</h2></div><button class="close-dialog" type="button" data-dialog-close aria-label="Chiudi">×</button></div>
-    <video controls playsinline preload="none" width="998" height="1930" data-demo-video title="BOOKING-POS su un iPhone">
-      <source src="/apps/assets/BOOKING-POS_iPhone_Demo.mp4?v=2cc2cb6eaebb" type="video/mp4">
-      <a href="/apps/assets/BOOKING-POS_iPhone_Demo.mp4?v=2cc2cb6eaebb">Guarda la demo del POS</a>
-    </video>
-  </dialog>
   <dialog id="image-dialog" class="media-dialog image-dialog" aria-labelledby="image-heading">
     <div class="dialog-head"><h2 id="image-heading">Ingrandisci schermata</h2><button class="close-dialog" type="button" data-dialog-close aria-label="Chiudi">×</button></div>
     <img data-large-image alt="" hidden>

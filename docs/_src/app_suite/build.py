@@ -6,7 +6,7 @@ import re
 from string import Template
 from xml.etree import ElementTree as ET
 
-from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS, VIDEO, VIDEO_REVISION
+from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1]
@@ -104,7 +104,8 @@ def localized_page(locale):
     locale_html = lang_link('zh-HK', locale, '繁中') + lang_link('en', locale, 'EN')
     all_locale_html = ''.join(lang_link(code, locale) for code, _ in LANGUAGES)
     device_html = ''.join(
-        f'<button type="button" class="hardware {device}" data-zoom aria-label="{t["zoom"]}: {label}">'
+        f'<button type="button" class="hardware {device}" data-zoom aria-label="{t["zoom"]}: {label}"'
+        + (' hidden' if device == 'iphone' else '') + '>'
         + screenshot(pos_media, device, 'checkout', f'{label} · {labels["checkout"]}',
                      attrs=f'data-screen="{device}"')
         + '</button>'
@@ -186,7 +187,7 @@ def localized_page(locale):
         industry_controls=''.join(industry_controls), industry_panels=''.join(industry_panels),
         languages_html=''.join(f'<li lang="{code}">{escape(name)}</li>' for code, name in LANGUAGES),
         plans_html=''.join(plans_html), faq_html=faq_html, legal_url=LEGAL,
-        privacy_url=LEGAL + 'privacy.html', terms_url=LEGAL + 'terms.html', video_file=f"{VIDEO}?v={VIDEO_REVISION}"
+        privacy_url=LEGAL + 'privacy.html', terms_url=LEGAL + 'terms.html'
     )
 
 
