@@ -479,7 +479,7 @@ img { display: block; max-width: 100%; height: auto; }
 .industry-panels p { color: var(--muted); margin-top: 9px; }
 .industry-panels .industry-tools { color: var(--blue-ink); font-weight: 700; margin-top: 15px; }
 
-.interactive-demo { margin-block: clamp(24px, 3.1vw, 42px) clamp(33px, 4.5vw, 58px); }
+.interactive-demo { padding-top: clamp(32px, 4vw, 56px); }
 .interactive-demo-head {
   display: flex;
   align-items: center;
