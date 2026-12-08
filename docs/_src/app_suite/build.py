@@ -6,7 +6,7 @@ import re
 from string import Template
 from xml.etree import ElementTree as ET
 
-from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS, VIDEO, VIDEO_TIME
+from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS, VIDEO, VIDEO_REVISION, VIDEO_TIME
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1]
@@ -186,7 +186,7 @@ def localized_page(locale):
         industry_controls=''.join(industry_controls), industry_panels=''.join(industry_panels),
         languages_html=''.join(f'<li lang="{code}">{escape(name)}</li>' for code, name in LANGUAGES),
         plans_html=''.join(plans_html), faq_html=faq_html, legal_url=LEGAL,
-        privacy_url=LEGAL + 'privacy.html', terms_url=LEGAL + 'terms.html', video_file=VIDEO, video_time=VIDEO_TIME
+        privacy_url=LEGAL + 'privacy.html', terms_url=LEGAL + 'terms.html', video_file=f"{VIDEO}?v={VIDEO_REVISION}", video_time=VIDEO_TIME
     )
 
 
@@ -228,7 +228,7 @@ def extend_sitemap():
     for page in PAGES.values():
         entry = ET.SubElement(root, f'{{{sm}}}url')
         ET.SubElement(entry, f'{{{sm}}}loc').text = BASE + page
-        ET.SubElement(entry, f'{{{sm}}}lastmod').text = '2026-12-07'
+        ET.SubElement(entry, f'{{{sm}}}lastmod').text = '2026-12-08'
         for code, route in {**PAGES, 'x-default': PAGES['zh-HK']}.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=BASE + route)
     ET.indent(tree, space='  ')
