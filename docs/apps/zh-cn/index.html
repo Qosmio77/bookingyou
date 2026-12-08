@@ -9,14 +9,14 @@
   <link rel="canonical" href="https://bookingyou.app/apps/zh-cn/">
   <link rel="alternate" hreflang="zh-HK" href="https://bookingyou.app/apps/"><link rel="alternate" hreflang="zh-TW" href="https://bookingyou.app/apps/zh-tw/"><link rel="alternate" hreflang="zh-CN" href="https://bookingyou.app/apps/zh-cn/"><link rel="alternate" hreflang="en" href="https://bookingyou.app/apps/en/"><link rel="alternate" hreflang="ja" href="https://bookingyou.app/apps/ja/"><link rel="alternate" hreflang="ko" href="https://bookingyou.app/apps/ko/"><link rel="alternate" hreflang="es" href="https://bookingyou.app/apps/es/"><link rel="alternate" hreflang="fr" href="https://bookingyou.app/apps/fr/"><link rel="alternate" hreflang="de" href="https://bookingyou.app/apps/de/"><link rel="alternate" hreflang="pt" href="https://bookingyou.app/apps/pt/"><link rel="alternate" hreflang="it" href="https://bookingyou.app/apps/it/"><link rel="alternate" hreflang="ms" href="https://bookingyou.app/apps/ms/"><link rel="alternate" hreflang="th" href="https://bookingyou.app/apps/th/"><link rel="alternate" hreflang="vi" href="https://bookingyou.app/apps/vi/"><link rel="alternate" hreflang="id" href="https://bookingyou.app/apps/id/"><link rel="alternate" hreflang="x-default" href="https://bookingyou.app/apps/">
   <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
-  <link rel="stylesheet" href="/apps/suite.css">
+  <link rel="stylesheet" href="/apps/suite.css?v=20261208-ipad">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BookingYou">
   <meta property="og:title" content="BookingYou 应用系列｜预约管理与 BOOKING-POS 收银">
   <meta property="og:description" content="BookingYou 管理预约及排期，BOOKING-POS 处理离线结帐、进销存、损益及预测。">
   <meta property="og:url" content="https://bookingyou.app/apps/zh-cn/">
   <meta property="og:image" content="https://bookingyou.app/apps/assets/app-icon-1024.png">
-  <script src="/apps/suite.js" defer></script>
+  <script src="/apps/suite.js?v=20261208-ipad" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -47,7 +47,6 @@
         <div class="hero-copy">
           <h1>从预约到收银，再到盈亏分析。</h1>
           <p>用 BookingYou 管理预约和日程。BOOKING-POS 支持离线收银、库存管理、日结和盈亏预测。</p>
-          <button type="button" class="demo-button" data-video-open><span class="play" aria-hidden="true"></span>观看 BOOKING-POS 真机演示</button>
         </div>
         <div class="workbench" id="preview" data-preview>
           <div class="workbench-head">
@@ -56,13 +55,13 @@
               <button type="button" data-app="pos" aria-pressed="true">BOOKING-POS</button>
             </div>
             <div class="segments device-tabs" role="group" aria-label="选择设备" data-device-options>
-              <button type="button" data-device="ipad" aria-pressed="true">iPad</button>
+              <button type="button" data-device="ipad" aria-pressed="true">iPad 演示</button>
               <button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
             </div>
           </div>
           <div class="showroom" data-app-view="pos">
-            <div class="hardware-pair" data-selected-device="ipad">
-              <button type="button" class="hardware ipad" data-zoom aria-label="放大截图: iPad"><img src="/apps/assets/ipad-13-zh-HK/01_pos_checkout.png" alt="iPad · 结帐主界面及 SKU 历史售价" width="2752" height="2064" decoding="async" fetchpriority="high" data-screen="ipad"></button><button type="button" class="hardware iphone" data-zoom aria-label="放大截图: iPhone"><img src="/apps/assets/iphone-69-zh-HK/01_pos_checkout.png" alt="iPhone · 结帐主界面及 SKU 历史售价" width="1320" height="2868" decoding="async"  data-screen="iphone"></button>
+            <div class="device-stage">
+              <button type="button" class="hardware ipad" data-zoom aria-label="放大截图: iPad"><img src="/apps/assets/ipad-13-zh-HK/01_pos_checkout.png" alt="iPad · 结帐主界面及 SKU 历史售价" width="2752" height="2064" decoding="async" fetchpriority="high" data-screen="ipad"></button><button type="button" class="hardware iphone" data-zoom aria-label="放大截图: iPhone" hidden><img src="/apps/assets/iphone-69-zh-HK/01_pos_checkout.png" alt="iPhone · 结帐主界面及 SKU 历史售价" width="1320" height="2868" decoding="async"  data-screen="iphone"></button>
             </div>
             <div class="scene-tabs" role="group" aria-label="选择功能界面"><button type="button" data-scene="checkout" data-file="01_pos_checkout.png" data-alt="结帐主界面及 SKU 历史售价" aria-pressed="true">结帐</button><button type="button" data-scene="receipt" data-file="02_receipt_checkout_complete.png" data-alt="结帐与小票" aria-pressed="false">小票</button><button type="button" data-scene="delivery" data-file="03_delivery_note_no_price.png" data-alt="无金额送货单" aria-pressed="false">送货单</button><button type="button" data-scene="pnl" data-file="04_accounting_pnl_net_profit.png" data-alt="财务损益与净利润" aria-pressed="false">损益</button><button type="button" data-scene="forecast" data-file="05_accounting_forecast.png" data-alt="现金流与利润预测" aria-pressed="false">预测</button><button type="button" data-scene="dashboard" data-file="06_manager_dashboard.png" data-alt="店长总览" aria-pressed="false">总览</button></div>
           </div>
@@ -201,13 +200,6 @@
     </div>
   </footer>
 
-  <dialog id="video-dialog" class="media-dialog" aria-labelledby="video-heading">
-    <div class="dialog-head"><div><h2 id="video-heading">BOOKING-POS 真机演示</h2></div><button class="close-dialog" type="button" data-dialog-close aria-label="关闭">×</button></div>
-    <video controls playsinline preload="none" width="998" height="1930" data-demo-video title="BOOKING-POS 真机演示">
-      <source src="/apps/assets/BOOKING-POS_iPhone_Demo.mp4?v=2cc2cb6eaebb" type="video/mp4">
-      <a href="/apps/assets/BOOKING-POS_iPhone_Demo.mp4?v=2cc2cb6eaebb">观看 BOOKING-POS 真机演示</a>
-    </video>
-  </dialog>
   <dialog id="image-dialog" class="media-dialog image-dialog" aria-labelledby="image-heading">
     <div class="dialog-head"><h2 id="image-heading">放大截图</h2><button class="close-dialog" type="button" data-dialog-close aria-label="关闭">×</button></div>
     <img data-large-image alt="" hidden>

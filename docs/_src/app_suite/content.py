@@ -1,8 +1,6 @@
 """Product facts from the BOOKING-POS brief and the BookingYou public site."""
 
 LEGAL = 'https://qosmio77.github.io/booking-pos-legal/'
-VIDEO = 'BOOKING-POS_iPhone_Demo.mp4'
-VIDEO_REVISION = '2cc2cb6eaebb'
 FRAMES = {
     'checkout': ('01_pos_checkout.png', '收銀主畫面及 SKU 舊價', 'Checkout and SKU price history'),
     'receipt': ('02_receipt_checkout_complete.png', '結帳與收據', 'Checkout and receipt'),
@@ -135,7 +133,7 @@ COPY = {
         'language': '切換語言', 'media_note': '截圖語言', 'skip': '跳到主要內容', 'series': 'BookingYou 應用系列', 'menu': '選單', 'nav': ('兩款 App', '流動 App', '方案價格', '常見問題'),
         'hero': ('由預約到收銀，', '再到會計損益。'),
         'intro': 'BookingYou 管預約同日程。用 BOOKING-POS 喺 iPhone、iPad 同 Android 離線收銀、管理庫存同睇損益。',
-        'demo': '睇 BOOKING-POS 真機示範', 'video_title': 'BOOKING-POS 真機示範',
+        'demo': 'iPad 示範',
         'close': '關閉', 'preview_label': '切換產品預覽',
         'device_label': '選擇裝置', 'scene_label': '選擇功能畫面', 'zoom': '放大截圖', 'image_error': '畫面暫時載入唔到，請再試。',
         'sample': '實際產品畫面，內容為示範資料。', 'booking_preview': 'BookingYou 網頁預約畫面',
@@ -178,7 +176,7 @@ COPY = {
         'language': 'Change language', 'media_note': 'Screenshot language', 'skip': 'Skip to content', 'series': 'BookingYou apps', 'menu': 'Menu', 'nav': ('The apps', 'Mobile apps', 'Pricing', 'FAQ'),
         'hero': ('Bookings, sales', 'and profit.'),
         'intro': 'Manage appointments in BookingYou. Use BOOKING-POS on iPhone, iPad and Android for offline checkout, stock and P&L.',
-        'demo': 'Watch the POS demo', 'video_title': 'BOOKING-POS on a real iPhone',
+        'demo': 'iPad demo',
         'close': 'Close', 'preview_label': 'Switch product preview',
         'device_label': 'Choose a device', 'scene_label': 'Choose a feature screen', 'zoom': 'Enlarge screenshot', 'image_error': 'The screenshot could not load. Please try again.',
         'sample': 'Actual product screens with demonstration data.', 'booking_preview': 'BookingYou web booking',

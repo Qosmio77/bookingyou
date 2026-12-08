@@ -222,28 +222,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .hero h1:lang(th) { line-height: 1.22; }
 .hero-copy p { color: var(--on-dark); text-wrap: balance; max-width: 63ch; }
-.demo-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  max-width: 100%;
-  padding: 9px 17px;
-  border: 1px solid #527eef;
-  border-radius: 7px;
-  font-size: var(--text-body);
-  line-height: 1.35;
-  font-weight: 700;
-  color: var(--white);
-  background: #225add;
-}
-.demo-button:hover { background: #194ac3; }
-.play {
-  flex: none;
-  border-block: 5px solid transparent;
-  border-left: 8px solid currentColor;
-}
 .workbench { width: min(100%, 950px); margin: 21px auto 0; }
 .workbench-head {
   display: flex;
@@ -279,17 +257,16 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--white);
   background: #1a3e70;
 }
-.hardware-pair {
-  --stage-height: clamp(10.625rem, 43vw, 26.75rem);
+.device-stage {
   position: relative;
   isolation: isolate;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  gap: clamp(8px, 2vw, 25px);
-  min-height: var(--stage-height);
+  display: grid;
+  place-items: center;
+  width: min(100%, 700px);
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
 }
-.hardware-pair::before {
+.device-stage::before {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -298,7 +275,6 @@ img { display: block; max-width: 100%; height: auto; }
   background: radial-gradient(ellipse at 50% 69%, #0ea5dd40, transparent 69%);
 }
 .hardware, .booking-screen {
-  flex: 0 1 auto;
   display: block;
   min-width: 0;
   padding: 0;
@@ -308,16 +284,13 @@ img { display: block; max-width: 100%; height: auto; }
   border-radius: 14px;
   box-shadow: 0 0 0 1px #6880a4, 0 18px 41px #02061785;
 }
-.hardware.ipad { width: min(75%, calc(var(--stage-height) * 1.3333)); }
+.hardware.ipad { width: 100%; }
 .hardware.iphone {
-  width: min(20%, calc(var(--stage-height) * .409));
+  width: 33%;
   border-width: 4px;
   border-radius: 15px;
 }
-.hardware-pair[data-selected-device="iphone"] .ipad { width: min(69%, calc(var(--stage-height) * 1.19)); }
-.hardware-pair[data-selected-device="iphone"] .iphone { width: min(23%, calc(var(--stage-height) * .459)); }
-.hardware-pair[data-selected-device="ipad"] .ipad,
-.hardware-pair[data-selected-device="iphone"] .iphone {
+.hardware {
   box-shadow: 0 0 0 1px #9cbfde, 0 18px 45px #02061799;
 }
 .hardware img, .booking-screen img { width: 100%; }
@@ -584,15 +557,6 @@ img { display: block; max-width: 100%; height: auto; }
   font-size: var(--text-body);
   font-weight: 700;
 }
-.media-dialog video {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: min(72dvh, 670px);
-  margin-inline: auto;
-  background: #020617;
-  border-radius: 6px;
-}
 .image-dialog { width: min(94vw, 1160px); }
 .image-dialog img { width: auto; max-height: 76dvh; margin-inline: auto; object-fit: contain; border-radius: 6px; }
 
@@ -639,7 +603,6 @@ img { display: block; max-width: 100%; height: auto; }
   .suite-brand img { width: 31px; height: 31px; }
   .workbench-head { justify-content: center; }
   .workbench-head .segments button { padding-inline: 8px; }
-  .hardware-pair { --stage-height: clamp(10.625rem, 46vw, 11.75rem); }
   .hardware, .booking-screen { border-width: 3px; border-radius: 7px; }
   .hardware.iphone { border-width: 2px; border-radius: 9px; }
   .module-grid { grid-template-columns: 1fr; }
@@ -665,9 +628,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .demo-button, .hardware, .booking-screen, .pnl-screen { transition: transform 180ms var(--ease); }
+  .hardware, .booking-screen, .pnl-screen { transition: transform 180ms var(--ease); }
   .hardware:hover, .booking-screen:hover, .pnl-screen:hover { transform: translateY(-2px); }
-  .demo-button:active { transform: translateY(1px); }
   .media-dialog[open] { animation: dialog-enter 190ms var(--ease); }
   @keyframes dialog-enter {
     from { opacity: .75; transform: translateY(8px); }
