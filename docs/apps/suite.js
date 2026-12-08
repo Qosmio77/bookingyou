@@ -5,7 +5,10 @@
   setHeaderSurface();
 
   const posMedia = document.documentElement.dataset.posMedia;
-  const formatPrice = new Intl.NumberFormat(document.documentElement.lang);
+  const formatPrice = new Intl.NumberFormat(document.documentElement.lang, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   const preview = document.querySelector('[data-preview]');
   const query = new URLSearchParams(location.search);
   const devices = [...preview.querySelectorAll('[data-device]')];

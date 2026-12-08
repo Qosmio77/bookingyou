@@ -162,7 +162,7 @@ def localized_page(locale):
         subhead = f'<span class="plan-subtitle">{subtitle}</span>' if subtitle else ''
         plans_html.append(
             f'<article class="plan"><h4>{name}{subhead}</h4><p class="plan-audience">{audience}</p>'
-            f'<p class="plan-price"><strong>HK$<data value="{monthly}" data-month="{monthly}" data-year="{annual}">{monthly}</data></strong>'
+            f'<p class="plan-price"><strong>US$<data value="{monthly}" data-month="{monthly}" data-year="{annual}">{monthly}</data></strong>'
             f'<span data-period data-month-label="{t["month"]}" data-year-label="{t["year"]}">{t["month"]}</span></p>'
             f'<p>{unlock}</p></article>'
         )
