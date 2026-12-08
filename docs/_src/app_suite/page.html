@@ -9,7 +9,7 @@
   <link rel="canonical" href="$canonical">
   $alternate
   <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
-  <link rel="stylesheet" href="/apps/suite.css?v=20261208-ipad">
+  <link rel="stylesheet" href="/apps/suite.css?v=20261208-demo">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BookingYou">
   <meta property="og:title" content="$title">
@@ -47,6 +47,7 @@
         <div class="hero-copy">
           <h1>$hero_title</h1>
           <p>$intro</p>
+          <a class="demo-link" href="/demo/" target="_blank" rel="noopener">$try_demo <span aria-hidden="true">↗</span></a>
         </div>
         <div class="workbench" id="preview" data-preview>
           <div class="workbench-head">
@@ -135,6 +136,14 @@
           </header>
           <div class="module-grid">$modules_html</div>
         </div>
+      </section>
+
+      <section class="section wrap" id="interactive-demo" aria-labelledby="interactive-demo-title">
+        <header class="section-head interactive-demo-head">
+          <h2 id="interactive-demo-title">$interactive_demo</h2>
+          <a class="demo-link" href="/demo/" target="_blank" rel="noopener">$full_demo <span aria-hidden="true">↗</span></a>
+        </header>
+        <iframe class="interactive-demo-frame" src="/demo/" title="BOOKING-POS Interactive Demo" loading="lazy"></iframe>
       </section>
 
       <section class="section wrap" id="industries">
