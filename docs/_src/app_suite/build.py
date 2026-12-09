@@ -21,6 +21,9 @@ PARENT_PAGES = {
 BOOKING_HOMES = {locale: f'/{folder}/' if folder else '/' for folder, (_, locale) in PARENT_PAGES.items()}
 NATIVE_NAMES = dict(LANGUAGES)
 LOCALE_MENU = re.compile(r'<a href="[^"]+" data-app-suite-link>[^<]+</a>')
+HOME_APPS = re.compile(r'<section\b[^>]*\bid="app-series"[^>]*>.*?</section>\n?', re.S)
+HOME_INDUSTRIES = re.compile(r'<section\b[^>]*\bid="industries-overview"[^>]*>')
+HOME_APPS_STYLE = '<link rel="stylesheet" href="/apps/home.css">'
 
 
 def source_copy(locale):
@@ -191,27 +194,44 @@ def localized_page(locale):
     )
 
 
+def homepage_app_section(label, locale):
+    ui = translations(locale)['ui']
+    copy = {key: escape(ui[key]) for key in (
+        'booking_title', 'booking_intro', 'booking_cta', 'pos_title', 'pos_intro', 'pos_cta',
+    )}
+    return Template((HERE / 'home.html').read_text(encoding='utf-8')).substitute(
+        **copy, label=escape(label), booking_link=BOOKING_HOMES[locale] + '#features',
+        pos_link=PAGES[locale] + '#booking-pos', assets=ASSETS,
+    )
+
+
 def link_homepages():
     for parent, (label, locale) in PARENT_PAGES.items():
         path = DOCS / parent / 'index.html'
         original = path.read_text(encoding='utf-8')
         link = f'<a href="{PAGES[locale]}" data-app-suite-link>{escape(label)}</a>'
-        # Touch only the existing nav and footer link lists in generated homepages.
         if 'data-app-suite-link' in original:
             page, count = LOCALE_MENU.subn(link, original)
             if count != 2:
                 raise ValueError(f'Expected two product links in {path}')
-            if page != original:
-                path.write_text(page, encoding='utf-8')
-            continue
+        else:
+            page, count = re.subn(
+                r'<nav\b[^>]*\bid="navigation"[^>]*>.*?</nav>',
+                lambda match: match[0].removesuffix('</nav>') + link + '</nav>',
+                original, count=1, flags=re.S,
+            )
+            if count != 1 or '<div class="footer-links">' not in page:
+                raise ValueError(f'Cannot find homepage navigation in {path}')
+            page = page.replace('<div class="footer-links">', '<div class="footer-links">' + link, 1)
 
-        def add_nav(match):
-            return match[0].removesuffix('</nav>') + link + '</nav>'
-        page, count = re.subn(r'<nav\b[^>]*\bid="navigation"[^>]*>.*?</nav>', add_nav, original, count=1, flags=re.S)
-        if count != 1 or '<div class="footer-links">' not in page:
-            raise ValueError(f'Cannot find homepage navigation in {path}')
-        page = page.replace('<div class="footer-links">', '<div class="footer-links">' + link, 1)
-        path.write_text(page, encoding='utf-8')
+        app_section = homepage_app_section(label, locale)
+        page, count = HOME_INDUSTRIES.subn(lambda match: app_section + match[0], HOME_APPS.sub('', page), count=1)
+        if count != 1:
+            raise ValueError(f'Cannot find homepage industry section in {path}')
+        if HOME_APPS_STYLE not in page:
+            page = page.replace('</head>', HOME_APPS_STYLE + '\n</head>', 1)
+        if page != original:
+            path.write_text(page, encoding='utf-8')
 
 
 def extend_sitemap():

@@ -24,7 +24,11 @@ for code,loc in LOCALES.items():
  for card,post in zip(cards,posts):
   check(card.xpath('./div/h4/text()')==[post['titles'][code]],code+' localized post title')
   check(set(card.xpath('.//*[@class="recent-links"]/a/@href'))=={url for version in post['variants'].values() for url in version['links'].values()},code+' original post links')
- check(len(doc.xpath('//main/*'))==9,code+' nine main blocks')
+ check(len(doc.xpath('//main/*'))==10,code+' ten main blocks')
+ check(doc.xpath('//main/*[1]/following-sibling::*[1]/@id')==['app-series'],code+' app series follows the hero')
+ check(doc.xpath('//*[@id="app-series"]//a/@href')==[
+       '/'+loc['path']+'#features','/apps/'+loc['path']+'#booking-pos'],
+       code+' localized app introductions link to their product details')
  check(len(doc.xpath('//*[@id="features"]//article[@class="core-card"]'))==6,code+' six core features')
  check(len(doc.xpath('//*[@id="faq"]//details'))==7,code+' seven distinct FAQs')
  check(len(set(doc.xpath('//*[@id="faq"]//summary/text()')))==7,code+' unique FAQ questions')
