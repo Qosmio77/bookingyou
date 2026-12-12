@@ -1,0 +1,30 @@
+.meter .track {
+  position: relative;
+}
+.pace-tick {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 1px #15201dcc;
+}
+.pace-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: calc(12px * var(--type-scale));
+  color: var(--sub);
+  container-type: inline-size;
+}
+.pace-slot i {
+  display: none;
+}
+/* The caption gets only the space left after the period and quota. */
+@container (min-width: 8.5em) {
+  .pace-slot i {
+    display: inline;
+    font-style: normal;
+    white-space: nowrap;
+    margin-left: 0.8em;
+  }
+}

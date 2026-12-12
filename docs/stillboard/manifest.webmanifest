@@ -1,0 +1,15 @@
+{
+  "name": "Stillboard 桌面資訊板 · BookingYou",
+  "short_name": "Stillboard",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101715",
+  "theme_color": "#101715",
+  "lang": "zh-Hant-HK",
+  "icons": [
+    {"src": "assets/mark.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/mark.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

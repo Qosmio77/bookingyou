@@ -1,0 +1,1003 @@
+/* Artwork and dashboard typography are independent of the device clock. */
+:root[data-size='small'] {
+  --type-scale: 0.9;
+  --detail-scale: 0.9;
+  --clock-scale: 0.89;
+}
+:root[data-size='large'] {
+  --type-scale: 1.16;
+  --detail-scale: 1.11;
+  --clock-scale: 1.08;
+}
+:root[data-size='huge'] {
+  --type-scale: 1.35;
+  --detail-scale: 1.21;
+  --clock-scale: 1.16;
+}
+body[data-skin],
+.skins [data-skin] {
+  --scene: url(assets/harbour.svg);
+  --time-ink: #123b32;
+  --clock-fill: #c4e9ce;
+}
+body[data-skin='twilight'],
+.skins [data-skin='twilight'] {
+  --scene: url(assets/twilight.svg);
+  --clock-fill: #1b2746;
+  --time-ink: #fff4d9;
+  --bg: #0b1121;
+  --card: #162038;
+  --soft: #233252;
+  --accent: #b0c9ff;
+  --sub: #a6b6d6;
+}
+body[data-skin='sunset'],
+.skins [data-skin='sunset'] {
+  --scene: url(assets/sunset.svg);
+  --clock-fill: #fcc49e;
+  --time-ink: #52283a;
+  --bg: #1c1417;
+  --card: #2f2125;
+  --soft: #463035;
+  --accent: #ffce9f;
+  --sub: #d1b8b1;
+}
+body[data-skin='fuji'],
+.skins [data-skin='fuji'] {
+  --scene: url(assets/fuji.svg);
+  --time-ink: #173b60;
+  --clock-fill: #abd3f2;
+  --bg: #e0edf7;
+  --card: #f8fcff;
+  --soft: #e7eff8;
+  --accent: #134875;
+  --sub: #48647d;
+  --ink: #142e49;
+  --line: #20375724;
+}
+body[data-skin='paper'],
+.skins [data-skin='paper'] {
+  --scene: radial-gradient(#2d2b1920 1px, transparent 1.5px);
+  --clock-fill: #fffdf7;
+  --time-ink: #292823;
+  --bg: #edeae2;
+  --soft: #eeeae1;
+  --card: #fffdf7;
+  --ink: #282725;
+  --accent: #735131;
+  --sub: #605e52;
+  --line: #403a2e26;
+}
+body[data-skin='oled'],
+.skins [data-skin='oled'] {
+  --scene: none;
+  --time-ink: #fcfffd;
+  --clock-fill: #000;
+  --bg: #000;
+  --soft: #191919;
+  --card: #060606;
+  --accent: #c9ff78;
+  --sub: #c8cbcc;
+  --line: #343434;
+  --ink: white;
+}
+body .clock {
+  background: var(--clock-fill);
+  color: var(--time-ink);
+}
+body .clock:before,
+.skins i {
+  background: var(--scene) center/100% 100% no-repeat;
+}
+body .seconds {
+  color: inherit;
+  opacity: 0.78;
+}
+body .date em {
+  background: currentColor;
+  opacity: 0.4;
+}
+[data-skin='paper'] .clock:before,
+.skins [data-skin='paper'] i {
+  background-size: 14px 14px;
+  background-repeat: repeat;
+}
+:is([data-skin='paper'], [data-skin='oled']) .clock {
+  border: 1px solid var(--line);
+}
+:is([data-skin='paper'], [data-skin='oled']) .clock-body {
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+}
+:is([data-skin='paper'], [data-skin='oled']) .date {
+  justify-content: center;
+}
+:is([data-skin='paper'], [data-skin='oled']) .digits time {
+  font-size: calc(min(23cqw, 22vh) * var(--clock-scale));
+}
+:is([data-skin='paper'], [data-skin='fuji'])
+  .shell
+  :is(nav, .usage-controls, .details, .card-top button, .details .icon) {
+  color: var(--ink);
+}
+:is([data-skin='paper'], [data-skin='fuji']) .shell :is(.empty button, .pair):hover {
+  background: #0001;
+}
+:is([data-skin='paper'], [data-skin='fuji']) .chatgpt img {
+  filter: none;
+}
+:is([data-skin='paper'], [data-skin='fuji']) article {
+  --tone: #007053;
+}
+:is([data-skin='paper'], [data-skin='fuji']) article.claude {
+  --tone: #aa431c;
+}
+:is([data-skin='paper'], [data-skin='fuji']) article.gemini {
+  --tone: #2b5aae;
+}
+:is([data-skin='paper'], [data-skin='fuji']) .track {
+  background: #182f471c;
+}
+:is([data-skin='paper'], [data-skin='fuji']) .sky {
+  filter: drop-shadow(0 1px 2px #25548d55);
+}
+:is([data-skin='paper'], [data-skin='fuji']) .shell :is(.issue, .expired, .warn, .high) {
+  color: #9d3315;
+}
+:is([data-skin='paper'], [data-skin='fuji']) .shell .dot {
+  filter: brightness(0.65);
+}
+[data-skin='oled'] .track {
+  background: #262626;
+}
+.night[data-skin] {
+  --bg: #030504;
+  --card: #0d1512;
+  --soft: #172621;
+  --sub: #a4b5ae;
+  --ink: #e4eee9;
+  --accent: #96caad;
+  --line: #ffffff20;
+}
+.night[data-skin] .clock {
+  background: #071913;
+  color: #d1eddb;
+}
+.night[data-skin] .shell article {
+  --tone: #a3e2c7;
+}
+.night[data-skin] .shell .track {
+  background: #29362e;
+}
+.night[data-skin] .shell .chatgpt img {
+  filter: invert(1);
+}
+.night[data-skin='twilight'] .clock:before {
+  opacity: 0.85;
+  filter: brightness(0.85);
+}
+.night[data-skin='oled'] .clock,
+.night[data-skin='oled'] .clock:after {
+  background: black;
+}
+.night[data-skin='oled'] .clock {
+  color: #d5e4d4;
+}
+#world {
+  position: absolute;
+  top: 8%;
+  right: 5%;
+  padding: 4px 11px;
+  border-radius: 24px;
+  font-size: calc(clamp(13px, 1.3vw, 22px) * var(--detail-scale));
+  font-weight: 650;
+  background: #ffffffb8;
+  color: #1e3c38;
+}
+:is(.night, [data-skin='oled'], [data-skin='twilight']) #world {
+  background: #0004;
+  color: #f4f6f3;
+}
+#clock-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  border-radius: inherit;
+  background: none;
+}
+#clock-toggle:focus-visible {
+  outline-offset: -5px;
+  outline-color: currentColor;
+}
+#warning {
+  color: #ffd490;
+  text-decoration: none;
+  font-size: clamp(11px, 1vw, 16px);
+  gap: 4px;
+  min-width: 0;
+  margin: 0 4px;
+}
+#warning span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#warning.missing {
+  color: var(--sub);
+}
+:is([data-skin='paper'], [data-skin='fuji']):not(.night) #warning {
+  color: #874216;
+}
+.weather-top {
+  gap: 5px;
+}
+.weather-top h2,
+#weather-refresh {
+  flex: none;
+}
+body.clock-only .shell {
+  max-width: none;
+  padding: 0;
+  justify-content: flex-start;
+}
+body.clock-only .clock {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  border: none;
+}
+.clock-only :is(.weather, .quota, footer) {
+  display: none;
+}
+.clock-only .hero {
+  display: block;
+}
+.clock-only .clock-body {
+  top: 44%;
+  left: 5%;
+  transform: translateY(-50%);
+  width: max-content;
+}
+.clock-only .digits time {
+  font-size: calc(min(17.2vw, 31vh) * var(--clock-scale));
+}
+.clock-only .seconds {
+  font-size: 4.4vw;
+}
+body.clock-only .date,
+.clock-only .place,
+.clock-only #world {
+  font-size: calc(min(2.5vw, 4.5vh) * var(--detail-scale));
+}
+.clock-only .place {
+  left: 5%;
+  top: 10%;
+}
+.clock-only header {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: 3%;
+  z-index: 2;
+  color: white;
+  margin: 0;
+}
+.clock-only header .brand,
+.clock-only .pair {
+  display: none;
+}
+.clock-only header nav {
+  background: #0b1718c9;
+  border-radius: 100px;
+  padding: 2px 5px;
+  color: white !important;
+}
+.clock-only:is([data-skin='oled'], [data-skin='paper']) .clock-body {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.clock-only:is([data-skin='oled'], [data-skin='paper']) .digits time {
+  font-size: calc(min(26vw, 38vh) * var(--clock-scale));
+}
+
+.dialog {
+  --ink: #f2f6f3;
+  --accent: #b8ebbf;
+  --line: #f3fff321;
+  color: var(--ink);
+}
+[data-panel='look'] {
+  align-items: center;
+  justify-items: end;
+  background: #06101355;
+  padding: 3vw;
+}
+[data-panel='look'] .dialog {
+  width: min(398px, 100%);
+  background: #17231ff7;
+}
+.pick-title {
+  font-weight: 600;
+  margin: 2px 0 10px;
+}
+.sizes,
+.skins {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.skins {
+  grid-template-columns: repeat(3, 1fr);
+}
+.dialog .sizes button:not(#close),
+.dialog .skins button:not(#close) {
+  padding: 6px;
+  font-size: 14px;
+  gap: 7px;
+  flex-direction: column;
+}
+.sizes button:first-child span {
+  font-size: 12px;
+}
+.sizes button:nth-child(3) span {
+  font-size: 16px;
+}
+.sizes button:last-child span {
+  font-size: 18px;
+}
+.dialog .skins button:not(#close) {
+  font-size: 13px;
+}
+.skins i {
+  border-radius: 7px;
+  display: block;
+  width: 100%;
+  height: 48px;
+  position: relative;
+  background-color: var(--clock-fill);
+}
+.skins i:after {
+  content: '12:48';
+  position: absolute;
+  top: 19%;
+  left: 6%;
+  font-size: 16px;
+  font-weight: 730;
+  letter-spacing: -0.06em;
+  color: var(--time-ink);
+}
+.skins [data-skin='oled'] i:after,
+.skins [data-skin='paper'] i:after {
+  left: 0;
+  right: 0;
+  top: 20%;
+  font-size: 20px;
+}
+.dialog [aria-pressed='true']:not(#close) {
+  border-color: #b8ebbf;
+  background: #2b4839;
+  box-shadow: inset 0 0 0 1px #b8ebbf;
+  color: #c8f5cb;
+}
+@media (orientation: portrait) {
+  [data-panel='look'] {
+    align-items: end;
+    justify-items: center;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .clock-only .clock:before {
+    background-size: 100% auto;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(transparent calc(100% - 51vw), black calc(100% - 30vw));
+  }
+  .clock-only .clock-body {
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .clock-only .digits time {
+    font-size: calc(25vw * var(--clock-scale));
+  }
+  .clock-only .seconds {
+    font-size: 6vw;
+  }
+  body.clock-only .date,
+  .clock-only .place,
+  .clock-only #world {
+    font-size: calc(4.5vw * var(--detail-scale));
+  }
+  .clock-only .date {
+    justify-content: center;
+  }
+  .clock-only header {
+    left: 0;
+    right: 0;
+    justify-content: center;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  :is([data-size='huge'], [data-size='large']) .clock-body {
+    top: 43%;
+  }
+  :is([data-size='huge'], [data-size='large']) .date {
+    margin-top: 0.5vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  :is([data-size='huge'], [data-size='large']) .details {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  :is([data-size='huge'], [data-size='large']) .card-footer {
+    flex-wrap: wrap;
+  }
+  [data-size='huge'] .conditions .sky {
+    width: 29%;
+  }
+  [data-size='huge'] .conditions {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    min-width: clamp(30px, 9.5vw, 42px);
+  }
+  #world {
+    top: 6%;
+    font-size: calc(clamp(11px, 2.7vw, 19px) * var(--detail-scale));
+    padding: 3px 8px;
+  }
+  .clock:not(.clock-only .clock) .date {
+    letter-spacing: -0.015em;
+  }
+  :is([data-skin='paper'], [data-skin='oled']):not(.clock-only) .digits time {
+    font-size: calc(min(19.5vw, 9.6vh) * var(--clock-scale));
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .brand {
+    font-size: clamp(15px, 4.5vw, 21px);
+  }
+  :is([data-size='huge'], [data-size='large']) #weather {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  :is([data-size='huge'], [data-size='large']) .conditions {
+    height: auto;
+    min-height: 60px;
+    gap: 16px;
+  }
+  :is([data-size='huge'], [data-size='large']) .conditions .sky {
+    width: 26%;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast {
+    grid-column: 1;
+    grid-row: 3;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast > div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast b {
+    width: 100%;
+    text-align: center;
+  }
+  :is([data-size='huge'], [data-size='large']) .place {
+    top: 6%;
+  }
+  :is([data-size='huge'], [data-size='large']) .clock-body {
+    top: 43%;
+  }
+  :is([data-size='huge'], [data-size='large']) .date {
+    gap: 0.45em;
+    margin-top: 0.3em;
+  }
+  :is([data-size='huge'], [data-size='large']) .details {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  [data-size='huge'] .details svg,
+  [data-size='huge'] .reset svg {
+    display: none;
+  }
+  [data-size='huge'] .empty p {
+    display: none;
+  }
+  [data-size='huge'] .card-top h2 {
+    gap: 5px;
+    font-size: 19px;
+  }
+  [data-size='huge'] .card-footer {
+    font-size: 13px;
+  }
+  [data-size='huge'] .meter .row {
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+  [data-size='huge'] .reset {
+    font-size: 13px;
+  }
+  [data-size='huge'] .double .meter {
+    display: block;
+  }
+  [data-size='huge'] .double .meter b {
+    font-size: 19px;
+  }
+  [data-size='huge'] .double .meter .row span {
+    font-size: 14px;
+  }
+  [data-size='huge'] .double .reset {
+    justify-content: flex-start;
+  }
+  :is([data-size='large'], [data-size='huge']) footer {
+    flex-wrap: wrap;
+  }
+  .dialog .skins button:not(#close) {
+    font-size: 12px;
+  }
+  [data-panel='look'] .dialog {
+    padding: 0 15px 15px;
+  }
+  [data-panel='look'] .dialog-head {
+    padding: 9px 0;
+  }
+  .sizes,
+  .skins {
+    margin-bottom: 14px;
+    gap: 5px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #world {
+    font-size: 11px;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast > div {
+    flex-direction: row;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast small {
+    display: none;
+  }
+  :is([data-size='huge'], [data-size='large']) .details svg {
+    display: none;
+  }
+  [data-size='huge'] .details {
+    white-space: normal;
+  }
+  [data-size='huge'] .forecast > div {
+    flex-wrap: wrap;
+  }
+  [data-size='huge'] .forecast img {
+    width: 1.6em;
+  }
+  [data-size='huge'] .card-footer {
+    flex-wrap: wrap;
+  }
+  [data-size='huge'] .card-top {
+    height: 28px;
+  }
+}
+
+/* Prevent long conditions or minus signs from overlapping the forecast. */
+.conditions .sky {
+  position: static;
+  flex-shrink: 1;
+  min-width: 0;
+  height: clamp(70px, 10.8vw, 195px);
+  margin-left: auto;
+  margin-right: -0.5em;
+}
+.temp-detail {
+  flex-shrink: 0;
+}
+#world {
+  top: 4%;
+  right: 3%;
+  font-weight: 700;
+}
+@media (max-width: 1120px) {
+  .conditions .sky {
+    height: 9.3vw;
+  }
+}
+@media (orientation: portrait) {
+  .clock-only .clock:before {
+    background-size: 100% 52.5vw;
+    mask-image: linear-gradient(transparent calc(100% - 53vw), black calc(100% - 43vw));
+    -webkit-mask-image: linear-gradient(transparent calc(100% - 53vw), black calc(100% - 43vw));
+  }
+  .clock-only #world {
+    top: 9%;
+    right: 6%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .conditions {
+    gap: 5px;
+  }
+  .conditions .sky {
+    height: 12vw;
+  }
+  .place {
+    top: 6%;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  .place {
+    top: 7%;
+  }
+  .clock-body {
+    top: 42%;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast > div {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    gap: 2px 5px;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast b {
+    grid-column: 1/-1;
+  }
+  :is([data-size='huge'], [data-size='large']) .weather {
+    padding-block: 2.1vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .details {
+    padding-bottom: 1.35vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .forecast {
+    padding-top: 1.35vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .conditions .sky {
+    height: 10vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .meters {
+    padding: 1.3vh 0;
+  }
+  :is([data-size='huge'], [data-size='large']) article.tile {
+    padding-block: 2vh 1.4vh;
+  }
+  :is([data-size='huge'], [data-size='large']) .card-footer {
+    padding-top: 1.3vh;
+  }
+}
+@media (min-width: 561px) and (max-aspect-ratio: 4/5) {
+  .conditions {
+    gap: 0.7em;
+  }
+  .shell {
+    padding-block: 6px;
+  }
+  .clock {
+    height: min(30vh, 47vw);
+  }
+  .weather {
+    padding-block: 1.1vh;
+  }
+  .cards {
+    gap: 1vh;
+  }
+  article.tile {
+    padding-block: 1.1vh;
+    min-height: 10.3vh;
+    gap: 4px 2vw;
+  }
+  .card-top h2 {
+    font-size: calc(2.65vw * var(--type-scale));
+    gap: 0.45em;
+  }
+  .card-footer {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 7px;
+    font-size: calc(1.62vw * var(--type-scale));
+  }
+  .card-footer .icon {
+    display: none;
+  }
+  .card-footer span:first-child {
+    white-space: nowrap;
+  }
+  .empty p {
+    font-size: calc(1.8vw * var(--type-scale));
+  }
+  .card-footer .health {
+    flex-shrink: 0;
+  }
+  .meter b {
+    font-size: calc(3.5vw * var(--type-scale));
+  }
+  .conditions .sky {
+    width: 25%;
+  }
+  [data-size='huge'] .conditions .sky {
+    width: 24%;
+  }
+  [data-size='huge'] .conditions {
+    gap: 7px;
+  }
+  [data-size='huge'] .temp {
+    font-size: 9.5vw;
+  }
+  [data-size='huge'] .clock {
+    height: 29vh;
+  }
+  [data-size='huge'] .clock-body {
+    top: 43%;
+  }
+  [data-size='huge'] .date {
+    margin-top: 0;
+  }
+  [data-size='huge'] .temp-detail {
+    font-size: 22px;
+  }
+  [data-size='huge'] .forecast > div {
+    font-size: 18px;
+  }
+  [data-size='huge'] .forecast img {
+    height: 2.1em;
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .conditions {
+    gap: 4px;
+  }
+  .conditions .sky {
+    margin-right: -0.3em;
+  }
+  .clock-body {
+    top: 43%;
+  }
+  :is([data-size='large'], [data-size='huge']) article.tile {
+    padding-block: 1.1vh;
+    min-height: 10.6vh;
+    row-gap: 4px;
+  }
+  :is([data-size='large'], [data-size='huge']) .conditions {
+    min-height: 50px;
+  }
+  :is([data-size='large'], [data-size='huge']) .conditions .sky {
+    height: 7.3vh;
+  }
+  :is([data-size='large'], [data-size='huge']) .forecast img {
+    height: 1.9em;
+  }
+  :is([data-size='large'], [data-size='huge']) .weather {
+    padding-block: 1vh;
+  }
+  :is([data-size='large'], [data-size='huge']) main {
+    gap: 7px;
+  }
+  :is([data-size='large'], [data-size='huge']) .cards {
+    gap: 8px;
+  }
+  :is([data-size='large'], [data-size='huge']) #weather {
+    gap: 4px;
+  }
+  :is([data-size='large'], [data-size='huge']) .clock-body {
+    top: 45%;
+  }
+  body:is([data-skin='paper'], [data-skin='oled']):not(.clock-only) .clock-body {
+    top: 55%;
+  }
+  body:is([data-skin='paper'], [data-skin='oled']):not(.clock-only) .digits time {
+    font-size: calc(min(18.5vw, 8.65vh) * var(--clock-scale));
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .clock {
+    height: 21.5vh;
+  }
+  .shell {
+    padding-block: 3px;
+  }
+  .card-footer {
+    font-size: 10px;
+  }
+  .weather {
+    padding-block: 5px;
+  }
+  .temp-detail {
+    font-size: 11px;
+  }
+  .conditions {
+    gap: 2px;
+  }
+  article.tile {
+    padding-block: 6px;
+  }
+  footer {
+    margin: 0;
+  }
+  [data-size='huge'] .temp-detail {
+    font-size: 16px;
+  }
+  [data-size='huge'] .clock {
+    height: 25vh;
+  }
+  [data-size='huge'] .card-top h2 {
+    font-size: 17px;
+  }
+  [data-size='huge'] .card-footer {
+    font-size: 12px;
+  }
+  [data-size='huge'] .date {
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .conditions .sky,
+  :is([data-size='large'], [data-size='huge']) .conditions .sky {
+    height: 12vh;
+  }
+  .clock-body {
+    top: 45%;
+  }
+  .place {
+    top: 5%;
+  }
+  .weather-top {
+    height: 22px;
+  }
+  #world {
+    padding: 1px 7px;
+    font-size: 11px;
+  }
+  body:is([data-skin='paper'], [data-skin='oled']):not(.clock-only) .digits time {
+    font-size: calc(17vh * var(--clock-scale));
+  }
+  [data-size='huge'] .clock-body {
+    top: 46%;
+  }
+  [data-size='huge'] .date {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  [data-size='huge'] article.tile {
+    padding-block: 5px;
+  }
+  [data-size='huge'] .card-footer {
+    padding-top: 4px;
+  }
+  [data-size='huge'] .meter b {
+    font-size: 19px;
+  }
+  [data-size='huge'] .double .meter b {
+    font-size: 14px;
+  }
+}
+
+/* Keep photographs at their native aspect ratio, including full-screen portrait. */
+.scene-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dialog .scene-tabs button:not(#close) {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 7px 4px;
+}
+#scene-tip {
+  margin-top: -6px;
+  font-size: 13px;
+}
+[data-panel='look'] .buttons {
+  position: sticky;
+  bottom: 0;
+  background: #17231f;
+  box-shadow: 0 7px 0 7px #17231f;
+}
+[data-photo] {
+  --photo: url(assets/harbour-photo.jpg);
+  --position: 70% 48%;
+  --portrait: 77% 50%;
+  --shade: linear-gradient(108deg, #071d29c7, #0a213591 46%, transparent 75%);
+}
+[data-photo='twilight'],
+[data-phase='twilight'][data-photo='auto'] {
+  --photo: url(assets/twilight-photo.jpg);
+  --position: 50% 32%;
+  --portrait: 92% 50%;
+  --shade: linear-gradient(108deg, #0414299e, #05152e70 44%, transparent 76%);
+}
+[data-photo='golden'],
+[data-phase='golden'][data-photo='auto'] {
+  --photo: url(assets/golden-photo.jpg);
+  --position: 50% 46%;
+  --portrait: 51% 50%;
+  --shade: linear-gradient(108deg, #082235bd, #17232f80 42%, transparent 67%);
+}
+[data-photo='sunset'] {
+  --photo: url(assets/sunset-photo.jpg);
+  --position: 65% 67%;
+  --portrait: 72% 50%;
+  --shade: linear-gradient(107deg, #361929b5, #421e266e 44%, transparent 78%);
+}
+[data-photo='fuji'] {
+  --photo: url(assets/fuji-photo.jpg);
+  --position: 50% 26%;
+  --portrait: 52% 50%;
+  --shade: linear-gradient(105deg, #041b39ad, #0819325c 41%, transparent 71%);
+}
+body[data-photo] .clock,
+.skins [data-photo] i {
+  background: #142f40;
+  color: #fff;
+}
+body[data-photo] .clock:before,
+.skins [data-photo] i {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-image: var(--shade), var(--photo);
+  background-position: center, var(--position);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+body[data-photo] .clock-body,
+body[data-photo] .place,
+.skins [data-photo] i:after {
+  color: inherit;
+  text-shadow:
+    0 1px 4px #00121e66,
+    0 2px 20px #02152352;
+}
+.skins [data-photo='auto'] i:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url(assets/twilight-photo.jpg) center/cover;
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 43% 100%);
+}
+.skins i {
+  font-style: normal;
+}
+body[data-photo] .seconds,
+body[data-photo] .place small {
+  color: inherit;
+  opacity: 0.94;
+}
+body[data-photo] #world {
+  background: #06141bb3;
+  color: white;
+}
+body.night[data-photo] .clock:before {
+  opacity: 1;
+  filter: brightness(0.58) saturate(0.85);
+}
+body.night[data-photo] .clock:after {
+  content: none;
+}
+@media (orientation: portrait) {
+  body.clock-only[data-photo] .clock:before {
+    background-position: center, var(--portrait);
+    background-image: linear-gradient(#0418308f, #03152577 43%, transparent 78%), var(--photo);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  body.clock-only[data-photo]:not([data-photo='fuji']) .clock-body {
+    top: clamp(27%, 42vw, 36%);
+  }
+}
+.clock-only #toast {
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}

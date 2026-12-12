@@ -1,0 +1,178 @@
+[data-panel='calendar'] {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px;
+}
+[data-panel='calendar'] .dialog {
+  width: min(448px, 100%);
+  padding: 0 clamp(12px, 4vw, 22px) 18px;
+  color-scheme: dark;
+}
+[data-panel='calendar'] .dialog-head {
+  padding: 10px 0;
+}
+.cal-toolbar, .cal-detail, .cal-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-toolbar strong {
+  margin-right: auto;
+  font-size: clamp(15px, 4.6vw, 18px);
+}
+.dialog .cal-toolbar button:not(#close),
+.dialog .cal-detail button:not(#close) {
+  width: auto;
+  min-width: 38px;
+  min-height: 40px;
+  padding: 5px 10px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.dialog .cal-toolbar button[aria-label]:not(#close) {
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+}
+.cal-week, #cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.cal-week {
+  color: #acbeb7;
+  font-size: 13px;
+  text-align: center;
+  margin: 16px 0 6px;
+}
+#body #cal-days button {
+  position: relative;
+  padding: 0;
+  min-height: clamp(37px, 6vh, 46px);
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+  border-radius: 10px;
+}
+#body #cal-days button:hover, #body #cal-days [aria-current] {
+  background: #293d34;
+}
+#body #cal-days [aria-current] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.cal-week span:first-child, #body #cal-days .cal-sunday {
+  color: #e8ad9c;
+}
+#body #cal-days .cal-holiday {
+  background: #513830;
+  color: #ffccb6;
+}
+#body #cal-days [aria-pressed='true'] {
+  background: var(--accent);
+  color: #132d24;
+  font-weight: 800;
+}
+.cal-marked::after, .cal-key span::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cal-marked::after {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2.5px);
+}
+.cal-marked[aria-pressed='true']::after {
+  background: currentColor;
+}
+.cal-key, .cal-note {
+  color: #afc0b8;
+  font-size: 12px;
+  margin-top: 14px;
+}
+.cal-key {
+  gap: 16px;
+}
+.cal-key span::before {
+  vertical-align: 2px;
+  margin-right: 6px;
+}
+.cal-key span:first-child::before {
+  background: #edb29e;
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  vertical-align: 0;
+}
+.cal-detail {
+  margin: 16px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  justify-content: space-between;
+  font-size: 15px;
+}
+#cal-special:not(:empty), #cal-error:not(:empty) {
+  display: block;
+  color: #ffbea3;
+  font-size: 14px;
+  margin-top: 4px;
+}
+#cal-agenda {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: #b9c8c1;
+}
+#body #cal-agenda button {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  text-align: left;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+#cal-agenda button span {
+  color: var(--accent);
+}
+#cal-agenda small {
+  color: #b9c8c1;
+}
+#cal-editor .cal-all {
+  flex-direction: row;
+  align-items: center;
+  min-height: 40px;
+}
+#cal-all {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--accent);
+}
+#cal-time:disabled {
+  opacity: 0.45;
+}
+#cal-error:not(:empty) {
+  margin-bottom: 12px;
+}
+#body #cal-delete, #body #cal-remove {
+  color: #ffbaa9;
+  background: #402d29;
+  border-color: #754b40;
+}
+#cal-delete {
+  margin-top: 14px;
+}
+@media (max-height: 560px) {
+  #body #cal-days button {
+    min-height: 34px;
+  }
+  .cal-marked::after {
+    bottom: 2px;
+  }
+  .cal-week, .cal-key, .cal-detail {
+    margin-top: 8px;
+  }
+}

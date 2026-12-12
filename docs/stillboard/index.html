@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101715" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Stillboard" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://data.weather.gov.hk https://blog.google; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    />
+    <meta
+      name="description"
+      content="用閒置手機、平板顯示維港實景時鐘、香港天氣及公眾假期，記錄 ChatGPT、Claude 和 Gemini 用量，安排日程、待辦及專注計時。"
+    />
+    <title>Stillboard 桌面資訊板 · BookingYou</title>
+    <link rel="canonical" href="https://bookingyou.app/stillboard/" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="apple-touch-icon" href="assets/mark.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="calendar.css" />
+    <link rel="stylesheet" href="pace.css" />
+    <link rel="stylesheet" href="modules.css" />
+    <script src="hk-weather.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="calendar.js" defer></script>
+    <script src="modules.js" defer></script>
+  </head>
+  <body>
+    <div class="shell" id="shell">
+      <header>
+        <div class="brand">
+          <img src="assets/mark.svg" alt="" /><span>Stillboard</span>
+          <a href="/" target="_blank" rel="noopener" aria-label="BookingYou 主頁">by BookingYou</a>
+        </div>
+        <nav aria-label="顯示控制">
+          <button id="share" class="pair" aria-label="分享網址">
+            <i data-icon="qrcode"></i><span>分享網址</span>
+          </button>
+          <button id="look" aria-label="主題與字體" title="主題與字體"><i data-icon="palette"></i></button>
+          <button id="theme" aria-label="夜間模式" title="夜間模式"><i data-icon="moon"></i></button>
+          <button id="full" aria-label="全螢幕" title="全螢幕"><i data-icon="arrows-maximize"></i></button>
+          <button id="settings" aria-label="設定" title="設定"><i data-icon="settings"></i></button>
+        </nav>
+      </header>
+      <main>
+        <div class="hero">
+          <section class="clock" aria-label="時鐘">
+            <div class="place">
+              <i data-icon="map-pin"></i><span id="zone">香港</span><small id="zone-short">HKT</small>
+            </div>
+            <div id="world" hidden></div>
+            <button id="clock-toggle" aria-label="切換純時鐘模式" title="輕按切換時鐘與資訊板"></button>
+            <div class="clock-body">
+              <div class="digits">
+                <time id="clock">--:--</time
+                ><span class="seconds"><small id="ap"></small><span id="seconds"></span></span>
+              </div>
+              <div class="date"><span id="date"></span><em></em><span id="weekday"></span></div>
+            </div>
+          </section>
+          <section class="weather tile" aria-label="天氣及預報">
+            <div class="row weather-top">
+              <h2 id="location">
+                <a href="https://www.hko.gov.hk/tc/" title="香港天文台" target="_blank" rel="noreferrer"
+                  >香港天氣</a
+                >
+              </h2>
+              <a
+                id="warning"
+                href="https://www.hko.gov.hk/tc/wxinfo/warning/warn.htm"
+                rel="noreferrer"
+                target="_blank"
+                hidden
+                ><i data-icon="alert-triangle"></i><span></span
+              ></a>
+              <button aria-label="更新天氣" title="更新天氣" id="weather-refresh">
+                <small id="weather-time"></small><i data-icon="refresh"></i>
+              </button>
+            </div>
+            <div id="weather"></div>
+          </section>
+        </div>
+        <section class="quota" aria-labelledby="usage-title">
+          <div class="row usage-top">
+            <div class="views" id="usage-title" role="group" aria-label="切換資訊頁">
+              <button data-page="0" aria-pressed="true">AI 用量</button>
+              <button data-page="1">日常</button>
+              <button data-page="2">資訊</button>
+            </div>
+            <div class="usage-controls">
+              <button id="modules" aria-label="管理模組" title="管理模組">
+                <i data-icon="layout-grid-add"></i><span>模組</span>
+              </button>
+              <button id="toggle-metric" aria-label="切換已用或剩餘額度">
+                <span id="kind">已用</span><i data-icon="switch-horizontal"></i>
+              </button>
+              <button id="update" aria-label="用量說明" title="用量說明">
+                <i data-icon="chart-dots-3"></i>
+              </button>
+            </div>
+          </div>
+          <div class="cards" id="cards"></div>
+          <div id="widgets" hidden></div>
+        </section>
+      </main>
+      <footer>
+        <button id="timer"><i data-icon="alarm"></i><span>專注計時</span></button>
+        <button id="wake"><i data-icon="bulb"></i><span>保持亮屏</span></button>
+        <div class="sync"><span class="dot"></span><span id="sync">本機記錄</span></div>
+        <button id="about">資料來源<i data-icon="arrow-up-right"></i></button>
+      </footer>
+    </div>
+    <div class="overlay" id="overlay" hidden>
+      <div role="dialog" aria-labelledby="panel-title" aria-modal="true" class="dialog" tabindex="-1">
+        <div class="row dialog-head">
+          <h2 id="panel-title"></h2>
+          <button id="close" aria-label="關閉"><i data-icon="x"></i></button>
+        </div>
+        <div id="body"></div>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
