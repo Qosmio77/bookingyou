@@ -438,7 +438,7 @@ body[data-skin='neon'] .tile {
 }
 [data-skin='glass']:is(body, .skins button) {
   --bg: #10263c;
-  --card: #22354ca8;
+  --card: #22354c;
   --soft: #344d66;
   --accent: #beefff;
   --sub: #c3d5e4;
@@ -446,16 +446,6 @@ body[data-skin='neon'] .tile {
   --clock-fill: #1f495b;
   --time-ink: white;
   --scene: linear-gradient(112deg, #07153593, #44799f39), url(assets/fuji-photo.jpg);
-}
-body[data-skin='glass']:not(.night) {
-  background:
-    linear-gradient(120deg, #081a3dd0, #0c2e4390),
-    url(assets/fuji-photo.jpg) center/cover fixed;
-}
-body[data-skin='glass'] :is(.tile, .clock) {
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px #ffffff40;
 }
 [data-skin='ink']:is(body, .skins button) {
   --bg: #e7e6e0;

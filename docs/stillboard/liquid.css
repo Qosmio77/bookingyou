@@ -1,0 +1,566 @@
+/* A CSS approximation of liquid glass. Nothing samples the clock's image pixels or
+   changes their aspect ratio. One diffused photograph supplies light to the entire board. */
+body.glass-ui:not(.night) {
+  isolation: isolate;
+  --sky: var(--photo, url(assets/twilight-photo.jpg));
+  --wash: linear-gradient(160deg, #04182dbd 3%, #09213b80 46%, #041427ac 100%);
+  --reflection:
+    radial-gradient(ellipse at 8% 20%, #16829675, transparent 58%),
+    radial-gradient(ellipse at 85% 78%, #514bad48, transparent 53%);
+  --haze: 7px;
+  --pane: #0b213b61;
+  --lens: blur(19px) saturate(1.32);
+  --sheen: linear-gradient(135deg, #efffff25, #e1efff09 33%, #b6daff05 68%, #deffff16);
+  --edge: #e3f4ff38;
+  --rim: inset 0 1px 0 #ffffff63, inset 1px 0 0 #e6fdff21, inset 0 -1px 0 #dcf0ff33, inset 0 0 15px #b5e7ff10;
+  --lift: 0 2px 4px #03112421, 0 8px 24px -10px #0007185e;
+  --control: #0a20397a;
+  --ink: #f8fcff;
+  --sub: #d1e2f4;
+  --line: #e2f4ff32;
+  --press: #ffffff1e;
+  --active-ink: #102630;
+  --inset: #0a17294f;
+  --gloss: radial-gradient(ellipse 80% 90% at 20% 0%, #fff9, transparent 82%);
+}
+body.glass-ui[data-skin='harbour']:not(.night) {
+  --bg: #0c2037;
+  --accent: #a4f9e2;
+  --soft: #2d4c63;
+  --card: #18354b;
+}
+body.glass-ui:is(
+    [data-skin='sunset'],
+    [data-skin='wood'],
+    [data-skin='flip'],
+    [data-photo='golden'],
+    [data-phase='golden'][data-photo='auto']
+  ) {
+  --sky: var(--photo, url(assets/sunset-photo.jpg));
+  --wash: linear-gradient(145deg, #211326a8, #35192da6 38%, #19122ba8 91%);
+  --reflection: radial-gradient(ellipse at 18% 15%, #96593768, transparent 58%);
+  --pane: #26152969;
+}
+body.glass-ui:is([data-photo='harbour'], [data-photo='auto'][data-phase='harbour'], [data-skin='glass']) {
+  --wash: linear-gradient(165deg, #071d35ce, #09213bac 45%, #071730ab 96%);
+  --reflection:
+    radial-gradient(ellipse at 12% 12%, #0a879754, transparent 55%),
+    radial-gradient(ellipse at 95% 95%, #5959bf55, transparent 54%);
+}
+body.glass-ui[data-skin='ocean'] {
+  --sky: url(assets/harbour-photo.jpg);
+  --reflection: linear-gradient(145deg, #0066688f, #01313975);
+}
+body.glass-ui[data-skin='rain'] {
+  --sky: url(assets/weather-rain.jpg);
+}
+body.glass-ui[data-skin='glass'] {
+  --sky: url(assets/fuji-photo.jpg);
+}
+body.glass-ui:is([data-skin='space'], [data-skin='neon']) {
+  --reflection: linear-gradient(135deg, #25176588, #59249452 50%, #11123337);
+}
+body.glass-ui:is([data-skin='fuji'], [data-skin='paper']):not(.night) {
+  --sky: url(assets/fuji-photo.jpg);
+  --reflection: none;
+  --wash: linear-gradient(145deg, #f4fcffe6, #cce4f891 47%, #effbffb8);
+  --pane: #f9fdff74;
+  --active-ink: white;
+  --edge: #ffffffad;
+  --control: #f6fbff6e;
+  --press: #ffffff7a;
+  --inset: #13396212;
+  --ink: #102b43;
+  --sub: #304d68;
+  --line: #20345430;
+  --lift: 0 1px 3px #09335a12, 0 9px 24px -10px #09233a45;
+}
+body.glass-ui[data-skin='paper']:not(.night) {
+  --sky: url(assets/golden-photo.jpg);
+  --wash: linear-gradient(137deg, #fffbedeb, #fcf5e1b5);
+  --ink: #30251f;
+  --sub: #604838;
+}
+body[data-material='frost']:not(.night) {
+  --haze: 21px;
+  --lens: blur(24px) saturate(1.08);
+  --sheen: linear-gradient(153deg, #ffffff0f, transparent);
+  --rim: inset 0 1px #ffffff20;
+}
+@supports (color: color-mix(in srgb, white, black)) {
+  body.glass-ui[data-material='frost']:not(.night) {
+    --pane: color-mix(in srgb, var(--card) 77%, transparent);
+    --control: color-mix(in srgb, var(--card) 68%, transparent);
+  }
+}
+body.glass-ui:not(.night, .clock-only)::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: -7%;
+  z-index: -1;
+  background:
+    var(--reflection),
+    var(--wash),
+    var(--sky) center 50% / cover no-repeat;
+  filter: blur(var(--haze)) saturate(1.26);
+}
+body.glass-ui[data-photo]:not(.night, .clock-only) .clock:before {
+  background: linear-gradient(105deg, #03132342 3%, #04112230 43%, transparent 67%), var(--shade);
+}
+body.glass-ui:not(.night) .shell :is(.usage-controls, #wall-status, footer, .brand) {
+  text-shadow: 0 1px 5px #0114294f;
+}
+body.glass-ui:is([data-skin='fuji'], [data-skin='paper']):not(.night)
+  .shell
+  :is(.usage-controls, #wall-status, footer, .brand) {
+  text-shadow: none;
+}
+body.glass-ui.clock-only:not(.night) .shell header nav {
+  --control: #0a1e36ad;
+  --accent: #c7fff4;
+}
+/* Clock and weather photography has its own shading and clipping. Frame it separately. */
+body.glass-ui:not(.night, .clock-only) .hero :is(.weather, .clock) {
+  box-shadow: var(--lift);
+}
+body[data-material='liquid']:not(.night, .clock-only) #clock-toggle,
+body[data-material='liquid']:not(.night, .clock-only, .plain-weather) .weather[data-scene]::after {
+  box-shadow:
+    var(--rim),
+    inset 0 0 0 1px #d9f6ff5c,
+    inset 0 0 0 3px #c9f7ff09,
+    inset 0 -7px 18px -11px #c0e5ff9c;
+  border-radius: inherit;
+}
+body[data-material='liquid']:not(.night, .clock-only) #clock-toggle,
+body[data-material='liquid']:not(.night, .clock-only) .quota .tile::after {
+  background:
+    radial-gradient(ellipse 44% 17% at 4% 0%, #dfffff27, transparent 86%),
+    radial-gradient(ellipse 31% 12% at 97% 99%, #c7efff21, transparent 90%),
+    radial-gradient(circle 148px at var(--glint-x, -300px) var(--glint-y, -300px), #e3fcff19, transparent);
+}
+body.glass-ui:not(.night) :is(.quota .tile, .weather:not([data-scene])),
+body.glass-ui.plain-weather:not(.night) .hero .weather {
+  position: relative;
+  background: var(--sheen), var(--pane);
+  border-color: var(--edge);
+  box-shadow: var(--rim), var(--lift);
+  -webkit-backdrop-filter: var(--lens);
+  backdrop-filter: var(--lens);
+}
+/* Use the already softened backdrop on dense walls and small devices. */
+@media (min-width: 2200px), (pointer: coarse), (max-width: 760px) {
+  body.glass-ui:not(.night) .quota #wall-grid .tile {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  body[data-material='liquid']:not(.night) {
+    --haze: 13px;
+  }
+}
+body[data-material='liquid']:not(.night, .clock-only) .quota .tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  body[data-material='liquid']:not(.night, .clock-only) :is(.quota .tile, #clock-toggle)::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background:
+      radial-gradient(circle 135px at var(--glint-x, -300px) var(--glint-y, -300px), #fff, transparent 100%),
+      linear-gradient(145deg, #ffffffa6, transparent 22%, transparent 54%, #bdefff18 72%, #efffff75);
+    -webkit-mask:
+      linear-gradient(white, white) content-box,
+      linear-gradient(white, white);
+    mask:
+      linear-gradient(white, white) content-box,
+      linear-gradient(white, white);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+body.glass-ui:not(.night) .shell :is(nav, .views, #wall-pages, #wall-toolbar button, #wall-profile) {
+  color: var(--ink);
+  border-radius: 100px;
+  border-color: transparent;
+  background: var(--sheen), var(--control);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    var(--rim),
+    var(--lift);
+  -webkit-backdrop-filter: var(--lens);
+  backdrop-filter: var(--lens);
+}
+body.glass-ui:not(.night) header nav {
+  gap: clamp(0px, 0.33vw, 7px);
+}
+body.glass-ui:not(.night) nav :is(.pair, #sb-hub) {
+  background: none;
+  margin: 0;
+}
+body.glass-ui:not(.night) :is(.usage-controls, footer, .brand a, .card-top button, .details, .details .icon) {
+  color: var(--sub);
+}
+body.glass-ui:not(.night) .views {
+  gap: 0;
+}
+body.glass-ui:not(.night) .views button {
+  border-radius: 100px;
+  padding-inline: clamp(8px, 1.07vw, 27px);
+  color: var(--ink);
+  font-weight: 590;
+}
+body.glass-ui:not(.night) .views [aria-pressed='true']::after {
+  content: none;
+}
+body.glass-ui:not(.night) .views [aria-pressed='true'] {
+  background: var(--sheen), var(--press);
+  color: var(--accent);
+  box-shadow:
+    inset 0 1px #ffffff8c,
+    inset 0 0 0 1px #ffffff38,
+    0 2px 6px #06142a22;
+  font-weight: 750;
+}
+body.glass-ui:not(.night) #wall-toolbar button[aria-pressed='true'] {
+  background: var(--gloss), var(--accent);
+  color: var(--active-ink);
+  box-shadow:
+    var(--lift),
+    inset 0 1px 0 #fffb,
+    inset 0 -2px 4px #10325321;
+}
+body.glass-ui:not(.night) #wall-profile option {
+  color: var(--ink);
+  background: var(--card);
+}
+body.glass-ui:not(.night) .shell :is(.empty button, .quick) {
+  background: var(--sheen), var(--inset);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 0 1px #ffffff40;
+}
+body.glass-ui:not(.night) #wall-grid :is(.sb-chatgpt, .sb-claude, .sb-gemini) {
+  --tone: inherit;
+}
+body.glass-ui:not(.night)
+  :is(nav, .views, .wall-bar, #wall-pages, .usage-controls, footer)
+  button:not([aria-pressed='true']):hover,
+body.glass-ui:not(.night) #wall-toolbar button:not([aria-pressed='true']):hover,
+body.glass-ui:not(.night) .shell :is(.empty button, .quick):hover {
+  background-color: var(--press);
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-material='liquid']:not(.night) :is(header, .views, #wall-toolbar, .dialog) button {
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+  body[data-material='liquid']:not(.night) :is(header, .views, #wall-toolbar, .dialog) button:active {
+    transform: scale(0.965);
+  }
+}
+@media (max-width: 920px) {
+  body.glass-ui:not(.night) .views button {
+    padding-inline: clamp(4px, 1.12vw, 10px);
+  }
+}
+@media (max-width: 760px) {
+  body.glass-ui:not(.night) header nav {
+    gap: 0;
+  }
+}
+@media (max-width: 600px) {
+  body.glass-ui:not(.night) .views button {
+    padding-inline: clamp(4px, 1.44vw, 8px);
+  }
+}
+/* Branded tiles use the same assets as the usage page. Short panes keep both
+   the action and service link visible in one view. */
+[data-widget='chatgpt'] .provider-logo {
+  filter: invert(1);
+}
+:is([data-skin='paper'], [data-skin='ink'], [data-skin='fuji']):not(.night)
+  [data-widget='chatgpt']
+  .provider-logo {
+  filter: none;
+}
+#wall-grid .sb-contents:has(> .empty + .card-footer) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#wall-grid .sb-contents .empty:has(+ .card-footer) {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  min-height: min-content;
+  padding-block: 0.12em;
+}
+#wall-grid .sb-contents .empty + .card-footer {
+  flex-direction: row;
+  margin-top: 0.2em;
+  gap: 0.2em;
+  align-items: center;
+  padding-block: 0.35em 0;
+  font-size: max(12px, 0.79em);
+}
+#wall-grid .sb-contents .empty + .card-footer span:first-child {
+  order: 0;
+}
+#wall-grid .sb-contents .empty + .card-footer .health {
+  order: 1;
+}
+#wall-grid .sb-contents .empty:has(+ .card-footer) button {
+  min-height: max(34px, 2.1em);
+  font-size: 1em;
+}
+@container wall-empty (max-height:165px) {
+  #wall-grid .sb-contents .empty:has(+ .card-footer) p {
+    display: none;
+  }
+}
+
+/* The theme thumbnail defines its own ink. The labels belong to the dark picker. */
+body.glass-ui:not(.night) .dialog .skins button[data-skin]:not(#close) {
+  color: #f7fbff;
+  border-color: #e8f6ff40;
+}
+body.glass-ui:not(.night) .dialog .skins button[data-skin][aria-pressed='true']:not(#close) {
+  border-color: #a4f9e2;
+}
+@container wall-empty (max-height: 80px) and (min-width: 213px) {
+  #wall-grid .sb-contents:has(> .empty + .card-footer) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+  }
+  #wall-grid .sb-contents .empty:has(+ .card-footer) {
+    justify-content: flex-start;
+    min-width: fit-content;
+    padding: 0;
+  }
+  #wall-grid .sb-contents .empty:has(+ .card-footer) button {
+    padding-inline: 0.66em;
+  }
+  #wall-grid .sb-contents .empty + .card-footer {
+    flex-direction: column;
+    align-items: flex-end;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 1px;
+  }
+}
+@media (orientation: portrait) and (max-height: 630px) and (max-width: 360px) {
+  :is([data-size='large'], [data-size='huge'])
+    body.wall-page:not(.clock-only, [data-clock-card])
+    .hero
+    .clock {
+    height: max(120px, 21vh);
+  }
+  body.wall-page:not(.clock-only, [data-clock-card]) .hero .clock-body {
+    top: 57%;
+  }
+  :is([data-size='large'], [data-size='huge']) body.wall-page:not(.clock-only) .hero .weather {
+    padding-block: 4px;
+  }
+  :is([data-size='large'], [data-size='huge']) body.wall-page:not(.clock-only) .hero .weather .forecast {
+    padding-top: 3px;
+  }
+  :is([data-size='large'], [data-size='huge']) body.wall-page:not(.clock-only) .hero .weather .forecast img {
+    height: 1.5em;
+  }
+  :is([data-size='large'], [data-size='huge']) body.wall-page:not(.clock-only) .hero .weather .conditions {
+    min-height: 42px;
+  }
+}
+@media (orientation: landscape) and (max-height: 420px) and (min-width: 560px) {
+  body.wall-page:not(.clock-only, [data-clock-card]) .hero .clock {
+    min-height: 36vh;
+  }
+  body.wall-page:not(.clock-only, [data-weather-card]) .hero .weather {
+    padding-block: 4px;
+  }
+  body.wall-page:not(.clock-only) .weather .forecast {
+    padding-top: 3px;
+  }
+  body.wall-page:not(.clock-only) .weather .forecast img {
+    height: 1.5em;
+  }
+  body.wall-page:not(.clock-only) .weather .details {
+    padding-block: 1px 2px;
+  }
+  body.wall-page:not(.clock-only) .weather .conditions {
+    min-height: 40px;
+  }
+  body.wall-page:not(.clock-only) .weather .conditions .sky {
+    height: 10vh;
+  }
+}
+/* Shared picker, including on devices where transparency is turned off. */
+.materials {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.dialog .materials button:not(#close) {
+  padding: 6px 3px;
+  font-size: 14px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.materials i {
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: #80c5c3;
+  box-shadow: inset 0 0 0 1px #ddffff52;
+}
+.materials [data-material='liquid'] i {
+  background:
+    radial-gradient(ellipse 22% 15% at 30% 22%, white, transparent),
+    radial-gradient(ellipse at 65% 71%, #81f4f0, transparent 55%),
+    linear-gradient(150deg, #76bedb, #195878 50%, #69d7e1);
+  box-shadow:
+    inset 1px 1px 1px white,
+    inset -1px -1px 0 #ceffffab,
+    0 2px 4px #0005;
+}
+.materials [data-material='frost'] i {
+  background: linear-gradient(145deg, #ebffff, #698eaa);
+}
+.dialog .materials button:disabled:not(#close) {
+  cursor: default;
+  opacity: 0.6;
+}
+#material-note {
+  margin-top: -9px;
+}
+body.glass-ui:not(.night) .overlay:not([data-panel='look'], [data-panel='card-size']) {
+  background: #020d208a;
+}
+body.glass-ui:not(.night) .overlay .dialog {
+  --ink: #f7fbff;
+  --sub: #c3d8ed;
+  --accent: #a4f9e2;
+  --card: #182f44;
+  --soft: #284359;
+  --line: #ffffff2b;
+  color: var(--ink);
+  background: linear-gradient(140deg, #243f56bb, #091d32db), #0c172566;
+  border-color: #ecf8ff4f;
+  box-shadow:
+    var(--rim),
+    0 18px 56px #020d2294;
+  -webkit-backdrop-filter: blur(34px) saturate(1.28);
+  backdrop-filter: blur(34px) saturate(1.28);
+}
+/* Sticky controls blur only what scrolls beneath them. A shadow here would cover
+   labels belonging to the first row of the form. */
+body.glass-ui:not(.night) .dialog .dialog-head,
+body.glass-ui:not(.night) [data-panel='look'] .buttons,
+body.glass-ui:not(.night) #wall-form .wall-commit {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+body.glass-ui:not(.night) #wall-form .wall-options label {
+  color: var(--sub);
+  border-color: var(--line);
+}
+body.glass-ui:not(.night) #wall-form .wall-options label.chosen {
+  color: #d5fffa;
+  background: #2d706c66;
+  border-color: #8cf4d1b5;
+}
+body.glass-ui:not(.night) #wall-form .wall-options input {
+  accent-color: var(--accent);
+}
+body.glass-ui:not(.night) .dialog #submit {
+  box-shadow: none;
+}
+body.glass-ui:not(.night)
+  .dialog
+  :is(
+    input,
+    select,
+    button:not(
+        .primary,
+        #close,
+        [aria-pressed='true'],
+        [aria-current],
+        [data-date],
+        .cal-sunday,
+        .cal-holiday
+      )
+  ) {
+  color: var(--ink);
+  background-color: #09192b7a;
+  border-color: #e8f6ff40;
+}
+body.glass-ui:not(.night) .dialog :is(input, select) option {
+  background: var(--card);
+}
+body.glass-ui:not(.night) .dialog .primary:not(#close) {
+  color: #0b3435;
+  border-color: #d6fff1;
+  background: var(--gloss), var(--accent);
+  box-shadow:
+    inset 0 1px white,
+    0 3px 8px #04162633;
+}
+body.glass-ui:not(.night) .dialog [aria-pressed='true']:not(#close) {
+  color: #dcfff6;
+  border-color: var(--accent);
+  background: #1c656a80;
+  box-shadow: inset 0 0 0 1px #b8fff35e;
+}
+body.glass-ui:not(.night) .dialog p {
+  color: var(--sub);
+}
+[data-panel='look'] .dialog {
+  width: min(414px, 100%);
+}
+@media (max-width: 600px) {
+  [data-panel='look'] .dialog {
+    padding-inline: 16px;
+  }
+  .dialog .materials button:not(#close) {
+    min-height: 42px;
+  }
+}
+@media (max-width: 370px) {
+  .dialog .materials button:not(#close) {
+    font-size: 13px;
+  }
+  [data-panel='look'] .dialog {
+    padding-inline: 14px;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.glass-ui:not(.night) {
+    --pane: var(--card);
+    --control: var(--card);
+    --haze: 12px;
+  }
+  body.glass-ui:not(.night) .overlay .dialog,
+  body.glass-ui:not(.night) .dialog .dialog-head,
+  body.glass-ui:not(.night) [data-panel='look'] .buttons,
+  body.glass-ui:not(.night) #wall-form .wall-commit {
+    background: #142b40;
+  }
+}

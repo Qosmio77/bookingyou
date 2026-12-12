@@ -146,8 +146,36 @@ function syncClockPhoto() {
   const image = $('clock-photo');
   if (image.getAttribute('src') !== path) image.src = path;
 }
-function appearance(skin, size, photo = settings.photo) {
+const materials = { liquid: '液態玻璃', frost: '柔霧', solid: '實色' };
+const reduceTransparency = window.matchMedia(
+  '(prefers-reduced-transparency: reduce), (forced-colors: active)',
+);
+function syncMaterial() {
+  const { skin, finish } = document.body.dataset;
+  const monochrome = skin === 'oled' || skin === 'ink';
+  const locked = reduceTransparency.matches || monochrome;
+  const active = locked ? 'solid' : finish;
+  document.body.dataset.material = active;
+  document.body.classList.toggle('glass-ui', active !== 'solid');
+  const note = $('material-note');
+  if (!note) return;
+  note.hidden = !locked && (!night || active === 'solid');
+  note.textContent = reduceTransparency.matches
+    ? '跟隨裝置的顯示設定，暫時使用實色。'
+    : monochrome
+      ? '純黑及電子墨水主題固定使用實色。'
+      : '夜間模式暫用實色。返回日間模式就會顯示所選質感。';
+  document.querySelectorAll('.materials button').forEach((button) => {
+    button.disabled = locked;
+    button.setAttribute('aria-pressed', String(button.dataset.material === active));
+  });
+}
+if (reduceTransparency.addEventListener) reduceTransparency.addEventListener('change', syncMaterial);
+else reduceTransparency.addListener(syncMaterial);
+function appearance(skin, size, photo = settings.photo, material = settings.material) {
   document.body.dataset.skin = skin;
+  document.body.dataset.finish = Object.hasOwnProperty.call(materials, material) ? material : 'liquid';
+  syncMaterial();
   if (photo) document.body.dataset.photo = photo;
   else delete document.body.dataset.photo;
   syncClockPhoto();
@@ -176,6 +204,7 @@ const sizes = { small: '細字', regular: '標準', large: '大字', huge: '特�
 $('look').onclick = () => {
   let skin = settings.skin,
     photo = settings.photo,
+    material = settings.material,
     size = settings.size;
   const choices = (group, map) =>
     Object.entries(map)
@@ -195,7 +224,10 @@ $('look').onclick = () => {
   openPanel(
     'look',
     '主題與字體',
-    '<div class="pick-title">文字大小</div><div class="sizes">' +
+    '<div class="pick-title">卡片質感</div><div class="materials" role="group" aria-label="卡片質感">' +
+      choices('material', materials) +
+      '</div><p id="material-note" hidden></p>' +
+      '<div class="pick-title">文字大小</div><div class="sizes">' +
       choices('size', sizes) +
       '</div>' +
       '<div class="pick-title">時鐘背景</div>' +
@@ -221,27 +253,29 @@ $('look').onclick = () => {
   $('show-art').onclick = () => showGroup(false);
   showGroup(Boolean(photo));
   const preview = () => {
-    appearance(skin, size, photo);
+    appearance(skin, size, photo, material);
     document.querySelectorAll('.skins button,.sizes button').forEach((btn) => {
       const selected =
         btn.dataset.size === size || (photo ? btn.dataset.photo === photo : btn.dataset.skin === skin);
       btn.setAttribute('aria-pressed', String(selected));
     });
   };
-  document.querySelectorAll('.skins button,.sizes button').forEach(
+  document.querySelectorAll('.skins button,.sizes button,.materials button').forEach(
     (btn) =>
       (btn.onclick = () => {
         if (btn.dataset.photo || btn.dataset.skin) {
           photo = btn.dataset.photo || '';
           skin = photo ? photos[photo][1] : btn.dataset.skin;
+          if (skin === 'glass') material = 'liquid';
         }
+        material = btn.dataset.material || material;
         size = btn.dataset.size || size;
         preview();
       }),
   );
   $('undo').onclick = closePanel;
   $('keep').onclick = () => {
-    Object.assign(settings, { size, skin, photo });
+    Object.assign(settings, { size, skin, photo, material });
     save('settings', settings);
     closePanel();
   };
@@ -401,6 +435,7 @@ function tick() {
   if (night !== dim) {
     night = dim;
     document.body.classList.toggle('night', night);
+    syncMaterial();
     $('theme').innerHTML = icon(night ? 'sun' : 'moon');
     $('theme').setAttribute('aria-pressed', String(night));
   }

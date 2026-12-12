@@ -331,7 +331,11 @@
       '<div class="wall-bar"><button class="wall-title" data-action="size" title="按住移位，輕按調整卡片" aria-label="調整' +
       escape(item.title) +
       '卡片">' +
-      icon(symbol) +
+      (Object.hasOwnProperty.call(services, item.id)
+        ? '<img class="icon provider-logo" alt="" draggable="false" src="assets/' +
+          services[item.id][1] +
+          '.svg">'
+        : icon(symbol)) +
       '<span>' +
       escape(item.title) +
       '</span></button><button class="wall-size" data-action="size" hidden></button>' +

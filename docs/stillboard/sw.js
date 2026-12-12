@@ -1,6 +1,6 @@
 'use strict';
 // Only this app's static files are cacheable. Never intercept API, account or external traffic.
-const version='stillboard-static-86a636fe04159d';
+const version='stillboard-static-abc28b79ba2647';
 const urls=[
   "index.html",
   "styles.css?v=20261213c",
@@ -12,11 +12,12 @@ const urls=[
   "scenes.css?v=20261213a",
   "news.css?v=20261213b",
   "card-sizes.css?v=20261213d",
-  "studio.css?v=28f86cbfe2",
+  "studio.css?v=72c9748a8f",
   "markets.css?v=8d7b29cbe1",
   "hk-live.css?v=4701c0ba65",
   "designer.css?v=bc04328ea0",
-  "app.js?v=823b57478e",
+  "liquid.css?v=866c8adc33",
+  "app.js?v=2dee0aa851",
   "calendar.js?v=e5ba7ba01a",
   "news.js?v=3148b70e7b",
   "lib/qrcode.js?v=18ae399f81",
@@ -28,7 +29,8 @@ const urls=[
   "gallery.js?v=2362a0ffa3",
   "markets.js?v=ee1e5f5ba4",
   "hk-live.js?v=eb46e1c336",
-  "designer.js?v=844cbf238e",
+  "liquid.js?v=f2341522c6",
+  "designer.js?v=e1e55872f7",
   "controls.js?v=33f62c9dcb",
   "assets/claude-color.svg",
   "assets/clear-day.svg",
