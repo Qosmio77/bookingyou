@@ -82,20 +82,35 @@
     return data;
   }
 
-  function validArticle(url) {
+  const newsSources = [
+    ['Yahoo 港聞', 'https://hk.news.yahoo.com/rss/hong-kong'],
+    ['Yahoo 國際', 'https://hk.news.yahoo.com/rss/world'],
+    ['Google 台灣', 'https://blog.google/intl/zh-tw/rss/'],
+    ['Google AI', 'https://blog.google/innovation-and-ai/technology/ai/rss/'],
+    ['WIRED AI', 'https://www.wired.com/feed/tag/ai/latest/rss'],
+  ];
+  const origins = new Set(newsSources.map(([, url]) => new URL(url).origin));
+  function validArticle(url, origin) {
     try {
       const link = new URL(url);
-      return link.origin === 'https://blog.google' && !link.username && !link.password;
+      return (
+        link.protocol === 'https:' &&
+        origins.has(link.origin) &&
+        (!origin || origin === link.origin) &&
+        !link.username &&
+        !link.password
+      );
     } catch {
       return false;
     }
   }
 
-  async function headlines(path, source, chinese) {
-    const xml = await readPublic('https://blog.google' + path);
-    if (xml.length > 1000000 || /<!DOCTYPE/i.test(xml)) throw Error();
+  async function headlines(source, url) {
+    const xml = await readPublic(url);
+    if (xml.length > 1000000 || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw Error();
     const feed = new DOMParser().parseFromString(xml, 'application/xml');
     if (feed.querySelector('parsererror')) throw Error();
+    const origin = new URL(url).origin;
     return [...feed.querySelectorAll('channel > item')]
       .map((item) => {
         const field = (tag) => item.querySelector(tag)?.textContent.trim() || '';
@@ -109,19 +124,30 @@
       .filter(
         (item) =>
           item.title &&
-          validArticle(item.url) &&
-          item.publishedAt > seconds() - 90 * 86400 &&
+          validArticle(item.url, origin) &&
+          item.publishedAt > seconds() - 30 * 86400 &&
           item.publishedAt <= seconds() + 300 &&
-          (!chinese || /AI|Gemini|人工智慧|人工智能|NotebookLM|DeepMind|Gemma|模型|生成式/i.test(item.title)),
-      );
+          (source !== 'Google 台灣' ||
+            /AI|Gemini|人工智慧|人工智能|NotebookLM|DeepMind|Gemma|模型|生成式/i.test(item.title)),
+      )
+      .slice(0, 30);
   }
 
   async function readNews() {
-    const [local, global] = await Promise.all([
-      headlines('/intl/zh-tw/rss/', 'Google 台灣', true).catch(() => []),
-      headlines('/innovation-and-ai/technology/ai/rss/', 'Google AI', false).catch(() => []),
-    ]);
-    const items = [...local.slice(0, 5), ...global.slice(0, 4)];
+    const groups = await Promise.all(newsSources.map((args) => headlines(...args).catch(() => [])));
+    const urls = new Set(),
+      titles = new Set();
+    const items = groups
+      .flat()
+      .sort((a, b) => b.publishedAt - a.publishedAt)
+      .filter((item) => {
+        const url = item.url.split(/[?#]/)[0].replace(/\/$/, '');
+        const title = item.title.toLowerCase().replace(/\s/g, '');
+        if (urls.has(url) || titles.has(title)) return false;
+        urls.add(url);
+        titles.add(title);
+        return true;
+      });
     if (!items.length) throw Error();
     return { ok: true, items, updatedAt: seconds() };
   }
@@ -131,8 +157,16 @@
     Number.isFinite(entry.fetchedAt) &&
     entry.fetchedAt <= seconds() &&
     seconds() - entry.fetchedAt < feedInfo[name].limit;
+  const newsBoard = createNewsBoard({
+    escape,
+    validArticle,
+    shortcuts,
+    reload: () => load('news', true),
+  });
+  const newsPage = () => page === 2 && canExpand.matches && config.slots.slice(3, 6).includes('news');
+  const cacheKey = (name) => (name === 'news' ? 'cache.news.v2' : 'cache.' + name);
   for (const name in feedInfo) {
-    const cached = get('cache.' + name);
+    const cached = get(cacheKey(name));
     if (usable(name, cached)) feeds[name] = cached;
   }
   function load(name, force = false) {
@@ -142,18 +176,20 @@
     if (!force && feeds[name] && seconds() - entry.checked < (entry.ok ? feedInfo[name].seconds : 180))
       return;
     fetches[name] = true;
+    if (name === 'news') newsBoard.sync(feeds.news, true);
     (name === 'holidays' ? readHolidays() : readNews())
       .then((result) => {
         // The date of a static government snapshot is distinct from the browser's last check.
         const now = seconds();
         feeds[name] = { ...result, checked: now, fetchedAt: now };
-        save('cache.' + name, feeds[name]);
+        save(cacheKey(name), feeds[name]);
       })
       .catch(() => {
         feeds[name] = { ...(usable(name, entry) ? entry : {}), ok: false, checked: seconds() };
       })
       .finally(() => {
         fetches[name] = false;
+        if (name === 'news') newsBoard.sync(feeds.news, false);
         if (page) paint();
       });
   }
@@ -269,17 +305,18 @@
         ];
       }
       case 'news': {
-        const data = feeds.news,
-          items = data?.items || (data?.ok === false ? shortcuts : []),
-          story = items[newsIndex % items.length];
+        const data = feeds.news;
+        const items = (data?.items || []).filter((item) => page === 2 || newsBoard.isTech(item));
+        const available = items.length ? items : data ? shortcuts : [];
+        const story = available[newsIndex % available.length];
         return [
           story ? newsLink(story) : waitFor('news'),
           story
-            ? (data.ok || items === shortcuts ? '' : '上次 · ') +
+            ? (data.ok || available === shortcuts ? '' : '上次 · ') +
               story.source +
               (story.publishedAt ? ' · ' + shortDate(iso(new Date(story.publishedAt * 1000))) : '')
             : '公開 RSS',
-          items === shortcuts ? '所有捷徑' : '全部',
+          page === 2 ? '更多新聞' : '全部',
         ];
       }
       case 'year': {
@@ -374,9 +411,13 @@
     if (!page) return;
     const slots = currentSlots();
     if (slots.includes('agenda') || slots.includes('holidays')) load('holidays');
-    if (slots.includes('news')) load('news');
+    if (slots.includes('news')) {
+      load('news');
+      newsBoard.sync(feeds.news, !!fetches.news);
+    }
     const spans = columnSpans(slots);
     const html = slots
+      .filter((id) => id !== 'news' || !newsPage())
       .map((id, i) => {
         const [body, label, button] = content(id);
         return (
@@ -385,7 +426,7 @@
           (spans[i] ? ' span-' + spans[i] : '') +
           '"><h2>' +
           icon(modules[id][1]) +
-          modules[id][0] +
+          (page === 2 && id === 'news' ? '新聞速覽' : modules[id][0]) +
           '</h2>' +
           '<div class="widget-content">' +
           body +
@@ -416,14 +457,18 @@
   function restart() {
     nextSwitch = seconds() + Number(config.rotate);
     nextStory = seconds() + 18;
+    newsBoard.resetTimer();
   }
   function showPage(n) {
     page = n;
     const overview = page === 3;
-    document.body.classList.toggle('overview', overview);
+    const reader = newsPage();
+    $('news-board').hidden = !reader;
+    document.body.classList.toggle('news-view', reader);
+    document.body.classList.toggle('overview', overview || reader);
     document.body.classList.toggle('compact-overview', overview && compactView());
     document.body.classList.toggle('mosaic', mosaic());
-    document.body.classList.toggle('stacked', !overview && config.pattern !== 'equal');
+    document.body.classList.toggle('stacked', !overview && !reader && config.pattern !== 'equal');
     $('cards').hidden = page !== 0 && !overview;
     $('widgets').hidden = page === 0;
     $('toggle-metric').hidden = $('update').hidden = $('cards').hidden;
@@ -436,9 +481,15 @@
   function refreshView() {
     overviewButton.hidden = !canExpand.matches;
     if (currentPanel === 'modules') $('display-mode')?.onchange?.();
-    showPage(overviewMode(config.display) ? 3 : config.page);
+    showPage(location.hash === '#info' ? 2 : overviewMode(config.display) ? 3 : config.page);
   }
+  // A bookmark to the information tab does not change the user's saved start page.
+  function clearInfoLink() {
+    if (location.hash === '#info') history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('hashchange', refreshView);
   function turn(n) {
+    clearInfoLink();
     if (n === 3 && canExpand.matches) {
       if (page === 3) return;
       config.display = config.lastOverview || (largeScreen.matches ? '12' : '9');
@@ -484,6 +535,7 @@
   document.addEventListener('keydown', (e) => {
     if (
       e.defaultPrevented ||
+      e.target.tagName === 'SELECT' ||
       currentPanel ||
       settings.layout === 'clock' ||
       e.metaKey ||
@@ -500,7 +552,12 @@
         .map(
           (v, i) =>
             (i === 0 || i === 3 ? '<h3>' + (i ? '資訊' : '日常') + '</h3>' : '') +
-            select('slot' + i, '第 ' + ((i % 3) + 1) + ' 格', selectMap, v),
+            select(
+              'slot' + i,
+              '第 ' + ((i % 3) + 1) + ' 格',
+              i >= 3 ? { ...selectMap, news: '新聞速覽' } : selectMap,
+              v,
+            ),
         )
         .join('');
     openPanel(
@@ -533,7 +590,7 @@
         ) +
         '<div id="slots">' +
         layout(config.slots) +
-        '</div><p>日程、待辦、便條及自訂日期只儲存在這個瀏覽器。</p>' +
+        '</div><p>在「資訊」選擇「新聞速覽」，大螢幕就會顯示多欄新聞。日程、待辦、便條及自訂日期只儲存在這個瀏覽器。</p>' +
         '<div class="buttons"><button id="reset-widgets" type="button">還原預設</button><button class="primary">套用</button></div></form>',
     );
     const explainLayout = () => {
@@ -563,6 +620,7 @@
       for (const group of [0, 3])
         if (new Set(picked.slice(group, group + 3)).size < 3) return toast('請在同一頁揀三個不同的模組。');
       const changedPage = picked.findIndex((v, i) => v !== config.slots[i]);
+      clearInfoLink();
       config.display = $('display-mode').value;
       config.pattern = $('card-pattern').value;
       if (config.display === '9' || config.display === '12') config.lastOverview = config.display;
@@ -717,29 +775,7 @@
       return;
     }
     if (id === 'news') {
-      const items = feeds.news?.items || shortcuts;
-      openPanel(
-        id,
-        items === shortcuts ? '官方新聞捷徑' : 'AI 與科技',
-        (items === shortcuts
-          ? '<p>暫未取得最新標題，可直接到官方網站閱讀。</p>'
-          : feeds.news.ok
-            ? ''
-            : '<p>更新失敗，以下為上次取得的標題。</p>') +
-          '<div class="story-list">' +
-          (items
-            .map(
-              (item) =>
-                '<div><small>' +
-                escape(item.source) +
-                (item.publishedAt ? ' · ' + escape(stamp(item.publishedAt)) : '') +
-                '</small>' +
-                newsLink(item) +
-                '</div>',
-            )
-            .join('') || '<p>暫時沒有新聞。</p>') +
-          '</div>',
-      );
+      newsBoard.openReader(page === 2 ? '' : 'tech');
       return;
     }
     if (id === 'year') {
@@ -780,12 +816,13 @@
       restart();
       return;
     }
-    if (page !== 3 && config.rotate && seconds() >= nextSwitch) {
+    if (page !== 3 && location.hash !== '#info' && config.rotate && seconds() >= nextSwitch) {
       showPage((page + 1) % 3);
       return;
     }
     if (!page) return;
-    if (seconds() >= nextStory && currentSlots().includes('news')) {
+    if (newsPage()) newsBoard.tick();
+    else if (seconds() >= nextStory && currentSlots().includes('news')) {
       newsIndex++;
       nextStory = seconds() + 18;
       paint();

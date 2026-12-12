@@ -10,7 +10,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://data.weather.gov.hk https://blog.google; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://data.weather.gov.hk https://blog.google https://hk.news.yahoo.com https://www.wired.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
     />
     <meta
       name="description"
@@ -28,9 +28,11 @@
     <link rel="stylesheet" href="modules.css?v=20261213a" />
     <script src="hk-weather.js" defer></script>
     <link rel="stylesheet" href="scenes.css?v=20261213a" />
-    <script src="app.js?v=20261213a" defer></script>
+    <link rel="stylesheet" href="news.css?v=20261213b" />
+    <script src="app.js?v=20261213b" defer></script>
     <script src="calendar.js?v=20261213a" defer></script>
-    <script src="modules.js?v=20261213a" defer></script>
+    <script src="news.js?v=20261213b" defer></script>
+    <script src="modules.js?v=20261213b" defer></script>
   </head>
   <body>
     <div class="shell" id="shell">
@@ -108,6 +110,26 @@
             </div>
           </div>
           <div class="cards" id="cards"></div>
+          <section id="news-board" class="tile" hidden aria-labelledby="news-heading">
+            <div class="news-tools">
+              <h2 id="news-heading"><i data-icon="news"></i>新聞速覽</h2>
+              <span id="news-count"></span>
+              <select id="news-filter" aria-label="新聞來源"></select>
+              <button id="news-refresh" aria-label="更新新聞" title="更新新聞">
+                <i data-icon="refresh"></i><span id="news-updated"></span>
+              </button>
+              <div id="news-controls" hidden>
+                <button id="news-prev" aria-label="上一頁新聞"><i data-icon="chevron-left"></i></button>
+                <span id="news-position"></span>
+                <button id="news-next" aria-label="下一頁新聞"><i data-icon="chevron-right"></i></button>
+                <button id="news-rotate"><i aria-hidden="true"></i><span>輪播</span></button>
+              </div>
+              <button id="news-all" aria-label="展開全部新聞" title="展開全部新聞">
+                <i data-icon="arrows-maximize"></i><span>全部</span>
+              </button>
+            </div>
+            <div id="news-grid"></div>
+          </section>
           <div id="widgets" hidden></div>
         </section>
       </main>
