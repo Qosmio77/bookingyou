@@ -55,6 +55,8 @@ let settings = {
   theme: 'light',
   remaining: false,
   weatherPicture: 'auto',
+  clockCard: 'regular',
+  weatherCard: 'regular',
   ...get('settings', {}),
 };
 // First run and existing installations start with a matching photograph.
@@ -92,6 +94,7 @@ function openPanel(type, title, body) {
   dialog.scrollTop = 0;
 }
 function closePanel() {
+  if (currentPanel === 'card-size' || currentPanel === 'settings') applyCardSizes(settings);
   if (currentPanel === 'look') appearance(settings.skin, settings.size);
   currentPanel = '';
   $('overlay').hidden = true;
@@ -236,6 +239,72 @@ $('look').onclick = () => {
   };
   preview();
 };
+const cardOptions = { small: '細卡', regular: '標準', large: '大卡' };
+function applyCardSizes({ clockCard, weatherCard }) {
+  const body = document.body;
+  for (const [name, value] of Object.entries({ clockCard, weatherCard })) {
+    if (value === 'small' || value === 'large') body.dataset[name] = value;
+    else delete body.dataset[name];
+  }
+}
+$('card-sizes').onclick = () => {
+  const draft = {
+    clockCard: settings.clockCard || 'regular',
+    weatherCard: settings.weatherCard || 'regular',
+  };
+  const row = (key, label, symbol) =>
+    '<div class="size-row" role="group" aria-label="' +
+    label +
+    '大小"><strong>' +
+    icon(symbol) +
+    label +
+    '</strong>' +
+    Object.entries(cardOptions)
+      .map(
+        ([value, title]) =>
+          '<button aria-label="' +
+          label +
+          title +
+          '" data-card="' +
+          key +
+          '" value="' +
+          value +
+          '">' +
+          title +
+          '</button>',
+      )
+      .join('') +
+    '</div>';
+  openPanel(
+    'card-size',
+    '卡片大小',
+    row('clockCard', '時鐘', 'clock') +
+      row('weatherCard', '天氣', 'cloud') +
+      '<div class="buttons"><button id="card-reset">還原預設</button><button class="primary" id="card-apply">套用</button></div>',
+  );
+  const buttons = [...document.querySelectorAll('.size-row button')];
+  const preview = () => {
+    applyCardSizes(draft);
+    for (const button of buttons)
+      button.setAttribute('aria-pressed', String(draft[button.dataset.card] === button.value));
+  };
+  for (const button of buttons)
+    button.onclick = () => {
+      draft[button.dataset.card] = button.value;
+      preview();
+    };
+  $('card-reset').onclick = () => {
+    draft.clockCard = draft.weatherCard = 'regular';
+    preview();
+  };
+  $('card-apply').onclick = () => {
+    Object.assign(settings, draft);
+    save('settings', settings);
+    closePanel();
+  };
+  preview();
+};
+
 function chooseLayout(layout) {
   settings.layout = layout;
   const only = layout === 'clock';
@@ -262,6 +331,7 @@ function applySettings() {
     second: '2-digit',
   });
   chooseLayout(settings.layout);
+  applyCardSizes(settings);
   document.body.classList.toggle('plain-weather', settings.weatherPicture === 'off');
   appearance(settings.skin, settings.size);
   secondFormatter = cities[settings.secondZone]
@@ -446,6 +516,8 @@ $('settings').onclick = () => {
       select('choose-layout', '顯示模式', { board: '資訊板', clock: '純時鐘' }, settings.layout) +
       select('choose-hour', '時間格式', { 24: '24 小時', 12: '12 小時' }, settings.h12 ? 12 : 24) +
       select('choose-sec', '秒數', { show: '顯示', hide: '隱藏' }, settings.seconds ? 'show' : 'hide') +
+      select('choose-clock-card', '時鐘卡片大小', cardOptions, settings.clockCard || 'regular') +
+      select('choose-weather-card', '天氣卡片大小', cardOptions, settings.weatherCard || 'regular') +
       '</div>' +
       select(
         'choose-weather-picture',
@@ -461,6 +533,11 @@ $('settings').onclick = () => {
       ) +
       '<p>輕按時鐘切換顯示模式。按調色盤更改主題及字體大小。</p><button class="primary wide">儲存設定</button></form>',
   );
+  $('choose-clock-card').onchange = $('choose-weather-card').onchange = () =>
+    applyCardSizes({
+      clockCard: $('choose-clock-card').value,
+      weatherCard: $('choose-weather-card').value,
+    });
   $('options').onsubmit = (e) => {
     e.preventDefault();
     Object.assign(settings, {
@@ -472,6 +549,8 @@ $('settings').onclick = () => {
       seconds: $('choose-sec').value === 'show',
       theme: $('choose-theme').value,
       weatherPicture: $('choose-weather-picture').value,
+      clockCard: $('choose-clock-card').value,
+      weatherCard: $('choose-weather-card').value,
     });
     save('settings', settings);
     applySettings();

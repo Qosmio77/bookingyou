@@ -1,0 +1,322 @@
+/* A low panel keeps the actual cards visible while previewing both choices. */
+#card-sizes {
+  padding: 0 0.6em;
+  font-size: var(--copy, calc(14px * var(--type-scale)));
+}
+[data-panel='card-size'] {
+  align-items: end;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent 42%, #03100d9c);
+}
+[data-panel='card-size'] .dialog {
+  width: min(30em, 100%);
+  font-size: clamp(16px, 1.3vw, 30px);
+  padding: 0 1.25em 1.15em;
+  border-radius: 1.3em;
+}
+[data-panel='card-size'] .dialog-head {
+  padding: 0.65em 0;
+}
+[data-panel='card-size'] .dialog h2 {
+  font-size: 1.22em;
+}
+[data-panel='card-size'] .size-row {
+  display: grid;
+  grid-template-columns: 1.28fr repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.75em;
+}
+.size-row strong {
+  display: flex;
+  gap: 0.42em;
+  align-items: center;
+  font-size: 0.96em;
+}
+.size-row .icon {
+  color: var(--accent);
+}
+[data-panel='card-size'] .dialog button:not(#close) {
+  font-size: 0.96em;
+  min-height: max(42px, 2.8em);
+  padding: 0.5em 0.2em;
+  border-radius: 0.75em;
+}
+[data-panel='card-size'] .dialog .size-row button[aria-pressed='true'] {
+  border-color: #b8ebbf;
+  color: #c8f5cb;
+  background: #284337;
+}
+[data-panel='card-size'] .dialog .buttons {
+  margin-top: 1.15em;
+}
+[data-panel='card-size'] .dialog .primary:not(#close) {
+  background: #b8ebbf;
+  color: #162c20;
+}
+@media (max-width: 600px), (max-height: 540px) {
+  #card-sizes {
+    font-size: 14px;
+    min-width: 32px;
+    padding: 0 3px;
+  }
+  #card-sizes span {
+    display: none;
+  }
+  .usage-controls {
+    gap: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .usage-controls {
+    gap: 0;
+  }
+  #card-sizes,
+  #modules,
+  #update {
+    min-width: 29px;
+  }
+  [data-panel='card-size'] .dialog {
+    padding-inline: 0.75em;
+  }
+  .size-row .icon {
+    display: none;
+  }
+}
+
+/* The middle option leaves the original layout in charge. Side-by-side cards
+   share the width. Matching sizes also change the height of the whole row. */
+body[data-clock-card='small'] {
+  --clock-weight: -1;
+  --clock-height: -2.6vh;
+}
+body[data-clock-card='large'] {
+  --clock-weight: 1;
+  --clock-height: 2.25vh;
+}
+body[data-weather-card='small'] {
+  --weather-weight: -1;
+  --weather-height: -2.6vh;
+}
+body[data-weather-card='large'] {
+  --weather-weight: 1;
+  --weather-height: 2.25vh;
+}
+@media (min-width: 761px) and (min-aspect-ratio: 801/1000),
+  (min-width: 560px) and (orientation: landscape) and (max-height: 540px) {
+  body:is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --split: calc(var(--clock-weight, 0) - var(--weather-weight, 0));
+    --rise: calc(var(--clock-height, 0vh) + var(--weather-height, 0vh));
+    --step: 7%;
+    --baseline: 59%;
+    grid-template-columns:
+      minmax(0, calc(var(--baseline) - var(--gap) / 2 + var(--step) * var(--split)))
+      minmax(0, 1fr);
+    min-height: calc(clamp(240px, min(40vh, 31vw), 540px) + var(--rise));
+  }
+  body.overview:is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --baseline: 57%;
+    min-height: calc(27.5vh + var(--rise));
+  }
+  body:not(.overview):is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --rise: calc((var(--clock-height, 0vh) + var(--weather-height, 0vh)) * 0.62);
+  }
+  body[data-clock-card='small']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(17cqw, 14vh) * var(--clock-scale));
+  }
+  body.overview[data-clock-card='small']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(16cqw, 9.7vh) * var(--clock-scale));
+  }
+  body.overview[data-clock-card='large']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(18.5cqw, 13.1vh) * var(--clock-scale));
+  }
+  body[data-weather-card='small']:not(.clock-only) .shell .weather {
+    padding-inline: min(1.25vw, 1.55em);
+    padding-block: min(1.6vh, 1.2em);
+  }
+  body[data-weather-card='small'] .weather .temp {
+    font-size: calc(clamp(42px, 4.4vw, 96px) * var(--detail-scale));
+  }
+  body.overview[data-weather-card='small'] .shell .weather {
+    padding-block: 0.55em;
+  }
+  body.overview[data-weather-card='small'] .weather .temp {
+    font-size: calc(3.05em * var(--detail-scale));
+  }
+  body.overview[data-weather-card='large'] .weather .temp {
+    font-size: calc(4.45em * var(--detail-scale));
+  }
+  body.overview[data-weather-card='small'] .shell .forecast > div {
+    font-size: calc(0.84 * var(--copy));
+    gap: 0.18em;
+  }
+  body.overview[data-weather-card='small'] .weather .conditions .sky {
+    height: 7vh;
+  }
+  body.overview[data-weather-card='large'] .weather .conditions .sky {
+    height: 10.2vh;
+  }
+}
+@media (min-width: 761px) and (max-width: 1120px) and (min-height: 541px) {
+  body:is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --step: 4.5%;
+    --baseline: 57%;
+  }
+}
+@media (min-width: 560px) and (orientation: landscape) and (max-height: 540px) {
+  body:is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --step: 4%;
+    --baseline: 55%;
+    min-height: 0;
+  }
+  body:is([data-clock-card], [data-weather-card]):not(.clock-only) .hero .clock {
+    min-height: calc(37.5vh + var(--rise) * 0.33);
+  }
+  body[data-weather-card='small'] .weather .temp {
+    font-size: calc(9vh * var(--detail-scale));
+  }
+  body[data-weather-card='small'] .shell .weather .forecast > div {
+    font-size: calc(9px * var(--detail-scale));
+  }
+}
+@media (orientation: portrait) and (max-width: 760px), (max-aspect-ratio: 4/5) {
+  body[data-clock-card='small']:not(.clock-only) .hero .clock {
+    height: max(118px, 17vh);
+  }
+  body[data-clock-card='small']:not(.clock-only) .clock .clock-body {
+    top: 53%;
+  }
+  body[data-clock-card='small']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(12vw, 6.1vh) * var(--clock-scale));
+  }
+  body[data-clock-card='large']:not(.clock-only) .hero .clock {
+    height: 26.25vh;
+  }
+  body[data-clock-card='large']:not(.clock-only) .clock .clock-body {
+    top: 49%;
+  }
+  body[data-clock-card='large']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(17vw, 8.5vh) * var(--clock-scale));
+  }
+  body[data-weather-card='small']:not(.clock-only) .hero .weather {
+    padding-block: 5px;
+  }
+  body[data-weather-card='small'] .shell .weather .conditions {
+    height: max(46px, 6.4vh);
+  }
+  body[data-weather-card='small'] .shell .weather .forecast img {
+    height: 1.75em;
+  }
+  body[data-weather-card='large']:not(.clock-only) .hero .weather {
+    padding-block: 1.44vh;
+  }
+  body[data-weather-card='large'] .shell .weather .conditions {
+    height: max(60px, 11vh);
+  }
+  body[data-weather-card='large'] .shell .weather .conditions .sky {
+    height: min(13vw, 9vh);
+  }
+}
+@media (min-width: 561px) and (max-aspect-ratio: 4/5) {
+  body[data-clock-card='small']:not(.clock-only) .hero .clock {
+    height: 23vh;
+  }
+  body[data-clock-card='large']:not(.clock-only) .hero .clock {
+    height: 31.75vh;
+  }
+  body[data-clock-card='large']:not(.clock-only) .clock .digits time {
+    font-size: calc(min(17vw, 10.8vh) * var(--clock-scale));
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) and (max-height: 760px) {
+  body[data-clock-card='large']:not(.clock-only) .hero .clock {
+    height: 24vh;
+  }
+  body[data-weather-card='large']:not(.clock-only) .hero .weather {
+    padding-block: 1.32vh;
+  }
+  body[data-weather-card='large'] .shell .weather .conditions {
+    height: 9.6vh;
+  }
+}
+
+@media (min-width: 1121px) and (max-width: 1399px) {
+  body:not(.overview):is([data-clock-card], [data-weather-card]):not(.clock-only) .hero {
+    --step: 5.5%;
+    --baseline: 58%;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  body[data-clock-card='large'][data-weather-card='large']:not(.clock-only) :is(.hero, main) {
+    gap: min(8px, 1vh);
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  :is([data-size='large'], [data-size='huge'])
+    body:is([data-clock-card], [data-weather-card]):not(.clock-only)
+    .hero
+    .weather {
+    padding-block: 0.85vh;
+  }
+  :is([data-size='large'], [data-size='huge']) body[data-weather-card='large'] .shell .weather .conditions {
+    height: max(56px, 8.5vh);
+  }
+  :is([data-size='large'], [data-size='huge']) body[data-clock-card='large']:not(.clock-only) .hero .clock {
+    height: 24vh;
+  }
+}
+@media (min-width: 375px) and (max-width: 600px) {
+  .usage-controls:has(#toggle-metric[hidden]) #card-sizes span {
+    display: inline;
+  }
+  #card-sizes {
+    gap: 3px;
+    font-size: 13px;
+  }
+}
+
+.usage-top button {
+  white-space: nowrap;
+}
+@media (max-width: 410px) {
+  .usage-controls {
+    gap: 0;
+  }
+  .views {
+    gap: clamp(7px, 2.6vw, 11px);
+  }
+  #toggle-metric .icon {
+    display: none;
+  }
+  .usage-controls button {
+    min-height: 34px;
+  }
+  [data-size='huge'] .views button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  :is([data-size='huge'], [data-size='large'])
+    .stacked[data-clock-card='large']
+    .quota
+    .tile:not(:first-child) {
+    min-height: 15.8vh;
+    padding-block: 7px;
+    gap: 3px;
+  }
+  :is([data-size='huge'], [data-size='large']) .stacked[data-clock-card='large'] .shell .weather .forecast {
+    padding-top: 3px;
+  }
+  :is([data-size='huge'], [data-size='large'])
+    .stacked[data-clock-card='large']
+    .shell
+    .weather
+    .forecast
+    img {
+    height: 1.55em;
+  }
+  :is([data-size='huge'], [data-size='large']) .stacked[data-clock-card='large'] .shell footer {
+    margin-top: 1px;
+    gap: 6px;
+  }
+}
