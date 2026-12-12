@@ -204,7 +204,7 @@ function createNewsBoard({ escape, validArticle, shortcuts = [], reload }) {
         '<span id="reader-status"></span><button id="reader-refresh" aria-label="更新新聞">' +
         icon('refresh') +
         '</button></div>' +
-        '<div id="reader-list"></div>',
+        '<button id="open-photo-news">圖文新聞與二維碼</button><div id="reader-list"></div>',
     );
     const select = $('reader-filter');
     select.value = source;
@@ -213,6 +213,7 @@ function createNewsBoard({ escape, validArticle, shortcuts = [], reload }) {
       renderReader(true);
       dialog.scrollTop = 0;
     };
+    $('open-photo-news').onclick = () => Stillboard.newsGallery();
     $('reader-refresh').onclick = reload;
     renderReader(true);
   }

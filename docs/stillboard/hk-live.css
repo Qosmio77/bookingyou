@@ -1,0 +1,193 @@
+/* Self-contained Hong Kong cards inherit the active board theme and type scale. */
+.hk-stamp,
+.hk-eta,
+.hk-place,
+.hk-air,
+.hk-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+}
+.hk-stamp {
+  color: var(--sub);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1em 0.52em;
+  font-size: max(11px, 0.76em);
+  line-height: 1.5;
+}
+.hk-stamp a {
+  border-bottom: 1px dotted var(--line);
+}
+.hk-stamp .hk-old {
+  font-weight: 700;
+  color: var(--ink);
+}
+.hk-transit,
+.hk-times,
+.sb-aqhi {
+  display: grid;
+  align-content: center;
+  gap: 0.25em;
+}
+.hk-transit {
+  min-height: 100%;
+}
+.hk-place {
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+.hk-place b {
+  flex-shrink: 0;
+  border-left: 0.26em solid;
+  padding-left: 0.45em;
+}
+.hk-place strong {
+  font-weight: 540;
+}
+.hk-line {
+  line-height: 1.4;
+  font-size: 0.87em;
+}
+.hk-eta {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
+}
+.hk-eta > span {
+  flex: 1;
+}
+.hk-eta small,
+.hk-eta time,
+.hk-air small {
+  color: var(--sub);
+  font-size: 0.88em;
+}
+.hk-eta b {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hk-air {
+  gap: 1em;
+  padding: 0.12em 0;
+}
+.hk-air strong {
+  display: grid;
+  place-items: center;
+  height: 1.95em;
+  width: 1.95em;
+  border: 0.115em solid;
+  border-radius: 50%;
+  font-size: 1.8em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hk-air span {
+  font-weight: 680;
+  line-height: 1.65;
+}
+.hk-air small {
+  display: block;
+  font-weight: 470;
+}
+.hk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr));
+  font-size: 0.68em;
+  gap: 0 1.25em;
+  margin-top: 0.85em;
+}
+.hk-grid > div {
+  justify-content: space-between;
+  padding: 0.3em 0;
+  border-top: 1px solid var(--line);
+}
+#wall-spot .sb-aqhi {
+  display: block;
+}
+#wall-spot .hk-air {
+  margin-bottom: 0.45em;
+}
+.hk-camera,
+.hk-radar,
+.hk-flights {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  gap: 0.38em;
+  grid-template-rows: minmax(4.8em, 1fr) auto;
+}
+.hk-camera > a {
+  min-height: 0;
+  border-radius: 0.72em;
+  background: var(--soft);
+  overflow: hidden;
+}
+.hk-camera img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hk-camera strong {
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+.sb-streetcam {
+  container: sb-camera / size;
+}
+@container sb-camera (aspect-ratio > 2 / 1) {
+  .hk-camera {
+    grid-template-columns: 45% 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.8em;
+  }
+  .hk-camera > div {
+    align-self: center;
+  }
+  .hk-camera .hk-stamp {
+    margin-top: 0.45em;
+  }
+}
+.hk-radar {
+  grid-template-rows: minmax(150px, 1fr) auto;
+}
+.hk-radar iframe,
+.hk-flights iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.6em;
+  background-color: var(--soft);
+}
+.hk-outlook .hk-line {
+  margin-top: 0.2em;
+}
+.hk-flights {
+  grid-template-rows: auto minmax(180px, 1fr) auto;
+}
+.hk-flights > .hk-stamp:first-child {
+  font-size: 0.94em;
+  color: var(--ink);
+}
+.hk-flights > .hk-stamp:first-child a {
+  color: var(--accent);
+}
+.hk-saved > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45em;
+  margin-top: 0.4em;
+}
+.hk-form .hk-saved > div button:first-child {
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 1.35;
+}
+.hk-form .hk-saved > div button[aria-pressed='true'] {
+  border-color: #b8ebbf;
+  color: #c8f5cb;
+  background: #284337;
+}

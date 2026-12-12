@@ -1,0 +1,686 @@
+/* The extra tab stays reachable on phones, even at the largest text setting. */
+.usage-top {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+@media (max-width: 600px) {
+  .views {
+    gap: clamp(7px, 2.45vw, 13px);
+  }
+  .usage-controls:has(#toggle-metric[hidden]) #card-sizes span {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .usage-top .views button {
+    font-size: min(15px, calc(14px * var(--detail-scale)));
+  }
+  .usage-top .usage-controls button {
+    min-width: 29px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 355px) {
+  .usage-top .views {
+    gap: 7px;
+  }
+  .usage-top .views button {
+    font-size: 13px;
+  }
+  .usage-top .usage-controls button {
+    min-width: 26px;
+  }
+  .usage-top #toggle-metric {
+    font-size: 12px;
+  }
+}
+body.wall-page .quota > :is(#cards, #widgets, #news-board),
+.wall-page .usage-controls :is(#toggle-metric, #update, #modules),
+.wall-no-hero:not(.clock-only) .hero,
+.wall-no-hero .usage-controls #card-sizes {
+  display: none !important;
+}
+body.wall-page:not(.clock-only) .shell {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+body.wall-page:not(.clock-only) main,
+body.wall-page:not(.clock-only) .quota {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  min-width: 0;
+}
+body.wall-page:not(.clock-only) .quota {
+  gap: 0;
+}
+#wall {
+  scroll-margin-top: 100vh;
+  --wall-text: clamp(14px, min(1.04vw, 1.85vh), 34px);
+  --wall-gap: clamp(9px, min(1.1vw, 1vh), 24px);
+  min-width: 0;
+  font-size: calc(var(--wall-text) * var(--detail-scale));
+}
+#wall-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36em;
+  padding-block: 0.45em 0.72em;
+}
+#wall.wall-editing #wall-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+#wall-toolbar :is(button, select) {
+  width: auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: inherit;
+  border-radius: 0.8em;
+  min-height: max(38px, 2.3em);
+  min-width: 0;
+  gap: 0.38em;
+  padding: 0.3em 0.78em;
+}
+#wall-toolbar select {
+  font-weight: 660;
+  background: var(--soft);
+}
+#wall-status,
+#wall-tip {
+  color: var(--sub);
+  font-size: 0.94em;
+}
+#wall-status {
+  margin-left: 0.45em;
+}
+#wall-toolbar #wall-library {
+  margin-left: auto;
+}
+#wall-toolbar button:is(:hover, [aria-pressed='true']) {
+  color: var(--accent);
+  background: var(--soft);
+}
+#wall-toolbar [aria-pressed='true'] {
+  border-color: currentColor;
+}
+#wall-tip {
+  margin-bottom: 0.85em;
+  line-height: 1.5;
+}
+#wall-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(var(--wall-cols, 1), minmax(0, 1fr));
+  gap: var(--wall-gap);
+}
+#wall-grid .wall-cell.tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.54em 0.95em 0.78em;
+  overflow: hidden;
+  font-size: calc(var(--wall-unit, 16px) * var(--detail-scale));
+  border-radius: 1.13em;
+  --tone: var(--accent);
+  --small: 0.88em;
+  --copy: 1em;
+  --title: 1.08em;
+  --pad: 0.85em;
+  --unit: 1em;
+}
+#wall-grid .wall-cell[data-widget='claude'] {
+  --tone: #ffb280;
+}
+#wall-grid .wall-cell[data-widget='gemini'] {
+  --tone: #aacbff;
+}
+body:is([data-skin='paper'], [data-skin='fuji']):not(.night) #wall-grid .wall-cell[data-widget='claude'] {
+  --tone: #a2491b;
+}
+body:is([data-skin='paper'], [data-skin='fuji']):not(.night) #wall-grid .wall-cell[data-widget='gemini'] {
+  --tone: #325b93;
+}
+.wall-bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin: -0.07em -0.45em 0.26em -0.26em;
+  gap: 0.08em;
+}
+.wall-bar button {
+  min-width: max(32px, 1.9em);
+  min-height: max(32px, 1.9em);
+  gap: 0.46em;
+  color: var(--sub);
+}
+.wall-bar button:hover {
+  color: var(--ink);
+}
+.wall-bar > .wall-title {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 670;
+  flex: 1;
+  justify-content: flex-start;
+  padding: 0.16em 0.26em;
+  font-size: 1.06em;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: 0.5em;
+}
+.wall-title span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wall-title .icon {
+  color: var(--tone);
+}
+.wall-title > * {
+  pointer-events: none;
+}
+.wall-bar .wall-size {
+  width: auto;
+  background: var(--soft);
+  color: var(--accent);
+  padding-inline: 0.8em;
+  min-height: max(30px, 1.82em);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+.wall-editing .wall-bar button:is([data-action='expand'], [data-action='configure']) {
+  display: none;
+}
+.wall-editing .wall-title::before {
+  content: '';
+  width: 0.6em;
+  height: 1em;
+  background: radial-gradient(circle, currentColor 0.07em, transparent 0.08em) center / 0.3em 0.33em;
+  flex: none;
+  opacity: 0.65;
+}
+.wall-editing .wall-title .icon {
+  display: none;
+}
+.wall-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overflow-wrap: anywhere;
+}
+.wall-content > .sb-contents {
+  width: 100%;
+  height: 100%;
+}
+.wall-content .sb-agenda {
+  display: flex;
+  flex-direction: column;
+}
+.wall-content .sb-agenda .mini-month {
+  font-size: max(12px, 0.87em);
+}
+.wall-content .sb-agenda .mini-caption {
+  gap: 0.45em;
+}
+.wall-content .sb-agenda > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wall-content .widget-content {
+  font-size: inherit;
+  min-height: 0;
+}
+.wall-content :is(.widget-foot, .card-footer) {
+  font-size: 0.86em;
+}
+.wall-lift {
+  opacity: 0.5;
+}
+.wall-ghost {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, -120%);
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--accent);
+  border-radius: 1.25em;
+  background: var(--soft);
+  color: var(--accent);
+  box-shadow: 0 10px 24px #0004;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.3vw, 32px);
+}
+#wall-grid .wall-target {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+[data-panel='wall-library'] .dialog {
+  width: min(760px, 100%);
+}
+.wall-library-top,
+.wall-options,
+.wall-shapes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.wall-options {
+  grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
+}
+#wall-form label {
+  margin-bottom: 0;
+}
+#wall-form .wall-options label {
+  cursor: pointer;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid #374b43;
+  border-radius: 12px;
+  font-weight: 560;
+  line-height: 1.26;
+  min-height: 46px;
+  color: #d2ddd6;
+}
+#wall-form .wall-options label.chosen,
+#wall-adjust .wall-shapes button[aria-pressed='true'] {
+  background: #263f36;
+  color: #c8f5cb;
+  border-color: #a5d9b1;
+}
+#wall-form .wall-options input {
+  min-height: 0;
+  flex: none;
+  margin: 0;
+  width: 1.12em;
+  height: 1.12em;
+  accent-color: #b8ebbf;
+}
+#wall-form .wall-options label:has(input:disabled) {
+  opacity: 0.5;
+}
+#wall-form .wall-commit {
+  position: sticky;
+  bottom: -1px;
+  background: #192420;
+  padding: 14px 0 4px;
+}
+#wall-apply,
+#wall-adjust .primary,
+#wall-cycle-options .primary {
+  color: #142e22;
+  background: #b8ebbf;
+}
+#wall-apply:disabled {
+  cursor: not-allowed;
+}
+#wall-adjust .wall-shapes button {
+  gap: 0.48em;
+  padding: 0.55em 0.28em;
+}
+.wall-shape {
+  background: currentColor;
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 0.12em;
+  opacity: 0.84;
+}
+.wall-shape:is([data-shape='12'], [data-shape='22']) {
+  height: 1.1em;
+}
+.wall-shape:is([data-shape='21'], [data-shape='22']) {
+  width: 1.1em;
+}
+.night #wall-spot {
+  filter: brightness(0.75);
+}
+body.wall-zoom {
+  overflow: hidden;
+}
+#wall-spot {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  padding: max(2.5vh, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+    max(2.5vh, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left));
+  font-size: calc(clamp(18px, min(3vw, 5.4vh), 100px) * var(--detail-scale));
+  --unit: 1em;
+  --copy: 1em;
+  --small: 0.82em;
+  --title: 1.15em;
+  --tone: var(--accent);
+}
+#wall-spot .wall-content {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 0.85em;
+}
+.wall-spot-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5em;
+  font-size: max(15px, 0.72em);
+}
+.wall-spot-top h2 {
+  font-size: 1.15em;
+  margin-right: auto;
+  min-width: 0;
+}
+#wall-index {
+  color: var(--sub);
+  margin-right: 0.8em;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.wall-spot-top button {
+  min-width: max(38px, 2.2em);
+  min-height: max(40px, 2.2em);
+}
+@media (max-width: 600px) {
+  #wall-toolbar :is(select, button) {
+    padding-inline: 0.52em;
+  }
+  #wall-toolbar select {
+    font-size: 16px;
+  }
+  #wall-status {
+    display: none;
+  }
+  #wall-toolbar .icon {
+    display: none;
+  }
+  #wall-form .wall-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #wall-form .wall-options label {
+    font-size: 13px;
+    padding: 7px 6px;
+    gap: 6px;
+  }
+  [data-panel^='wall-'] .dialog {
+    padding-inline: 14px;
+  }
+  #wall-form select {
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  #wall-toolbar {
+    gap: 4px;
+    font-size: 14px;
+  }
+  #wall-toolbar :is(select, button) {
+    padding-inline: 0.35em;
+  }
+  #wall-adjust .wall-shapes button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 2400px) and (min-height: 1400px) {
+  [data-panel^='wall-'] .dialog {
+    zoom: 1.65;
+    max-height: 55vh;
+  }
+}
+
+/* A dense wall has room for one trend row per provider. Expanded cards keep full detail. */
+#wall-grid .sb-trends {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) auto;
+}
+#wall-grid .sb-trend {
+  min-height: 0;
+  padding: 0.15em 0;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(5.8em, 32%);
+  gap: 0.35em;
+  font-size: 0.9em;
+}
+#wall-grid .sb-trend > small {
+  grid-column: auto;
+  text-align: right;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: max(10px, 0.84em);
+  line-height: 1.16;
+}
+#wall-grid .sb-trends .sb-link {
+  min-height: 1.58em;
+  line-height: 1.18;
+}
+#wall-grid .sb-bars {
+  gap: 1px;
+}
+#wall-grid .sb-bars i {
+  min-width: 0;
+}
+.wall-content .sb-agenda .widget-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+#wall-grid .sb-contents .card-footer {
+  margin-top: 0.32em;
+}
+#wall-grid .sb-contents .empty {
+  min-height: 58%;
+}
+#wall-grid .sb-stories {
+  gap: 0.4em 1em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
+}
+#wall-grid .sb-story {
+  padding-block: 0.25em;
+}
+#wall-grid .sb-filter {
+  min-height: 1.62em;
+  font-size: 0.84em;
+}
+#wall-grid .sb-story a {
+  line-height: 1.32;
+  font-size: 0.94em;
+  min-width: 0;
+}
+#wall-grid .sb-story :is(i, img) {
+  width: 3.5em;
+  height: 3.5em;
+}
+#wall-grid .sb-story a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#wall-spot .sb-headlines {
+  font-size: clamp(16px, 0.56em, 46px);
+}
+/* Scale the month by the available row height, including six-week months. */
+#wall-grid .wall-content.widget-agenda {
+  container: wall-month / size;
+}
+#wall-grid .mini-month {
+  font-size: clamp(11px, calc((100cqh - 1.55em) / (var(--weeks) + 2) * 0.8), 1.08em);
+}
+@container wall-month (max-height: 130px) {
+  #wall-grid .sb-agenda > small {
+    display: none;
+  }
+  #wall-grid .sb-agenda .widget-content {
+    padding: 0;
+  }
+  #wall-grid .mini-month {
+    font-size: clamp(11px, calc(100cqh / (var(--weeks) + 2) * 0.86), 1em);
+  }
+}
+#wall-grid .sb-lunar .sb-lines {
+  line-height: 1.28;
+  gap: 0.26em;
+}
+#wall-grid .sb-zones .widget-content {
+  padding: 0;
+  gap: 0.14em;
+  line-height: 1.18;
+  font-size: 0.97em;
+}
+
+/* Keep the page controls alongside the existing tabs, outside the measured grid. */
+#wall-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  color: var(--sub);
+  font-size: var(--copy, 14px);
+}
+#wall-pages button {
+  gap: 0.15em;
+  min-width: 1.9em;
+  min-height: 2em;
+  color: var(--ink);
+  padding-inline: 0.2em;
+  font-size: inherit;
+}
+#wall-page {
+  text-align: center;
+  font-size: 0.92em;
+  white-space: nowrap;
+  min-width: 3em;
+}
+#wall-toolbar #wall-auto {
+  margin-left: auto;
+}
+#wall-toolbar #wall-library {
+  margin-left: 0;
+}
+#wall-toolbar #wall-auto[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--accent);
+  font-weight: 700;
+}
+#wall-toolbar #wall-auto[aria-pressed='false'] {
+  color: var(--sub);
+}
+#wall-toolbar button {
+  white-space: nowrap;
+}
+@media (max-width: 980px) {
+  #wall-status,
+  #wall-pages button span {
+    display: none;
+  }
+  #wall-toolbar .icon {
+    display: none;
+  }
+  #wall-toolbar button {
+    padding-inline: 0.6em;
+  }
+}
+@media (max-width: 600px) {
+  #wall-toolbar {
+    flex-wrap: nowrap;
+    padding-block: 0 0.48em;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+  #wall-toolbar :is(button, select) {
+    padding-inline: clamp(5px, 1.4vw, 9px);
+    min-height: 35px;
+    border-radius: 0.7em;
+  }
+  #wall-toolbar select {
+    font-size: 15px;
+    max-width: 5.6em;
+  }
+  #wall-pages {
+    font-size: 13px;
+    gap: 1px;
+  }
+  #wall-pages button {
+    min-width: 28px;
+    min-height: 32px;
+  }
+  #wall-page {
+    font-size: 12px;
+  }
+}
+@media (max-width: 385px) {
+  #wall-auto span span {
+    display: none;
+  }
+  #wall-toolbar {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  #wall-toolbar select {
+    font-size: 13px;
+  }
+  #wall-toolbar :is(button, select) {
+    padding-inline: 4px;
+  }
+  #wall-pages button {
+    min-width: 22px;
+  }
+  #wall-page {
+    min-width: 2.6em;
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #wall-toolbar {
+    padding-block: 0.12em 0.36em;
+    font-size: 12px;
+  }
+  #wall-toolbar :is(button, select) {
+    min-height: 28px;
+    padding: 0.18em 0.54em;
+  }
+  #wall-pages {
+    font-size: 12px;
+  }
+}
+
+/* Keep the full empty-state action on short cards. The edit dialog carries the extra instructions. */
+#wall-grid .wall-content:has(.empty) {
+  container: wall-empty / size;
+}
+@container wall-empty (max-height: 130px) {
+  #wall-grid .sb-contents .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding-block: 0.2em;
+  }
+  #wall-grid .sb-contents .empty p {
+    display: none;
+  }
+  #wall-grid .sb-contents .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78em;
+    padding-top: 0.28em;
+    margin-top: 0.24em;
+  }
+}

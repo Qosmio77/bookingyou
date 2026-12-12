@@ -10,7 +10,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://data.weather.gov.hk https://blog.google https://hk.news.yahoo.com https://www.wired.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://rt.data.gov.hk https://data.etabus.gov.hk https://dashboard.data.gov.hk https://static.data.gov.hk https://data.weather.gov.hk https://hn.algolia.com https://proxy.cors.dev https://api.frankfurter.dev https://api.exchange.coinbase.com https://bookingyou.app https://openai.com https://claude.ai https://gemini.google.com https://www.apple.com https://www.microsoft.com https://github.com https://www.google.com https://ssmpc.com https://blog.google https://hk.news.yahoo.com https://www.wired.com; img-src 'self' data: blob: https://tdcctv.data.one.gov.hk https://storage.googleapis.com/gweb-uniblog-publish-prod/ https://s.yimg.com https://media.wired.com https://technews.tw https://img.technews.tw; style-src 'self' 'unsafe-inline'; frame-src https://embed.windy.com https://www.aboutairports.com"
     />
     <meta
       name="description"
@@ -30,10 +30,24 @@
     <link rel="stylesheet" href="scenes.css?v=20261213a" />
     <link rel="stylesheet" href="news.css?v=20261213b" />
     <link rel="stylesheet" href="card-sizes.css?v=20261213d" />
-    <script src="app.js?v=20261213d" defer></script>
-    <script src="calendar.js?v=20261213a" defer></script>
-    <script src="news.js?v=20261213b" defer></script>
-    <script src="modules.js?v=20261213b" defer></script>
+    <link rel="stylesheet" href="studio.css?v=28f86cbfe2" />
+    <link rel="stylesheet" href="markets.css?v=8d7b29cbe1" />
+    <link rel="stylesheet" href="hk-live.css?v=4701c0ba65" />
+    <link rel="stylesheet" href="designer.css?v=bc04328ea0" />
+    <script src="app.js?v=823b57478e" defer></script>
+    <script src="calendar.js?v=e5ba7ba01a" defer></script>
+    <script src="news.js?v=3148b70e7b" defer></script>
+    <script src="lib/qrcode.js?v=18ae399f81" defer></script>
+    <script src="lib/lunar.js?v=2b4bc19872" defer></script>
+    <script src="lib/suncalc.js?v=bf012f22c3" defer></script>
+    <script src="studio.js?v=0aee7e2d0a" defer></script>
+    <script src="modules.js?v=964712c7da" defer></script>
+    <script src="life.js?v=c0a81631c4" defer></script>
+    <script src="gallery.js?v=2362a0ffa3" defer></script>
+    <script src="markets.js?v=ee1e5f5ba4" defer></script>
+    <script src="hk-live.js?v=eb46e1c336" defer></script>
+    <script src="designer.js?v=844cbf238e" defer></script>
+    <script src="controls.js?v=33f62c9dcb" defer></script>
   </head>
   <body>
     <div class="shell" id="shell">
@@ -46,6 +60,7 @@
           <button id="share" class="pair" aria-label="分享網址">
             <i data-icon="qrcode"></i><span>分享網址</span>
           </button>
+          <button id="sb-hub" aria-label="更多功能" title="更多功能"><i data-icon="layout-dashboard"></i><span>更多功能</span></button>
           <button id="look" aria-label="主題與字體" title="主題與字體"><i data-icon="palette"></i></button>
           <button id="theme" aria-label="夜間模式" title="夜間模式"><i data-icon="moon"></i></button>
           <button id="full" aria-label="全螢幕" title="全螢幕"><i data-icon="arrows-maximize"></i></button>

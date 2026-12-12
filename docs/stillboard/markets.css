@@ -1,0 +1,224 @@
+/* Scope the quote grid to each dashboard cell, including the enlarged preview. */
+.market-widget {
+  --market-up: #74dcb3;
+  --market-down: #ffab91;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  min-width: 0;
+  width: 100%;
+  min-height: 100%;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  container: market / inline-size;
+  color: var(--ink);
+}
+:is([data-skin='paper'], [data-skin='fuji']) .market-widget {
+  --market-up: #08634e;
+  --market-down: #a73825;
+}
+@supports (color: color-mix(in srgb, #000, #fff)) {
+  .market-widget {
+    --market-up: color-mix(in srgb, #32bd91 50%, var(--ink));
+    --market-down: color-mix(in srgb, #fa6e53 55%, var(--ink));
+  }
+}
+.market-widget a {
+  display: inline;
+  text-align: start;
+  text-underline-offset: 0.22em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  overflow-wrap: anywhere;
+}
+.market-widget a:hover {
+  text-decoration-color: currentColor;
+}
+.market-widget [data-direction='up'] {
+  --market-move: var(--market-up);
+}
+.market-widget [data-direction='down'] {
+  --market-move: var(--market-down);
+}
+.market-widget .market-price {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(3.2em, 1fr) minmax(1.8em, 1.2fr) auto minmax(4.4em, auto);
+  gap: 0.2em 0.6em;
+  max-width: 100%;
+  font-size: 0.95em;
+}
+.market-widget .market-price > a {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.market-widget .market-price > strong {
+  justify-self: end;
+  letter-spacing: -0.015em;
+}
+.market-widget .market-price svg {
+  display: block;
+  width: 100%;
+  height: 1.45em;
+  stroke: var(--market-move, var(--sub));
+  fill: none;
+  overflow: visible;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.market-widget .market-price polyline {
+  vector-effect: non-scaling-stroke;
+}
+.market-widget .market-change {
+  font-size: 0.91em;
+  font-weight: 670;
+  text-align: end;
+  color: var(--market-move, var(--sub));
+}
+.market-widget .market-source,
+.market-widget .market-sub,
+.market-widget small {
+  font-size: max(0.8em, 12px);
+  color: var(--sub);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.market-widget .market-source {
+  display: block;
+  margin-top: auto;
+}
+.market-widget .market-error {
+  grid-column: 2/-1;
+  font-size: 0.85em;
+  text-align: end;
+  color: var(--sub);
+}
+.market-widget .market-sub {
+  grid-column: 1/-1;
+}
+.market-widget .market-hit {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+  padding: 0.06em 0.55em;
+  border-radius: 0.45em;
+  color: var(--card);
+  background: var(--accent);
+}
+.market-widget.market-detail .market-price {
+  padding: 0.55em 0;
+}
+.market-widget.market-detail .market-price:not(:first-child) {
+  border-top: 1px solid var(--line);
+}
+.market-widget.market-detail .market-price svg {
+  height: 2.35em;
+}
+.market-widget .market-info {
+  font-weight: 640;
+  padding-bottom: 0.2em;
+}
+.market-widget button.market-action {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.4em;
+  overflow-wrap: anywhere;
+  padding: 0.45em 0.85em;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
+  border-radius: 0.8em;
+}
+.market-widget .market-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.market-widget .market-line > a {
+  margin-inline-end: auto;
+  font-weight: 600;
+}
+.market-widget .market-fx {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 0.16em 0.7em;
+}
+.market-widget .market-fx button.market-action {
+  grid-row: span 3;
+  min-height: 100%;
+  width: 100%;
+  padding: 0.4em;
+}
+.market-widget .market-fx .market-line {
+  font-size: 0.94em;
+}
+.market-widget .market-fx strong {
+  overflow-wrap: anywhere;
+}
+@container market (width < 18em) {
+  .market-widget .market-price {
+    grid-template-columns: minmax(2.6em, 1fr) minmax(1.7em, 1fr) auto minmax(4em, auto);
+    gap: 0.2em 0.32em;
+    font-size: 0.88em;
+  }
+}
+@container market (width < 13em) {
+  .market-widget .market-price {
+    grid-template-columns: minmax(2em, 1fr) auto;
+  }
+  .market-widget .market-price svg {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .market-widget .market-fx {
+    grid-template-columns: 1fr;
+  }
+}
+.dialog .market-form .market-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(48px, 0.67fr) minmax(0, 1fr) 36px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.dialog .market-form .market-grid span {
+  font-size: 13px;
+  color: #b9c8c1;
+}
+.dialog .market-form .market-grid :is(input, select, button:not(#close)) {
+  min-height: 42px;
+  padding: 7px 5px;
+}
+.dialog .market-form .market-grid select {
+  text-align: center;
+}
+.dialog .market-form .market-grid input:first-child {
+  text-transform: uppercase;
+}
+.dialog .market-form .market-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 7px;
+}
+.dialog .market-form .market-checks label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  font-size: 15px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #101915;
+  cursor: pointer;
+}
+.dialog .market-form .market-checks input {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}

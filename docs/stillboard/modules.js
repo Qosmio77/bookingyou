@@ -117,6 +117,14 @@
         return {
           title: field('title').replace(/\s+/g, ' ').slice(0, 240),
           url: field('link'),
+          image:
+            [...item.children]
+              .find(
+                (n) =>
+                  ['thumbnail', 'content', 'enclosure'].includes(n.localName) &&
+                  n.getAttribute('url')?.startsWith('https://'),
+              )
+              ?.getAttribute('url') || '',
           publishedAt: Math.floor(Date.parse(field('pubDate')) / 1000),
           source,
         };
@@ -190,7 +198,8 @@
       .finally(() => {
         fetches[name] = false;
         if (name === 'news') newsBoard.sync(feeds.news, false);
-        if (page) paint();
+        if (page || window.Stillboard?.designer?.active()) paint();
+        if (name === 'news') window.Stillboard?.refresh('headlines');
       });
   }
   function waitFor(name) {
@@ -230,7 +239,7 @@
         const events = get('events', [])
           .filter((e) => e.date >= day)
           .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-        if (mosaic()) {
+        if (mosaic() || window.Stillboard?.designer?.active()) {
           const next = events[0];
           return [
             miniMonth(day, holidays),
@@ -408,6 +417,10 @@
     return slots[0] === 'agenda' ? [4, 5, 3, 3, 2, 3] : [5, 4, 3, 3, 4, 5];
   }
   function paint() {
+    if (window.Stillboard?.designer?.active()) {
+      for (const id of Object.keys(modules)) Stillboard.refresh(id);
+      return;
+    }
     if (!page) return;
     const slots = currentSlots();
     if (slots.includes('agenda') || slots.includes('holidays')) load('holidays');
@@ -460,6 +473,7 @@
     newsBoard.resetTimer();
   }
   function showPage(n) {
+    if (window.Stillboard?.designer?.active()) return;
     page = n;
     const overview = page === 3;
     const reader = newsPage();
@@ -504,6 +518,7 @@
     refreshView();
   }
   function step(direction) {
+    if (window.Stillboard?.designer?.active()) return;
     if (page !== 3) turn(page + direction);
   }
   document.querySelectorAll('.views button').forEach((b) => (b.onclick = () => turn(+b.dataset.page)));
@@ -568,8 +583,8 @@
           'display-mode',
           '卡片佈局',
           {
-            auto: '自動 · 按螢幕顯示 3、9 或 12 張',
-            12: '總覽 · 12 張（全部模組）',
+            auto: '基本版面 · 自動選擇 3、9 或 12 張',
+            12: '總覽 · 12 張（基本模組）',
             9: '總覽 · 9 張（自選模組）',
             tabs: '分頁 · 每頁 3 張',
           },
@@ -593,6 +608,24 @@
         '</div><p>在「資訊」選擇「新聞速覽」，大螢幕就會顯示多欄新聞。日程、待辦、便條及自訂日期只儲存在這個瀏覽器。</p>' +
         '<div class="buttons"><button id="reset-widgets" type="button">還原預設</button><button class="primary">套用</button></div></form>',
     );
+    $('layout-form').insertAdjacentHTML(
+      'beforebegin',
+      '<button class="sb-jump" id="jump-wall">' +
+        icon('layout-dashboard') +
+        '自訂資訊牆 · 加入新卡片' +
+        icon('chevron-right') +
+        '</button>',
+    );
+    $('jump-wall').insertAdjacentHTML(
+      'beforebegin',
+      '<button class="sb-jump" id="jump-auto">' +
+        icon('layout-dashboard') +
+        '自動排列 · 按畫面分頁' +
+        icon('chevron-right') +
+        '</button>',
+    );
+    $('jump-auto').onclick = () => studio.startAuto();
+    $('jump-wall').onclick = () => studio.designer.library();
     const explainLayout = () => {
       const mode = $('display-mode').value;
       const expanded = overviewMode(mode);
@@ -812,6 +845,7 @@
   };
   let lastMinute = -1;
   function update() {
+    if (window.Stillboard?.designer?.active()) return;
     if (document.hidden || currentPanel || settings.layout === 'clock') {
       restart();
       return;
@@ -849,6 +883,29 @@
     restart();
     if (page && !document.hidden) paint();
   });
+  const studio = window.Stillboard;
+  studio.restorePage = refreshView;
+  studio.articles = () => {
+    load('news');
+    return feeds.news;
+  };
+  studio.validArticle = validArticle;
+  for (const [id, [title, symbol]] of Object.entries(modules)) {
+    studio.register({
+      id,
+      title,
+      icon: symbol,
+      configure: () => openWidget(id),
+      interval: 30000,
+      render(el) {
+        if (id === 'agenda' || id === 'holidays') load('holidays');
+        if (id === 'news') load('news');
+        const [body, label] = content(id);
+        el.innerHTML = '<div class="widget-content">' + body + '</div><small>' + escape(label) + '</small>';
+        el.onclick = $('widgets').onclick;
+      },
+    });
+  }
   refreshView();
   setInterval(update, 1000);
 })();

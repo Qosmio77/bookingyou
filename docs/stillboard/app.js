@@ -163,6 +163,14 @@ const themes = {
   fuji: '富士晴空',
   paper: '暖白簡約',
   oled: '純黑高對比',
+  wood: '日式木紋',
+  flip: '復古翻頁鐘',
+  neon: '霓虹城市',
+  glass: '玻璃透明',
+  ink: '黑白電子墨水',
+  space: '太空星球',
+  ocean: '動態海洋',
+  rain: '雨天窗景',
 };
 const sizes = { small: '細字', regular: '標準', large: '大字', huge: '特大' };
 $('look').onclick = () => {
@@ -376,7 +384,15 @@ function tick() {
     $('world').textContent =
       cities[settings.secondZone][0] + ' ' + two(u.hour) + ':' + two(u.minute) + suffix;
   }
-  $('clock').textContent = two(settings.h12 ? t.hour % 12 || 12 : t.hour) + ':' + two(t.minute);
+  const clockText = two(settings.h12 ? t.hour % 12 || 12 : t.hour) + ':' + two(t.minute);
+  if ($('clock').textContent !== clockText) {
+    $('clock').textContent = clockText;
+    if (document.body.dataset.skin === 'flip' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      $('clock').animate?.(
+        [{ transform: 'perspective(6em) rotateX(-50deg)' }, { transform: 'perspective(6em) rotateX(0deg)' }],
+        { duration: 420 },
+      );
+  }
   $('seconds').textContent = two(t.second);
   $('ap').textContent = settings.h12 ? (t.hour < 12 ? 'AM' : 'PM') : '';
   $('date').textContent = t.year + '年' + t.month + '月' + t.day + '日';
@@ -533,6 +549,18 @@ $('settings').onclick = () => {
       ) +
       '<p>輕按時鐘切換顯示模式。按調色盤更改主題及字體大小。</p><button class="primary wide">儲存設定</button></form>',
   );
+  $('options').insertAdjacentHTML(
+    'afterbegin',
+    '<button type="button" id="settings-studio" class="sb-jump">' +
+      icon('layout-dashboard') +
+      '資訊牆、情景及提醒' +
+      icon('chevron-right') +
+      '</button>',
+  );
+  $('settings-studio').onclick = () => {
+    closePanel();
+    Stillboard.hub();
+  };
   $('choose-clock-card').onchange = $('choose-weather-card').onchange = () =>
     applyCardSizes({
       clockCard: $('choose-clock-card').value,
@@ -756,6 +784,8 @@ $('about').onclick = () => {
       '<a href="https://www.1823.gov.hk/tc/hong-kong-public-holidays-ical" target="_blank" rel="noreferrer">1823</a>。' +
       '以上數據經 <a href="https://data.gov.hk/tc/terms-and-conditions" target="_blank" rel="noreferrer">DATA.GOV.HK</a> 提供，知識產權屬香港特別行政區政府所有。</p>' +
       '<p>時鐘及天氣相片按時段和天氣狀況切換，並非即時影像。<a href="assets/credits.txt" target="_blank" rel="noreferrer">相片、圖示及字型來源</a></p>' +
+      '<p>「自訂」提供交通、環境、新聞及市場卡。載入時，瀏覽器會連線至所選供應商。相片保留在本機，移除網站資料會同時移除相片及記錄。</p>' +
+      '<p>熱門科技來自 Hacker News。農曆宜忌用於民俗參考。<a href="lib/lunar-license.txt" target="_blank" rel="noreferrer">農曆</a>、<a href="lib/suncalc-license.txt" target="_blank" rel="noreferrer">月相</a>及<a href="lib/qrcode-license.txt" target="_blank" rel="noreferrer">二維碼</a>授權。</p>' +
       '<p><a href="/" target="_blank" rel="noopener">BookingYou 主頁</a></p>',
   );
 };
