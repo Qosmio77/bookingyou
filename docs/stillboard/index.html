@@ -21,15 +21,15 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="apple-touch-icon" href="assets/mark.png" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="styles.css?v=20261213c" />
+    <link rel="stylesheet" href="themes.css?v=20261213c" />
     <link rel="stylesheet" href="calendar.css?v=20261213a" />
     <link rel="stylesheet" href="pace.css" />
     <link rel="stylesheet" href="modules.css?v=20261213a" />
     <script src="hk-weather.js" defer></script>
     <link rel="stylesheet" href="scenes.css?v=20261213a" />
     <link rel="stylesheet" href="news.css?v=20261213b" />
-    <script src="app.js?v=20261213b" defer></script>
+    <script src="app.js?v=20261213c" defer></script>
     <script src="calendar.js?v=20261213a" defer></script>
     <script src="news.js?v=20261213b" defer></script>
     <script src="modules.js?v=20261213b" defer></script>
@@ -54,6 +54,9 @@
       <main>
         <div class="hero">
           <section class="clock" aria-label="時鐘">
+            <div class="clock-landscape" aria-hidden="true">
+              <img id="clock-photo" alt="" draggable="false" />
+            </div>
             <div class="place">
               <i data-icon="map-pin"></i><span id="zone">香港</span><small id="zone-short">HKT</small>
             </div>

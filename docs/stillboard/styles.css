@@ -193,7 +193,7 @@ main {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(assets/harbour.svg) center/100% 100% no-repeat;
+  background: url(assets/harbour.svg?v=20261213c) center/cover no-repeat;
 }
 .place {
   position: absolute;

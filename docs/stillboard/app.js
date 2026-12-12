@@ -134,10 +134,20 @@ const seconds = () => Math.floor(Date.now() / 1000);
 let formatter,
   secondFormatter,
   night = false;
+// The foreground uses the photograph's intrinsic dimensions, including in automatic mode.
+function syncClockPhoto() {
+  const { photo, phase } = document.body.dataset;
+  const name = photo === 'auto' ? phase : photo;
+  if (!name || !Object.hasOwnProperty.call(photos, name) || name === 'auto') return;
+  const path = 'assets/' + name + '-photo.jpg';
+  const image = $('clock-photo');
+  if (image.getAttribute('src') !== path) image.src = path;
+}
 function appearance(skin, size, photo = settings.photo) {
   document.body.dataset.skin = skin;
   if (photo) document.body.dataset.photo = photo;
   else delete document.body.dataset.photo;
+  syncClockPhoto();
   document.documentElement.dataset.size = size;
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body)
     .getPropertyValue('--bg')
@@ -282,7 +292,10 @@ function tick() {
   const now = new Date();
   for (const p of formatter.formatToParts(now)) t[p.type] = Number(p.value);
   const phase = harbourPhase(t.hour);
-  if (document.body.dataset.phase !== phase) document.body.dataset.phase = phase;
+  if (document.body.dataset.phase !== phase) {
+    document.body.dataset.phase = phase;
+    syncClockPhoto();
+  }
   if (secondFormatter) {
     const u = {};
     for (const p of secondFormatter.formatToParts(now)) u[p.type] = Number(p.value);
