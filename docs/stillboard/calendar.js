@@ -1,5 +1,74 @@
 'use strict';
 
+// Keep the month on the device's calendar even when the large clock uses a different zone.
+function miniMonth(day, holidays = {}) {
+  const date = new Date(day + 'T12:00:00');
+  if (!Number.isFinite(date.getTime())) return '';
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const week = '日一二三四五六';
+  const rows = get('events', []);
+  const marked = new Set(Array.isArray(rows) ? rows.map((event) => event.date) : []);
+  date.setDate(1);
+  const offset = date.getDay();
+  date.setMonth(month, 0);
+  const count = date.getDate();
+  const weeks = Math.ceil((offset + count) / 7);
+  const prefix = String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-';
+  const grid = document.createElement('div');
+  grid.className = 'mini-month';
+  grid.style.setProperty('--weeks', weeks);
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', year + ' 年 ' + month + ' 月');
+  grid.innerHTML =
+    '<div class="mini-caption"><strong>' +
+    month +
+    ' 月 <small>' +
+    year +
+    '</small></strong>' +
+    '<span>公眾假期</span><span>日程</span></div>' +
+    [...week].map((name) => '<span aria-hidden="true">' + name + '</span>').join('');
+  for (let n = 1; n <= count; n++) {
+    const key = prefix + String(n).padStart(2, '0');
+    const holiday = holidays?.[key];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.date = key;
+    button.textContent = n;
+    button.tabIndex = key === day ? 0 : -1;
+    if (n === 1) button.style.gridColumnStart = offset + 1;
+    if (key === day) button.setAttribute('aria-current', 'date');
+    if (holiday) button.classList.add('mini-holiday');
+    if (marked.has(key)) button.classList.add('mini-event');
+    button.title = [
+      month + ' 月 ' + n + ' 日',
+      '星期' + week[(offset + n - 1) % 7],
+      holiday,
+      marked.has(key) && '有日程',
+    ]
+      .filter(Boolean)
+      .join('，');
+    button.setAttribute('aria-label', button.title);
+    grid.append(button);
+  }
+  return grid.outerHTML;
+}
+
+// One tab stop for the month. Each date opens the full editor via the widget's data-date handler.
+document.addEventListener('keydown', (event) => {
+  if (!event.target.matches?.('.mini-month > button[data-date]')) return;
+  const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  const buttons = [...event.target.parentElement.querySelectorAll('button')];
+  const next = buttons[buttons.indexOf(event.target) + delta];
+  if (next) {
+    event.target.tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
+  }
+});
+
 function openCalendar(dateString, holidays = {}, onChange = () => {}) {
   const pad = (n) => String(n).padStart(2, '0');
   const dayKey = (d) =>
@@ -53,9 +122,10 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
       if (marked.has(key)) btn.classList.add('cal-marked');
       if (key === today) btn.setAttribute('aria-current', 'date');
       btn.setAttribute('aria-pressed', String(key === chosen));
-      btn.setAttribute('aria-label', [
-        key, '星期' + week[day.getDay()], holiday, marked.has(key) && '有日程',
-      ].filter(Boolean).join('，'));
+      btn.setAttribute(
+        'aria-label',
+        [key, '星期' + week[day.getDay()], holiday, marked.has(key) && '有日程'].filter(Boolean).join('，'),
+      );
       btn.tabIndex = key === chosen ? 0 : -1;
       btn.onclick = () => {
         selected = localDay(key);
@@ -70,9 +140,7 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
     $('cal-special').textContent = holidays?.[chosen] || '';
     const agenda = $('cal-agenda');
     agenda.replaceChildren();
-    const items = rows.filter((event) => event.date === chosen).sort((a, b) =>
-      a.time.localeCompare(b.time),
-    );
+    const items = rows.filter((event) => event.date === chosen).sort((a, b) => a.time.localeCompare(b.time));
     if (!items.length) agenda.textContent = '當天未有日程';
     for (const event of items) {
       const btn = document.createElement('button');
@@ -90,7 +158,10 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
   }
 
   function showMonth() {
-    openPanel('calendar', '月曆與日程', `
+    openPanel(
+      'calendar',
+      '月曆與日程',
+      `
       <div class="cal-toolbar">
         <strong id="cal-month" aria-live="polite"></strong>
         <button id="cal-prev" aria-label="上一個月">‹</button>
@@ -106,7 +177,8 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
       </div>
       <div id="cal-agenda"></div>
       <div class="cal-note">使用裝置時間，日程只儲存在此瀏覽器。</div>
-    `);
+    `,
+    );
     $('cal-prev').onclick = () => moveMonth(-1);
     $('cal-next').onclick = () => moveMonth(1);
     $('cal-today').onclick = () => {
@@ -128,7 +200,10 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
   }
 
   function showEditor(event) {
-    openPanel('calendar', event ? '編輯日程' : '新增日程', `
+    openPanel(
+      'calendar',
+      event ? '編輯日程' : '新增日程',
+      `
       <form id="cal-editor">
         <label>日程名稱<input id="cal-title" type="text" maxlength="100" required autocomplete="off" placeholder="例如　覆診"></label>
         <label>日期<input id="cal-when" type="date" min="0001-01-01" max="9999-12-31" required></label>
@@ -148,7 +223,8 @@ function openCalendar(dateString, holidays = {}, onChange = () => {}) {
           </div>
         </div>
       </form>
-    `);
+    `,
+    );
     const name = $('cal-title');
     const date = $('cal-when');
     const time = $('cal-time');

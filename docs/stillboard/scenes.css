@@ -1,0 +1,236 @@
+/* The photograph illustrates the report. Text and forecast icons remain readable if it cannot load. */
+.weather[data-scene='rain'] {
+  --landscape: url(assets/weather-rain.jpg);
+  --focus: center 63%;
+}
+.weather[data-scene='storm'] {
+  --landscape: url(assets/weather-storm.jpg);
+  --focus: 35% 65%;
+}
+.weather[data-scene='snow'] {
+  --landscape: url(assets/weather-snow.jpg);
+}
+.weather[data-scene='fog'] {
+  --landscape: url(assets/weather-fog.jpg);
+}
+.weather[data-scene='overcast'] {
+  --landscape: url(assets/weather-overcast.jpg);
+}
+.weather[data-scene='clouds'] {
+  --landscape: url(assets/weather-clouds.jpg);
+}
+.weather[data-scene='sun'] {
+  --landscape: url(assets/weather-sun.jpg);
+  --focus: left 16%;
+  --zoom: 120% auto;
+}
+.weather[data-scene='night'] {
+  --landscape: url(assets/weather-night.jpg);
+  --focus: left 40%;
+  --zoom: 124% auto;
+}
+body:not(.plain-weather) .weather[data-scene] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #172937;
+  color: #fff;
+  --sub: #e1edf5;
+  --ink: #fff;
+  --line: #ffffff48;
+  text-shadow: 0 1px 6px #0714278c;
+}
+body:not(.plain-weather) .weather[data-scene]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--landscape) var(--focus, center) / var(--zoom, cover) no-repeat;
+}
+body:not(.plain-weather) .weather[data-daylight='night']:not([data-scene='night'])::before {
+  filter: brightness(0.74) saturate(0.86);
+}
+body:not(.plain-weather) .weather[data-scene]::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #06132494, transparent 35%, #0514223d 51%, #041320d4 89%),
+    linear-gradient(110deg, #03162794, transparent 82%);
+}
+body:not(.plain-weather)
+  .weather[data-scene]
+  :is(.details, .details .icon, #weather-refresh, .temp-detail span, .forecast small, .forecast span) {
+  color: #f3f9ff;
+}
+body:not(.plain-weather) .weather[data-scene] #warning {
+  color: #ffe7a9;
+}
+body:not(.plain-weather) .weather[data-scene] #weather-time.stale {
+  color: #ffe3b8;
+}
+body:not(.plain-weather) .weather[data-scene] .conditions .sky {
+  filter: drop-shadow(0 2px 9px #06141f55);
+}
+@media (min-width: 1121px) and (min-height: 660px) and (min-aspect-ratio: 4/5) {
+  body.overview .weather .conditions .sky {
+    height: 9.4vh;
+    width: auto;
+    max-width: 25%;
+    margin-right: 0.55em;
+  }
+  body.overview.mosaic:not(.clock-only) .quota {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mosaic .quota article {
+    grid-column: span 3;
+  }
+  .compact-overview.mosaic .quota article {
+    grid-column: span 4;
+  }
+  .mosaic .quota .span-2 {
+    grid-column: span 2;
+  }
+  .mosaic .quota .span-3 {
+    grid-column: span 3;
+  }
+  .mosaic .quota .span-4 {
+    grid-column: span 4;
+  }
+  .mosaic .quota .span-5 {
+    grid-column: span 5;
+  }
+  .mosaic .quota .widget-agenda {
+    grid-row: span 2;
+  }
+  .mosaic .quota .widget-agenda .widget-content {
+    padding-block: 0.4em;
+  }
+  .mosaic .quota .widget h2 {
+    white-space: nowrap;
+  }
+  .mosaic .quota .span-2 .big-value {
+    font-size: 1.9em;
+  }
+  .mosaic .quota .span-2 .big-value small {
+    font-size: 0.42em;
+    margin-left: 0.28em;
+  }
+  .mosaic .quota .span-2 .widget-foot {
+    font-size: calc(var(--small) * 0.94);
+  }
+  .mosaic .quota .span-2 .widget-content {
+    font-size: calc(var(--copy) * 0.96);
+  }
+  .mosaic .widget-year .track {
+    height: 0.48em;
+  }
+  .mosaic .widget-news .headline {
+    font-size: 1.12em;
+    line-height: 1.4;
+  }
+  .mosaic .quota :is(.widget-holidays, .widget-countdown) .big-value {
+    color: var(--tone);
+  }
+  .mosaic .widget-sun .item {
+    font-size: 1.13em;
+  }
+  .mosaic .widget-sun .item span {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .mosaic .widget-sun .item span::before {
+    content: '';
+    background: #f5bd68;
+    border-radius: 50%;
+    width: 0.5em;
+    height: 0.5em;
+  }
+  .mosaic .widget-sun .item:last-child span::before {
+    background: #f28b74;
+  }
+  .overview .widget-content .task,
+  .overview .widget-content .row-link {
+    min-width: 0;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  body:not(.plain-weather) .weather[data-scene]::after {
+    background:
+      linear-gradient(to bottom, #0412249c, transparent 54%, #021120a3),
+      linear-gradient(100deg, #06142284, #03132840);
+  }
+}
+
+/* One full-width card and two smaller cards when the display is in portrait. */
+@media (orientation: portrait) and (min-width: 350px) and (min-height: 630px) and (max-width: 760px),
+  (min-width: 561px) and (max-aspect-ratio: 4/5) {
+  .stacked .quota :is(#cards, #widgets) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(7px, 1.15vh, 14px);
+  }
+  .stacked .quota .tile:first-child {
+    grid-column: 1 / -1;
+  }
+  .stacked .quota .tile:not(:first-child) {
+    display: flex;
+    align-items: stretch;
+    min-height: 17.65vh;
+    gap: 5px;
+    padding: clamp(10px, 1.45vh, 21px) clamp(11px, 3.2vw, 28px);
+  }
+  .stacked .quota .tile:not(:first-child) :is(.empty, .meters, .widget-content) {
+    align-self: stretch;
+    min-width: 0;
+    gap: 3px;
+  }
+  .stacked .quota .tile:not(:first-child) .empty {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .stacked .quota .tile:not(:first-child) .empty p {
+    display: none;
+  }
+  .stacked .quota .tile:not(:first-child) :is(.card-footer, .widget-foot) {
+    border-top: 1px solid var(--line);
+    padding-top: 0.42em;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.15em 0.4em;
+    font-size: calc(clamp(10px, 2.68vw, 16px) * var(--detail-scale));
+  }
+  .stacked .quota .tile:not(:first-child) .widget-foot button {
+    min-height: 1.65em;
+  }
+  .stacked .quota .tile:not(:first-child) .widget-content button:not(.quick) {
+    min-height: 1.62em;
+  }
+  .stacked .quota .tile:not(:first-child) .widget-content :is(.big-value, .agenda-day) {
+    font-size: 1.5em;
+  }
+  .stacked .quota .tile:not(:first-child) :is(.big-value, .agenda-day) small {
+    margin-left: 0.38em;
+  }
+  .stacked .quota .tile:not(:first-child) .widget-content .subject {
+    -webkit-line-clamp: 1;
+  }
+  .stacked .quota .tile:not(:first-child) .widget-foot > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .stacked .quota .tile:not(:first-child) .empty button {
+    padding-inline: 0.8em;
+  }
+  .stacked .quota .tile:not(:first-child) .health {
+    gap: 0.2em;
+  }
+}
+@media (min-width: 961px) and (min-height: 560px) and (min-aspect-ratio: 4/5) {
+  .stacked .quota :is(#cards, #widgets) {
+    grid-template-columns: 1.26fr 1fr 1fr;
+  }
+}

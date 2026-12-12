@@ -54,6 +54,7 @@ let settings = {
   seconds: true,
   theme: 'light',
   remaining: false,
+  weatherPicture: 'auto',
   ...get('settings', {}),
 };
 // First run and existing installations start with a matching photograph.
@@ -251,6 +252,7 @@ function applySettings() {
     second: '2-digit',
   });
   chooseLayout(settings.layout);
+  document.body.classList.toggle('plain-weather', settings.weatherPicture === 'off');
   appearance(settings.skin, settings.size);
   secondFormatter = cities[settings.secondZone]
     ? new Intl.DateTimeFormat('en-GB', {
@@ -433,6 +435,12 @@ $('settings').onclick = () => {
       select('choose-sec', '秒數', { show: '顯示', hide: '隱藏' }, settings.seconds ? 'show' : 'hide') +
       '</div>' +
       select(
+        'choose-weather-picture',
+        '天氣背景',
+        { auto: '跟隨天氣轉換實景相', off: '只顯示天氣圖示' },
+        settings.weatherPicture,
+      ) +
+      select(
         'choose-theme',
         '畫面亮度',
         { light: '日間', night: '夜間', auto: '按時鐘地區自動調暗（23:00 至 07:00）' },
@@ -450,6 +458,7 @@ $('settings').onclick = () => {
       h12: $('choose-hour').value === '12',
       seconds: $('choose-sec').value === 'show',
       theme: $('choose-theme').value,
+      weatherPicture: $('choose-weather-picture').value,
     });
     save('settings', settings);
     applySettings();
@@ -484,8 +493,29 @@ const hkToday = () => new Date(Date.now() + 28800000).toISOString().slice(0, 10)
 let weatherDay = '',
   weatherId = 0,
   weatherAt = 0;
+// Both providers supply the same weather codes and a day/night flag for the weather location.
+function weatherScene({ weather_code: code, is_day: daylight, description }) {
+  if ([95, 96, 99].includes(code)) return 'storm';
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'snow';
+  if ([45, 48].includes(code)) return 'fog';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return 'rain';
+  if (code === 3 || description === '有風') return 'overcast';
+  if (!daylight) return 'night';
+  if (code === 0 || description === '炎熱' || description === '乾燥') return 'sun';
+  if (code === 1 || code === 2 || ['清涼', '溫暖', '潮濕', '寒冷'].includes(description)) return 'clouds';
+  return '';
+}
 function showWeather(payload, failed = false) {
   const target = $('weather');
+  const tile = target.closest('.weather');
+  const scene = payload?.data?.current && weatherScene(payload.data.current);
+  if (scene) {
+    tile.dataset.scene = scene;
+    tile.dataset.daylight = payload.data.current.is_day ? 'day' : 'night';
+  } else {
+    delete tile.dataset.scene;
+    delete tile.dataset.daylight;
+  }
   if (!payload) {
     target.innerHTML =
       '<div class="no-weather">' +
@@ -631,7 +661,7 @@ $('about').onclick = () => {
       '<p>2025 至 2027 年公眾假期 © 香港特別行政區政府數字政策辦公室 ' +
       '<a href="https://www.1823.gov.hk/tc/hong-kong-public-holidays-ical" target="_blank" rel="noreferrer">1823</a>。' +
       '以上數據經 <a href="https://data.gov.hk/tc/terms-and-conditions" target="_blank" rel="noreferrer">DATA.GOV.HK</a> 提供，知識產權屬香港特別行政區政府所有。</p>' +
-      '<p>實景背景為按時段切換的攝影作品。<a href="assets/credits.txt" target="_blank" rel="noreferrer">相片、圖示及字型來源</a></p>' +
+      '<p>時鐘及天氣相片按時段和天氣狀況切換，並非即時影像。<a href="assets/credits.txt" target="_blank" rel="noreferrer">相片、圖示及字型來源</a></p>' +
       '<p><a href="/" target="_blank" rel="noopener">BookingYou 主頁</a></p>',
   );
 };

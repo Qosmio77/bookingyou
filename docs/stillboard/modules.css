@@ -517,3 +517,332 @@
     line-height: 1.15;
   }
 }
+
+/* Large display overview. Keep the original DOM and event handlers for every card. */
+#layout-hint {
+  min-height: 3.3em;
+}
+#rotation:disabled {
+  opacity: 0.55;
+}
+@media (min-width: 1121px) and (min-height: 660px) and (min-aspect-ratio: 4/5) {
+  .overview:not(.clock-only) .shell {
+    --unit: min(1.04vw, 1.74vh);
+    --gap: min(1vw, 1.08vh);
+    --pad: calc(1.12 * var(--unit));
+    --radius: calc(1.08 * var(--unit));
+    --small: calc(0.78 * var(--unit) * var(--detail-scale));
+    --title: calc(1.07 * var(--unit) * var(--type-scale));
+    --copy: calc(0.94 * var(--unit) * var(--detail-scale));
+    width: 100%;
+    padding: 1.25vh 2.4vw 0.75vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: var(--gap);
+    font-size: var(--unit);
+  }
+  .overview:not(.clock-only) .shell header {
+    height: auto;
+    margin: 0;
+  }
+  .overview:not(.clock-only) .brand {
+    font-size: 1.28em;
+  }
+  .overview:not(.clock-only) nav {
+    font-size: 1.03em;
+    gap: 0.6em;
+  }
+  .overview:not(.clock-only) nav button,
+  .overview .usage-controls button,
+  .overview .views button {
+    min-height: max(31px, 2.13em);
+    min-width: 2.15em;
+  }
+  .overview:not(.clock-only) nav .pair {
+    font-size: 0.82em;
+    padding: 0.5em 1.15em;
+  }
+  .overview:not(.clock-only) main {
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+    min-width: 0;
+  }
+  .overview:not(.clock-only) .hero {
+    min-height: 27.5vh;
+    grid-template-columns: 1.33fr 1fr;
+  }
+  .overview:not(.clock-only) .clock {
+    min-height: 100%;
+    max-height: none;
+  }
+  .overview:not(.clock-only) .clock-body {
+    top: 51%;
+  }
+  .overview:not(.clock-only) .place {
+    top: 7%;
+    font-size: var(--copy);
+  }
+  .overview:not(.clock-only) #world {
+    top: 6%;
+    font-size: var(--copy);
+  }
+  .overview:not(.clock-only) .digits time {
+    font-size: calc(min(7vw, 11.75vh) * var(--clock-scale));
+  }
+  .overview:not(.clock-only) .seconds {
+    font-size: calc(3.3vh * var(--detail-scale));
+  }
+  .overview:not(.clock-only) .date {
+    margin-top: 0.5vh;
+    font-size: calc(1.05 * var(--unit) * var(--detail-scale));
+  }
+  .overview:not(.clock-only) .shell .weather {
+    padding: 0.85em 1.35em;
+  }
+  .overview .weather-top {
+    height: 1.55em;
+  }
+  .overview .weather-top h2 {
+    font-size: var(--title);
+  }
+  .overview #warning,
+  .overview #weather-refresh {
+    font-size: var(--small);
+  }
+  .overview .conditions {
+    min-height: 0;
+    gap: 1em;
+  }
+  .overview .temp {
+    font-size: calc(3.85em * var(--detail-scale));
+  }
+  .overview .temp-detail {
+    font-size: var(--title);
+  }
+  .overview .conditions .sky {
+    right: 3%;
+    width: 30%;
+    max-height: 114%;
+  }
+  .overview .details {
+    padding-bottom: 0.65em;
+    font-size: var(--copy);
+  }
+  .overview .forecast {
+    padding-top: 0.45em;
+  }
+  .overview .shell .forecast > div {
+    display: flex;
+    font-size: calc(0.91 * var(--copy));
+    flex-direction: row;
+    gap: 0.38em;
+  }
+  .overview .shell .details {
+    padding-bottom: 0.5em;
+  }
+  .overview .shell .forecast {
+    padding-top: 0.47em;
+  }
+  .overview .shell .meters {
+    padding: 0.2em 0;
+  }
+  .overview .quota .tile .card-footer {
+    padding-top: 0.1em;
+  }
+  [data-size='large'] .overview:not(.clock-only) .shell {
+    --unit: min(1.02vw, 1.7vh);
+  }
+  [data-size='huge'] .overview:not(.clock-only) .shell {
+    --unit: min(1vw, 1.65vh);
+  }
+  [data-size='huge'] .overview .quota .tile {
+    padding-block: 0.56em 0.25em;
+  }
+  [data-size='huge'] .overview .views button {
+    min-height: 1.78em;
+  }
+  .overview .forecast img {
+    width: 1.95em;
+  }
+  .overview:not(.clock-only) .quota {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto repeat(3, 1fr);
+    gap: var(--gap);
+    min-width: 0;
+  }
+  .overview.compact-overview:not(.clock-only) .quota {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .overview .quota #cards,
+  .overview .quota #widgets {
+    display: contents;
+  }
+  .overview .usage-top {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .overview .views button {
+    font-size: var(--title);
+  }
+  .overview .usage-controls {
+    gap: 0.8em;
+  }
+  .overview .usage-controls button:is(#modules, #toggle-metric, #update) {
+    font-size: var(--copy);
+  }
+  .overview .quota .tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.71em var(--pad) 0.4em;
+    justify-content: space-between;
+  }
+  .overview .card-top {
+    height: auto;
+  }
+  .overview .card-top h2,
+  .overview .widget h2 {
+    font-size: var(--title);
+    line-height: 1.28;
+  }
+  .overview .card-top img,
+  .overview .widget h2 .icon {
+    width: 1.26em;
+    height: 1.26em;
+  }
+  .overview .card-top button {
+    font-size: var(--copy);
+    min-height: 1.55em;
+    min-width: 2em;
+  }
+  .overview .widget-content,
+  .overview .empty,
+  .overview .meters {
+    padding: 0.23em 0;
+    gap: 0.18em;
+    font-size: var(--copy);
+    min-width: 0;
+  }
+  .overview .widget-content button {
+    min-height: 1.48em;
+  }
+  .overview .widget-content .quick,
+  .overview .empty button {
+    min-height: 2em;
+    padding: 0.4em 0.86em;
+    font-size: 1em;
+    border-radius: 0.64em;
+  }
+  .overview .empty p {
+    display: none;
+  }
+  .overview .widget-content .item strong {
+    font-size: 1.03em;
+  }
+  .overview .widget-content .agenda-day {
+    font-size: 1.23em;
+  }
+  .overview .widget-content :is(.subject, .headline, .note-text) {
+    line-height: 1.35;
+  }
+  .overview .widget-content .subject {
+    -webkit-line-clamp: 1;
+  }
+  .overview .big-value {
+    font-size: 2.16em;
+  }
+  .overview .widget-foot,
+  .overview .card-footer {
+    padding: 0.1em 0 0;
+    font-size: var(--small);
+    min-height: 1.94em;
+    align-items: center;
+  }
+  .overview .widget-foot button {
+    min-height: 1.85em;
+  }
+  .overview .card-footer .health {
+    font-size: inherit;
+  }
+  .overview .meters .meter b {
+    font-size: 2.04em;
+  }
+  .overview .meter .row span {
+    font-size: 0.98em;
+  }
+  .overview .quota .track {
+    margin-top: 0.32em;
+    height: 0.37em;
+  }
+  .overview .reset {
+    font-size: 0.81em;
+    margin-top: 0.22em;
+  }
+  .overview .meters.double {
+    gap: 0.35em;
+  }
+  .overview .double .meter b {
+    font-size: 1.24em;
+  }
+  .overview .double .meter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.6em;
+  }
+  .overview .double .meter .row {
+    gap: 0.4em;
+  }
+  .overview .double .meter .reset {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .overview .double .meter .track {
+    grid-column: 1/-1;
+    margin-top: 0.12em;
+  }
+  .overview .double .meter .pace-slot {
+    display: none;
+  }
+  .overview:not(.clock-only) footer {
+    margin: 0;
+    gap: 1.35em;
+  }
+  .overview footer button {
+    min-height: 2.05em;
+  }
+  .overview .widget:nth-child(4n + 2) {
+    --tone: #f4b184;
+  }
+  .overview .widget:nth-child(4n + 3) {
+    --tone: #a2c9ff;
+  }
+  .overview .widget:nth-child(4n + 4) {
+    --tone: #d0bcff;
+  }
+  .overview:is([data-skin='paper'], [data-skin='fuji']):not(.night) .widget:nth-child(4n + 2) {
+    --tone: #94401a;
+  }
+  .overview:is([data-skin='paper'], [data-skin='fuji']):not(.night) .widget:nth-child(4n + 3) {
+    --tone: #325b93;
+  }
+  .overview:is([data-skin='paper'], [data-skin='fuji']):not(.night) .widget:nth-child(4n + 4) {
+    --tone: #6450a0;
+  }
+  [data-size='huge'] .overview .shell .widget-content {
+    gap: 0;
+  }
+  [data-size='huge'] .overview .widget-content :is(.headline, .note-text) {
+    -webkit-line-clamp: 2;
+  }
+  [data-size='huge'] .overview .widget-content button:not(.quick) {
+    min-height: 1.32em;
+  }
+  [data-size='huge'] .overview .widget-content .item strong {
+    line-height: 1.23;
+  }
+}

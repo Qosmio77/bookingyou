@@ -14,6 +14,17 @@
   };
   const defaults = ['agenda', 'tasks', 'holidays', 'news', 'year', 'zones'];
   const config = get('widgets', { slots: defaults, rotate: 0, page: 0 });
+  // Use the space available to this window after device scaling and browser zoom.
+  const canExpand = matchMedia('(min-width: 1121px) and (min-height: 660px) and (min-aspect-ratio: 4/5)');
+  const mediumScreen = matchMedia('(min-width: 1280px) and (min-height: 720px)');
+  const largeScreen = matchMedia('(min-width: 1600px) and (min-height: 860px)');
+  const overviewButton = document.querySelector('[data-page="3"]');
+  // Honour a rotation already set up before the overview was introduced.
+  if (!config.display) config.display = config.rotate ? 'tabs' : 'auto';
+  const overviewMode = (choice) =>
+    canExpand.matches && (choice === 'auto' ? mediumScreen.matches : choice === '9' || choice === '12');
+  const compactView = () => config.display === '9' || (config.display === 'auto' && !largeScreen.matches);
+  const mosaic = () => page === 3 && config.pattern !== 'equal';
   let page = config.page,
     nextSwitch = 0,
     newsIndex = 0,
@@ -183,6 +194,16 @@
         const events = get('events', [])
           .filter((e) => e.date >= day)
           .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+        if (mosaic()) {
+          const next = events[0];
+          return [
+            miniMonth(day, holidays),
+            next
+              ? (next.date === day ? next.time || '今日' : shortDate(next.date)) + ' · ' + next.title
+              : '按日期新增日程',
+            '月曆',
+          ];
+        }
         return [
           events.length
             ? events
@@ -331,19 +352,37 @@
     );
   }
   function currentSlots() {
-    return config.slots.slice((page - 1) * 3, page * 3);
+    if (page !== 3) return config.slots.slice((page - 1) * 3, page * 3);
+    // A module can be selected on both pages. Only draw it once in the overview.
+    const order = [...new Set([...config.slots, ...defaults, ...Object.keys(modules)])];
+    if (compactView()) {
+      const chosen = order.slice(0, 6);
+      return mosaic() && chosen.includes('agenda')
+        ? ['agenda', ...chosen.filter((id) => id !== 'agenda')]
+        : chosen;
+    }
+    // In a mosaic the tall agenda anchors two rows, and the headline gets a wide slot.
+    if (mosaic()) return ['sun', 'agenda', 'tasks', 'holidays', 'news', 'year', 'zones', 'countdown', 'note'];
+    return ['sun', ...order.filter((id) => id !== 'sun')];
+  }
+  function columnSpans(slots) {
+    if (!mosaic()) return [];
+    if (slots.length === 9) return [3, 3, 3, 2, 4, 2, 2, 2, 3];
+    return slots[0] === 'agenda' ? [4, 5, 3, 3, 2, 3] : [5, 4, 3, 3, 4, 5];
   }
   function paint() {
     if (!page) return;
     const slots = currentSlots();
     if (slots.includes('agenda') || slots.includes('holidays')) load('holidays');
     if (slots.includes('news')) load('news');
+    const spans = columnSpans(slots);
     const html = slots
-      .map((id) => {
+      .map((id, i) => {
         const [body, label, button] = content(id);
         return (
           '<section class="widget tile widget-' +
           id +
+          (spans[i] ? ' span-' + spans[i] : '') +
           '"><h2>' +
           icon(modules[id][1]) +
           modules[id][0] +
@@ -362,31 +401,65 @@
       })
       .join('');
     if (html !== paint.prev) {
+      const active = document.activeElement;
+      const focused = $('widgets').contains(active) && active.closest('.widget');
+      const buttons = focused ? [...focused.querySelectorAll('a,button')] : [];
+      const index = buttons.indexOf(active);
       $('widgets').innerHTML = html;
       paint.prev = html;
+      if (index >= 0) {
+        const restored = [...$('widgets').children].find((w) => w.className === focused.className);
+        restored?.querySelectorAll('a,button')[index]?.focus({ preventScroll: true });
+      }
     }
   }
   function restart() {
     nextSwitch = seconds() + Number(config.rotate);
     nextStory = seconds() + 18;
   }
-  function turn(n, remember = true) {
-    page = (n + 3) % 3;
-    if (remember) {
-      config.page = page;
-      save('widgets', config);
-    }
-    $('cards').hidden = page !== 0;
+  function showPage(n) {
+    page = n;
+    const overview = page === 3;
+    document.body.classList.toggle('overview', overview);
+    document.body.classList.toggle('compact-overview', overview && compactView());
+    document.body.classList.toggle('mosaic', mosaic());
+    document.body.classList.toggle('stacked', !overview && config.pattern !== 'equal');
+    $('cards').hidden = page !== 0 && !overview;
     $('widgets').hidden = page === 0;
-    $('toggle-metric').hidden = page !== 0;
-    $('update').hidden = page !== 0;
+    $('toggle-metric').hidden = $('update').hidden = $('cards').hidden;
     document
       .querySelectorAll('.views button')
       .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.page === page)));
     restart();
     paint();
   }
+  function refreshView() {
+    overviewButton.hidden = !canExpand.matches;
+    if (currentPanel === 'modules') $('display-mode')?.onchange?.();
+    showPage(overviewMode(config.display) ? 3 : config.page);
+  }
+  function turn(n) {
+    if (n === 3 && canExpand.matches) {
+      if (page === 3) return;
+      config.display = config.lastOverview || (largeScreen.matches ? '12' : '9');
+    } else {
+      if (canExpand.matches) {
+        if (page === 3) config.lastOverview = compactView() ? '9' : '12';
+        config.display = 'tabs';
+      }
+      config.page = (n + 3) % 3;
+    }
+    save('widgets', config);
+    refreshView();
+  }
+  function step(direction) {
+    if (page !== 3) turn(page + direction);
+  }
   document.querySelectorAll('.views button').forEach((b) => (b.onclick = () => turn(+b.dataset.page)));
+  for (const media of [canExpand, mediumScreen, largeScreen]) {
+    if (media.addEventListener) media.addEventListener('change', refreshView);
+    else media.addListener(refreshView);
+  }
   let startPoint;
   const area = document.querySelector('main');
   area.addEventListener(
@@ -403,14 +476,22 @@
       if (!startPoint || currentPanel || settings.layout === 'clock') return;
       const x = e.changedTouches[0].clientX - startPoint.clientX;
       const y = e.changedTouches[0].clientY - startPoint.clientY;
-      if (Math.abs(x) > 65 && Math.abs(x) > 1.8 * Math.abs(y)) turn(page + (x < 0 ? 1 : -1));
+      if (Math.abs(x) > 65 && Math.abs(x) > 1.8 * Math.abs(y)) step(x < 0 ? 1 : -1);
       startPoint = null;
     },
     { passive: true },
   );
   document.addEventListener('keydown', (e) => {
-    if (currentPanel || settings.layout === 'clock' || e.metaKey || e.altKey || e.ctrlKey) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') turn(page + (e.key === 'ArrowLeft' ? -1 : 1));
+    if (
+      e.defaultPrevented ||
+      currentPanel ||
+      settings.layout === 'clock' ||
+      e.metaKey ||
+      e.altKey ||
+      e.ctrlKey
+    )
+      return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') step(e.key === 'ArrowLeft' ? -1 : 1);
   });
   $('modules').onclick = () => {
     const selectMap = Object.fromEntries(Object.entries(modules).map(([k, [name]]) => [k, name]));
@@ -425,7 +506,25 @@
     openPanel(
       'modules',
       '管理模組',
-      '<form id="layout-form"><p>輕掃或按頁籤換頁。時鐘、天氣和 AI 用量頁會保留。</p>' +
+      '<form id="layout-form">' +
+        select(
+          'display-mode',
+          '卡片佈局',
+          {
+            auto: '自動 · 按螢幕顯示 3、9 或 12 張',
+            12: '總覽 · 12 張（全部模組）',
+            9: '總覽 · 9 張（自選模組）',
+            tabs: '分頁 · 每頁 3 張',
+          },
+          config.display,
+        ) +
+        select(
+          'card-pattern',
+          '卡片排列',
+          { mosaic: '大小卡拼排', equal: '等大卡格' },
+          config.pattern || 'mosaic',
+        ) +
+        '<p id="layout-hint"></p>' +
         select(
           'rotation',
           '自動輪播',
@@ -437,7 +536,24 @@
         '</div><p>日程、待辦、便條及自訂日期只儲存在這個瀏覽器。</p>' +
         '<div class="buttons"><button id="reset-widgets" type="button">還原預設</button><button class="primary">套用</button></div></form>',
     );
+    const explainLayout = () => {
+      const mode = $('display-mode').value;
+      const expanded = overviewMode(mode);
+      $('rotation').disabled = expanded;
+      $('layout-hint').textContent = expanded
+        ? (mode === '9' || (mode === 'auto' && !largeScreen.matches)
+            ? '3 張 AI 用量卡加下方 6 格，重複的格會自動補上其他模組。'
+            : '同時顯示 3 張 AI 用量卡和全部 9 個模組。') + '總覽會暫停輪播，按頁籤可返回分頁。'
+        : !canExpand.matches && (mode === '9' || mode === '12')
+          ? '已選總覽。視窗空間不足時會先使用分頁，可試用橫向或全螢幕。'
+          : '按頁籤或左右掃換頁。大螢幕可按「總覽」查看所有卡片。';
+    };
+    $('display-mode').onchange = explainLayout;
+    explainLayout();
     $('reset-widgets').onclick = () => {
+      $('display-mode').value = 'auto';
+      $('card-pattern').value = 'mosaic';
+      explainLayout();
       $('rotation').value = '0';
       $('slots').innerHTML = layout(defaults);
     };
@@ -447,16 +563,23 @@
       for (const group of [0, 3])
         if (new Set(picked.slice(group, group + 3)).size < 3) return toast('請在同一頁揀三個不同的模組。');
       const changedPage = picked.findIndex((v, i) => v !== config.slots[i]);
+      config.display = $('display-mode').value;
+      config.pattern = $('card-pattern').value;
+      if (config.display === '9' || config.display === '12') config.lastOverview = config.display;
+      else if (config.display === 'auto') delete config.lastOverview;
       config.rotate = +$('rotation').value;
       config.slots = picked;
+      if (changedPage !== -1) config.page = changedPage < 3 ? 1 : 2;
       save('widgets', config);
       closePanel();
-      if (changedPage !== -1) turn(changedPage < 3 ? 1 : 2);
-      else {
-        restart();
-        paint();
-      }
-      toast(config.rotate ? '已開啟自動輪播' : '已儲存模組');
+      refreshView();
+      toast(
+        page === 3
+          ? '已顯示 ' + (3 + currentSlots().length) + ' 張卡片'
+          : config.rotate
+            ? '已開啟自動輪播'
+            : '已儲存模組',
+      );
     };
   };
   function listTasks() {
@@ -657,8 +780,8 @@
       restart();
       return;
     }
-    if (config.rotate && seconds() >= nextSwitch) {
-      turn(page + 1, false);
+    if (page !== 3 && config.rotate && seconds() >= nextSwitch) {
+      showPage((page + 1) % 3);
       return;
     }
     if (!page) return;
@@ -677,7 +800,11 @@
     if (page && currentSlots().includes('sun')) paint();
   }).observe($('weather'), { childList: true });
   window.addEventListener('storage', (e) => {
-    if (e.key === 'still.widgets') Object.assign(config, get('widgets', config));
+    if (e.key === 'still.widgets') {
+      Object.assign(config, get('widgets', config));
+      refreshView();
+      return;
+    }
     restart();
     paint();
   });
@@ -685,6 +812,6 @@
     restart();
     if (page && !document.hidden) paint();
   });
-  turn(page, false);
+  refreshView();
   setInterval(update, 1000);
 })();

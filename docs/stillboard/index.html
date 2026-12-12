@@ -23,13 +23,14 @@
     <link rel="apple-touch-icon" href="assets/mark.png" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="themes.css" />
-    <link rel="stylesheet" href="calendar.css" />
+    <link rel="stylesheet" href="calendar.css?v=20261213a" />
     <link rel="stylesheet" href="pace.css" />
-    <link rel="stylesheet" href="modules.css" />
+    <link rel="stylesheet" href="modules.css?v=20261213a" />
     <script src="hk-weather.js" defer></script>
-    <script src="app.js" defer></script>
-    <script src="calendar.js" defer></script>
-    <script src="modules.js" defer></script>
+    <link rel="stylesheet" href="scenes.css?v=20261213a" />
+    <script src="app.js?v=20261213a" defer></script>
+    <script src="calendar.js?v=20261213a" defer></script>
+    <script src="modules.js?v=20261213a" defer></script>
   </head>
   <body>
     <div class="shell" id="shell">
@@ -89,6 +90,7 @@
         <section class="quota" aria-labelledby="usage-title">
           <div class="row usage-top">
             <div class="views" id="usage-title" role="group" aria-label="切換資訊頁">
+              <button data-page="3" hidden>總覽</button>
               <button data-page="0" aria-pressed="true">AI 用量</button>
               <button data-page="1">日常</button>
               <button data-page="2">資訊</button>
