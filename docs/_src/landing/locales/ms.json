@@ -562,7 +562,7 @@
         ],
         [
           "Pilih tarikh dan isi maklumat tempahan",
-          "Pilih slot tersedia, masukkan nama, telefon dan nota pilihan. Contohnya, nyatakan hasrat mendapatkan konsultasi pewarnaan dahulu supaya anda memahami keperluan sebelum mengesahkan."
+          "Pilih slot tersedia, masukkan nama dan sama ada nombor telefon atau e-mel. Nota tidak wajib. Contohnya, nyatakan hasrat mendapatkan konsultasi pewarnaan dahulu supaya anda memahami keperluan sebelum mengesahkan."
         ],
         [
           "Tunggu pengesahan selepas menghantar",
@@ -646,7 +646,7 @@
         ],
         [
           "Isi kehendak dan maklumat hubungan",
-          "Pilih tarikh dan masa tersedia, masukkan nama dan telefon. Dalam nota, nyatakan sama ada ada gel sedia ada serta arah rekaan yang diingini."
+          "Pilih tarikh dan masa tersedia, masukkan nama dan sama ada nombor telefon atau e-mel. Dalam nota, nyatakan sama ada ada gel sedia ada serta arah rekaan yang diingini."
         ],
         [
           "Simpan pautan tempahan",
@@ -674,7 +674,7 @@
         ],
         [
           "Bolehkah foto rekaan dimuat naik semasa tempahan web?",
-          "Proses web ini kini berasaskan nama, telefon dan nota teks. Foto rekaan boleh dihantar berasingan melalui saluran yang disediakan oleh studio. Sahkan rekaan sebelum mengatur masa."
+          "Tempahan web memerlukan nama dan sama ada nombor telefon atau e-mel. Nota teks tidak wajib. Foto rekaan boleh dihantar berasingan melalui saluran yang disediakan oleh studio. Sahkan rekaan sebelum mengatur masa."
         ],
         [
           "Adakah BookingYou mengutip deposit bagi pihak studio?",
@@ -730,7 +730,7 @@
         ],
         [
           "Mohon masa yang boleh dihadiri",
-          "Pilih tarikh dan slot kosong, masukkan nama serta telefon. Nota boleh menyatakan kunjungan pertama atau matlamat latihan umum untuk membantu persediaan jurulatih."
+          "Pilih tarikh dan slot kosong, masukkan nama dan sama ada nombor telefon atau e-mel. Nota boleh menyatakan kunjungan pertama atau matlamat latihan umum untuk membantu persediaan jurulatih."
         ],
         [
           "Tetapkan rancangan selepas disahkan",
@@ -814,7 +814,7 @@
         ],
         [
           "Isi maklumat orang untuk dihubungi",
-          "Masukkan nama dan telefon. Jika ibu bapa menempah bagi pihak anak, nota boleh menyatakan nama pelajar, tahun persekolahan dan keperluan pembelajaran umum. Maklumat peribadi yang tidak berkaitan dengan tempahan tidak diperlukan."
+          "Masukkan nama dan sama ada nombor telefon atau e-mel. Jika ibu bapa menempah bagi pihak anak, nota boleh menyatakan nama pelajar, tahun persekolahan dan keperluan pembelajaran umum. Maklumat peribadi yang tidak berkaitan dengan tempahan tidak diperlukan."
         ],
         [
           "Simpan pautan untuk melihat status pengesahan",
@@ -898,7 +898,7 @@
         ],
         [
           "Isi hubungan pemilik dan nota haiwan",
-          "Selepas memilih slot, masukkan nama dan telefon. Nota boleh merangkumi nama haiwan, jenis, saiz serta keperluan perkhidmatan untuk membantu susulan kedai."
+          "Selepas memilih slot, masukkan nama dan sama ada nombor telefon atau e-mel. Nota boleh merangkumi nama haiwan, jenis, saiz serta keperluan perkhidmatan untuk membantu susulan kedai."
         ],
         [
           "Tunggu kedai mengesahkan susunan",

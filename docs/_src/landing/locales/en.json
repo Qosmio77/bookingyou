@@ -562,7 +562,7 @@
         ],
         [
           "Choose a date and enter booking details",
-          "Choose an available slot and enter a name, phone number and optional note. For example, mention a colour consultation so you can understand the request before confirming."
+          "Choose an available slot and enter a name and either a phone number or an email address. Notes are optional. For example, mention a colour consultation so you can understand the request before confirming."
         ],
         [
           "Submit and wait for your confirmation",
@@ -646,7 +646,7 @@
         ],
         [
           "Add your preferences and contact details",
-          "Choose an available date and time, enter a name and phone number, and note whether there is existing gel and what kind of design is wanted."
+          "Choose an available date and time, enter a name and either a phone number or an email address, and note whether there is existing gel and what kind of design is wanted."
         ],
         [
           "Keep your booking link",
@@ -674,7 +674,7 @@
         ],
         [
           "Can customers upload design photos in the web booking form?",
-          "This web workflow currently uses a name, phone number and text notes. Send design photos separately through the studio’s chosen contact method and agree the design before arranging the time."
+          "Online booking requires a name and either a phone number or an email address. Notes are optional and text only. Send design photos separately through the studio’s chosen contact method and agree the design before arranging the time."
         ],
         [
           "Does BookingYou collect deposits?",
@@ -730,7 +730,7 @@
         ],
         [
           "Request a time you can attend",
-          "Choose a date and available slot, then enter a name and phone number. Notes can mention a first visit or general training goals to help the coach prepare."
+          "Choose a date and available slot, then enter a name and either a phone number or an email address. Notes can mention a first visit or general training goals to help the coach prepare."
         ],
         [
           "Wait for confirmation before finalising plans",
@@ -814,7 +814,7 @@
         ],
         [
           "Enter the contact person’s details",
-          "Enter a name and contact number. Parents booking for a child can add the student’s name, year level and general learning needs in the notes, without unrelated personal information."
+          "Enter a name and either a phone number or an email address. Parents booking for a child can add the student’s name, year level and general learning needs in the notes, without unrelated personal information."
         ],
         [
           "Keep the link to check confirmation",
@@ -898,7 +898,7 @@
         ],
         [
           "Enter the owner’s contact details and pet notes",
-          "Choose a slot and enter a name and phone number. Notes can include the pet’s name, type, size and service needs to help the shop follow up."
+          "Choose a slot and enter a name and either a phone number or an email address. Notes can include the pet’s name, type, size and service needs to help the shop follow up."
         ],
         [
           "Wait for the shop to confirm the arrangements",

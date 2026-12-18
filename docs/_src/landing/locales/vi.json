@@ -562,7 +562,7 @@
         ],
         [
           "Chọn ngày rồi điền thông tin",
-          "Chọn giờ trống, nhập tên, số điện thoại và ghi chú tùy chọn. Ví dụ, ghi muốn tư vấn nhuộm trước để bạn hiểu nhu cầu trước khi xác nhận."
+          "Chọn giờ trống, nhập tên cùng số điện thoại hoặc email. Có thể thêm ghi chú. Ví dụ, ghi muốn tư vấn nhuộm trước để bạn hiểu nhu cầu trước khi xác nhận."
         ],
         [
           "Gửi yêu cầu rồi chờ bạn xác nhận",
@@ -646,7 +646,7 @@
         ],
         [
           "Điền mong muốn và thông tin liên hệ",
-          "Chọn ngày giờ trống, nhập tên và điện thoại; ghi chú có gel cũ hay không và kiểu mẫu mong muốn."
+          "Chọn ngày giờ trống, nhập tên cùng số điện thoại hoặc email; ghi chú có gel cũ hay không và kiểu mẫu mong muốn."
         ],
         [
           "Lưu liên kết đặt lịch",
@@ -674,7 +674,7 @@
         ],
         [
           "Có tải ảnh mẫu móng khi đặt qua web được không?",
-          "Quy trình web hiện giới thiệu chủ yếu tên, điện thoại và ghi chú văn bản. Khách có thể gửi ảnh riêng theo kênh studio cung cấp, rồi sắp xếp giờ sau khi thống nhất mẫu."
+          "Khách đặt trên web cần nhập tên cùng số điện thoại hoặc email. Phần ghi chú chỉ nhận văn bản. Khách có thể gửi ảnh riêng theo kênh studio cung cấp, rồi sắp xếp giờ sau khi thống nhất mẫu."
         ],
         [
           "BookingYou có thu hộ tiền cọc không?",
@@ -730,7 +730,7 @@
         ],
         [
           "Gửi yêu cầu giờ có thể tham gia",
-          "Chọn ngày và giờ trống, nhập tên và điện thoại; ghi chú có thể nêu lần đầu đến hoặc định hướng tập chung để huấn luyện viên chuẩn bị."
+          "Chọn ngày và giờ trống, nhập tên cùng số điện thoại hoặc email; ghi chú có thể nêu lần đầu đến hoặc định hướng tập chung để huấn luyện viên chuẩn bị."
         ],
         [
           "Chờ xác nhận rồi mới chốt lịch",
@@ -814,7 +814,7 @@
         ],
         [
           "Điền thông tin người liên hệ",
-          "Nhập tên và số điện thoại. Phụ huynh đặt hộ có thể ghi tên gọi học viên, khối lớp và nhu cầu học chung trong ghi chú; không cần thông tin cá nhân không liên quan đến đặt lịch."
+          "Nhập tên cùng số điện thoại hoặc email. Phụ huynh đặt hộ có thể ghi tên gọi học viên, khối lớp và nhu cầu học chung trong ghi chú; không cần thông tin cá nhân không liên quan đến đặt lịch."
         ],
         [
           "Lưu liên kết để xem trạng thái xác nhận",
@@ -898,7 +898,7 @@
         ],
         [
           "Điền liên hệ chủ nuôi và ghi chú thú cưng",
-          "Chọn giờ rồi nhập tên và điện thoại; ghi chú có thể nêu tên gọi, loài, kích thước và nhu cầu dịch vụ để cơ sở theo dõi."
+          "Chọn giờ rồi nhập tên cùng số điện thoại hoặc email; ghi chú có thể nêu tên gọi, loài, kích thước và nhu cầu dịch vụ để cơ sở theo dõi."
         ],
         [
           "Chờ cơ sở xác nhận việc tiếp nhận",

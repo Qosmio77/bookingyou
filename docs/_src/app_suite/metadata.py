@@ -53,7 +53,8 @@ def page_data(*, base, assets, locale, model, home, pos_media):
             'applicationCategory': 'BusinessApplication', 'operatingSystem': ['iOS', 'iPadOS', 'Android'],
             'image': base + assets + '/bookingyou-icon.png', 'description': ui['booking_intro'],
             'featureList': ui['booking_facts'], 'publisher': publisher, 'isAccessibleForFree': True,
-            'offers': {'@type': 'Offer', 'name': ui['booking_facts'][1], 'price': 0, 'url': base + home + '#plans'},
+            'offers': {'@type': 'Offer', 'name': ui['booking_facts'][1], 'price': 0,
+                       'priceCurrency': 'JPY' if home == '/ja/' else 'USD', 'url': base + home + 'pricing/'},
         },
         {
             '@type': 'SoftwareApplication', **pos, 'name': 'BOOKING-POS', 'url': url + '#booking-pos',

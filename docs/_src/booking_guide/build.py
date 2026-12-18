@@ -61,7 +61,7 @@ def guide(code, css):
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in c.questions)
     next_links = ''.join(
         f'<a href="{home}{path}">{esc(label)} <span aria-hidden="true">→</span></a>'
-        for label, path in zip(c.next_links, ('#web-booking', 'industries/', '#plans', '#download'), strict=True)
+        for label, path in zip(c.next_links, ('#web-booking', 'industries/', 'pricing/', '#download'), strict=True)
     )
     return inject_analytics(f'''<!doctype html>
 <html lang="{lang['language']}">

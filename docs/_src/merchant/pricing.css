@@ -1,0 +1,44 @@
+.price-hero,.inclusions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,80px)}
+.price-hero{align-items:center;padding:clamp(12px,2vw,30px) 0}
+.price-hero h1{line-height:1.24}
+.wordmark{display:block}
+:lang(ko) h1,:lang(ko) h2{word-break:keep-all}
+:lang(ja) .price-hero h1{font-size:clamp(28px,3.65vw,47px)}
+@media(max-width:440px){:lang(ja) .price-hero h1{font-size:7.8vw}}
+.start{display:inline-flex;gap:14px;align-items:center;padding:12px 22px;border-radius:28px;background:var(--teal);color:white;text-decoration:none}
+.start:hover,.next a:last-child:hover{background:var(--navy)}
+.price-card{padding:clamp(22px,3.3vw,44px);border-radius:26px;background:linear-gradient(130deg,#0d2946 28%,#0c4856);color:#fff;box-shadow:0 18px 40px #0d294617}
+.price-card h2,.price-card h3{margin:0;line-height:1.4}
+.plan-top{display:flex;align-items:center;gap:15px}
+.plan-top img{border-radius:11px}
+.plan-top h2{font-size:22px;letter-spacing:0}
+.numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;padding:26px 0 24px;border-bottom:1px solid #ffffff47;margin-bottom:20px}
+.numbers span,.numbers strong{display:block}
+.numbers span{font-size:16px;line-height:1.4}
+.numbers strong{font-size:clamp(38px,4.6vw,60px);letter-spacing:-.04em;line-height:1.22;color:#87f5de;font-variant-numeric:tabular-nums;margin-top:4px}
+.price-card h3{font-size:17px}
+.price-card p{margin-top:6px;font-size:16px;line-height:1.65;color:#e0eef5}
+.inclusions h2,#limits h2{margin-bottom:12px}
+.inclusions p,#limits p{margin:0 0 12px;color:var(--muted)}
+#compare table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:start;font-size:16px}
+#compare td,#compare th{text-align:start;padding:18px;vertical-align:top;border-bottom:1px solid var(--line)}
+#compare thead{background:#e4f6f3}
+#compare tr>:first-child{width:22%}
+#compare tbody td{color:var(--muted)}
+.tutorial{margin-top:18px}
+#limits{background:#f8f6ef;border:0;padding:clamp(20px,4vw,42px);border-radius:20px}
+#limits p{max-width:72ch}
+@media(max-width:820px){
+  .price-hero,.inclusions{grid-template-columns:minmax(0,1fr)}
+  .lead{margin:16px 0 20px}
+  .numbers strong{font-size:clamp(32px,8.6vw,52px)}
+  #compare table{font-size:15px;line-height:1.6}
+  #compare th,#compare td{padding:12px 7px}
+  #compare tr>:first-child{padding-left:3px;width:25%}
+}
+@media(max-width:420px){
+  .numbers span{font-size:14px}
+  #compare table{font-size:14px}
+  #compare th,#compare td{padding:10px 5px;hyphens:auto}
+  .trail{margin:20px 0 10px}
+}

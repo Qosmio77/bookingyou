@@ -42,3 +42,4 @@ main #posts .content-panel h3{font-size:18px;color:#123b58;margin:0 0 16px}
   #app-screens .section-heading .text-link{white-space:normal;gap:12px;max-width:100%;overflow-wrap:anywhere}
   .hero-promises{flex-wrap:wrap}
 }
+#plans a[data-price-guide]{display:block;width:fit-content;max-width:100%;margin:12px auto 0;padding-block:9px;text-align:center;color:#006b62;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}

@@ -15,6 +15,8 @@ except ModuleNotFoundError:  # Allow direct execution of landing/build.py.
     from booking_guide.copy import COPY
     from landing.localization import LOCALES
 
+from merchant.build import COPY as MERCHANT, offer
+
 BASE = 'https://bookingyou.app/'
 
 
@@ -35,49 +37,49 @@ HOME = {
         'BookingYou 係為小店而設嘅預約系統，基本功能免費，預約零佣金。客人掃 QR Code 或打開店舖連結，揀服務同時段，唔使下載 App。店主可以設定每項服務需時、營業時間同休息日，確認網上申請後，喺同一個日曆睇埋電話同即場預約。適合髮型屋、美甲店、私人教練、補習老師同寵物美容店。',
         '小店預約管理系統', '客人掃 QR Code 揀時間，你喺同一個日曆管理網上、電話同上門預約。',
         '網頁預約免下載 App，經店舖確認後成立。', '預約頁語言選項',
-        '15 個語言選項', 'App 同網頁預約提供 15 個語言選項，包括香港同台灣繁體中文。'),
+        '15 個語言選項', '網頁預約有 15 個語言選項，包括香港同台灣繁體中文。App 可用嘅語言請以安裝版本嘅設定為準。'),
     'ja': Home(
         '個人店の予約管理アプリ｜基本無料・予約手数料なし | BookingYou',
         'BookingYouは美容室やネイルサロン、教室などの個人店向け予約管理アプリです。基本機能は無料で、予約手数料もかかりません。お客様はQRコードやリンクからアプリ不要でメニューと日時を選び、お店の承認で予約が確定します。メニューごとに所要時間を設定でき、電話・店頭・ネットの予約をひとつのカレンダーで管理できます。',
         '個人店のための予約管理アプリ', 'お客様はQRコードから希望の日時を選択。お店では電話・店頭・ネットの予約をひとつのカレンダーで管理できます。',
         'ウェブ予約はアプリ不要。お店の承認で確定します。', '予約ページの表示言語',
-        '15種類の言語設定', 'アプリとウェブ予約は、香港と台湾の繁体字中国語を含む15種類の言語設定に対応しています。'),
+        '15種類の言語設定', 'ウェブ予約は香港・台湾の繁体字を含む15種類の言語設定に対応しています。アプリの対応言語は、お使いのバージョンの設定画面でご確認ください。'),
     'en': Home(
         'Appointment Booking App for Small Businesses | BookingYou',
         'Let customers request appointments by QR code or link without an app. Manage phone, walk-in and online bookings in one calendar. Free core tools, no commission.',
         'Appointment booking for small businesses', 'Customers scan a QR code to request a time. Manage those requests alongside phone and walk-in bookings in one calendar.',
         'No app needed for web requests. Your shop confirms each one.', 'Booking page language options',
-        '15 language options', 'The app and web booking page offer 15 language options, including Traditional Chinese for Hong Kong and Taiwan.'),
+        '15 language options', 'The web booking page has 15 language options, including Traditional Chinese for Hong Kong and Taiwan. Check the language settings in your installed app for its available options.'),
     'zh-CN': Home(
         '小店预约系统｜扫码预约、零佣金、基本功能免费 | BookingYou',
         'BookingYou 是面向独立门店的预约管理系统，基本功能免费，预约零佣金。顾客扫码或打开门店链接，选择服务和时间，无需下载 App。店主可以设置每项服务的时长、营业时间和休息日，确认在线申请后，在同一个日历中查看电话、到店和网上预约。适合理发店、美甲店、私人教练、辅导老师和宠物美容店。',
         '小店预约管理系统', '顾客扫码选择时间，门店在同一日历管理网上、电话和到店预约。',
         '网页预约无需下载 App，门店确认后生效。', '预约页面语言选项',
-        '15 个语言选项', 'App 和网页预约提供 15 个语言选项，包括中国香港和中国台湾的繁体中文。'),
+        '15 个语言选项', '网页预约提供 15 个语言选项，包括中国香港和中国台湾的繁体中文。App 可用的语言请以已安装版本的设置为准。'),
     'ko': Home(
         '소규모 매장 예약 관리 앱 | 기본 기능 무료, 예약 수수료 없는 BookingYou',
         '고객은 앱 설치 없이 QR 코드나 링크로 예약을 요청하고 매장이 승인하면 확정됩니다. 전화, 방문, 온라인 예약을 하나의 캘린더에서 관리하세요. 기본 기능은 무료이며 예약 수수료가 없습니다.',
         '소규모 매장을 위한 예약 관리 앱', '고객이 QR 코드를 스캔해 원하는 시간을 선택하면 매장은 온라인 요청과 전화, 방문 예약을 한 캘린더에서 관리할 수 있습니다.',
         '웹 예약은 앱 설치 없이 신청하고 매장 승인 후 확정됩니다.', '예약 페이지 언어 설정',
-        '15가지 언어 설정', '앱과 웹 예약 페이지에서 홍콩 및 대만용 번체 중국어를 포함한 15가지 언어 설정을 선택할 수 있습니다.'),
+        '15가지 언어 설정', '웹 예약 페이지에서 홍콩 및 대만용 번체 중국어를 포함한 15가지 언어 옵션을 선택할 수 있습니다. 앱에서 사용 가능한 언어는 설치된 버전의 설정에서 확인하세요.'),
     'ms': Home(
         'Aplikasi tempahan untuk perniagaan kecil | BookingYou',
         'Pelanggan boleh memohon slot melalui kod QR tanpa aplikasi. Urus tempahan web, telefon dan di kaunter dalam satu kalendar. Ciri asas percuma tanpa komisen.',
         'Aplikasi tempahan untuk kedai kecil', 'Pelanggan imbas kod QR untuk memilih masa. Urus permohonan dalam talian bersama tempahan telefon dan kaunter dalam satu kalendar.',
         'Tempahan web tidak memerlukan aplikasi dan perlu disahkan oleh kedai.', 'Pilihan bahasa halaman tempahan',
-        '15 pilihan bahasa', 'Aplikasi dan halaman tempahan web menyediakan 15 pilihan bahasa termasuk bahasa Cina Tradisional untuk Hong Kong dan Taiwan.'),
+        '15 pilihan bahasa', 'Halaman tempahan web mempunyai 15 pilihan bahasa, termasuk bahasa Cina Tradisional untuk Hong Kong dan Taiwan. Semak tetapan aplikasi yang dipasang untuk pilihan bahasa yang tersedia.'),
     'th': Home(
         'แอปจัดการจองคิวสำหรับร้านเล็ก ไม่มีค่าคอมมิชชัน | BookingYou',
         'ลูกค้าสแกน QR Code เพื่อเลือกบริการและขอจองเวลาได้โดยไม่ต้องติดตั้งแอป ร้านยืนยันและจัดการคิวออนไลน์ โทรศัพท์ และหน้าร้านในปฏิทินเดียว ฟีเจอร์พื้นฐานฟรี',
         'แอปจัดการจองคิวสำหรับร้านเล็ก', 'ลูกค้าสแกน QR Code เพื่อเลือกเวลา ร้านจัดการคำขอออนไลน์พร้อมกับคิวทางโทรศัพท์และหน้าร้านได้ในปฏิทินเดียว',
         'จองผ่านเว็บได้โดยไม่ต้องติดตั้งแอป การจองจะสมบูรณ์เมื่อร้านยืนยัน', 'ตัวเลือกภาษาของหน้าจอง',
-        'ตัวเลือกภาษา 15 แบบ', 'แอปและหน้าจองผ่านเว็บมีตัวเลือกภาษา 15 แบบ รวมภาษาจีนตัวเต็มสำหรับฮ่องกงและไต้หวัน'),
+        'ตัวเลือกภาษา 15 แบบ', 'หน้าจองผ่านเว็บมีตัวเลือกภาษา 15 แบบ รวมภาษาจีนตัวเต็มสำหรับฮ่องกงและไต้หวัน ตรวจสอบภาษาที่ใช้ได้ในแอปจากการตั้งค่าของเวอร์ชันที่ติดตั้ง'),
     'vi': Home(
         'Ứng dụng quản lý đặt lịch cho tiệm nhỏ | BookingYou',
         'Khách quét mã QR để gửi yêu cầu mà không cần cài ứng dụng. Quản lý lịch qua web, điện thoại và tại quầy trên cùng một lịch. Miễn phí cơ bản, không hoa hồng.',
         'Ứng dụng đặt lịch cho tiệm nhỏ', 'Khách quét mã QR để chọn giờ. Bạn quản lý yêu cầu trực tuyến và lịch hẹn qua điện thoại hoặc tại quầy trên cùng một lịch.',
         'Khách đặt qua web không cần cài ứng dụng. Tiệm xác nhận để chốt lịch.', 'Tùy chọn ngôn ngữ trang đặt lịch',
-        '15 tùy chọn ngôn ngữ', 'Ứng dụng và trang đặt lịch có 15 tùy chọn ngôn ngữ, bao gồm tiếng Trung phồn thể cho Hồng Kông và Đài Loan.'),
+        '15 tùy chọn ngôn ngữ', 'Trang đặt lịch trên web có 15 lựa chọn ngôn ngữ, bao gồm tiếng Trung phồn thể cho Hồng Kông và Đài Loan. Hãy xem các ngôn ngữ có sẵn trong phần cài đặt của phiên bản ứng dụng đã cài.'),
 }
 
 JA_LABELS = {
@@ -149,6 +151,14 @@ def apply(doc, code):
         link = etree.SubElement(box, 'a', {'data-qr-guide': '', 'class': 'qr-guide-link'})
     link.set('href', path + 'qr-booking/')
     link.text = guide.label + ' →'
+    contact = doc.xpath('//*[@id="web-booking"]//*[@class="wb-steps"]//div[b and span]')[3]
+    contact.find('b').text = MERCHANT[code]['contactLabel']
+    contact.find('span').text = MERCHANT[code]['contactBody']
+    status, = doc.xpath('//*[@id="plans"]//*[@class="pro-status"]')
+    prices = status.getparent().xpath('./a[@data-price-guide]')
+    price = prices[0] if prices else etree.SubElement(status.getparent(), 'a', {'data-price-guide': ''})
+    price.set('href', path + 'pricing/')
+    price.text = MERCHANT[code]['heading'] + ' →'
     if code == 'ja':
         for element in doc.xpath('//*[@alt or @aria-label]'):
             for key in ('alt', 'aria-label'):
@@ -167,9 +177,9 @@ def apply(doc, code):
     for node in data['@graph']:
         if node['@type'] == 'WebPage':
             node.update(name=home.title, description=home.description,
-                        relatedLink=[url + 'industries/', url + 'qr-booking/'])
+                        relatedLink=[url + 'industries/', url + 'qr-booking/', url + 'pricing/'])
         if node['@type'] == 'SoftwareApplication':
-            node.update(description=home.description, image=BASE + 'apps/assets/bookingyou-icon.png',
+            node.update(description=home.description, offers=offer(code), image=BASE + 'apps/assets/bookingyou-icon.png',
                         featureList=[h.text_content().strip() for h in doc.xpath('//*[@class="core-card"]/h3')],
                         screenshot=[BASE + src for src in doc.xpath('//*[@id="screen-gallery"]//img/@src')])
     ld.text = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
@@ -182,6 +192,8 @@ def product_summary(template):
     suite = [f'- [{name}]({BASE.rstrip("/")}{PAGES[code]})' for code, name in LANGUAGES]
     pricing = ['| BOOKING-POS | USD per month | USD per year |', '| --- | ---: | ---: |']
     pricing.extend(f'| {plan} | {monthly} | {yearly} |' for plan, monthly, yearly, *_ in PLANS)
-    return (template.replace('{{qr_guides}}', '\n'.join(qr))
+    fees = [f"- [{MERCHANT[key]['heading']}]({BASE}{loc['path']}pricing/)" for key, loc in LOCALES.items()]
+    return (template.replace('{{pricing_guides}}', '\n'.join(fees))
+            .replace('{{qr_guides}}', '\n'.join(qr))
             .replace('{{suite_pages}}', '\n'.join(suite))
             .replace('{{pos_plans}}', '\n'.join(pricing)))

@@ -289,6 +289,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/qr-booking/" />
   </url>
   <url>
+    <loc>https://bookingyou.app/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/en/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/zh-cn/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/ja/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/ko/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/ms/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/th/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
+    <loc>https://bookingyou.app/vi/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bookingyou.app/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookingyou.app/en/pricing/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bookingyou.app/zh-cn/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bookingyou.app/ja/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://bookingyou.app/ko/pricing/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://bookingyou.app/ms/pricing/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://bookingyou.app/th/pricing/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://bookingyou.app/vi/pricing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bookingyou.app/pricing/" />
+  </url>
+  <url>
     <loc>https://bookingyou.app/privacy/</loc>
   </url>
   <url>

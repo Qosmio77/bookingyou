@@ -55,7 +55,7 @@ for lang,u in UI.items():
     if target not in fragment_ids:fragment_ids[target]=set(html.parse(str(target)).xpath('//*[@id]/@id'))
     check(parts.fragment in fragment_ids[target],'cross-page target exists '+value)
   check(doc.xpath('//p[@class="facts-links"]/a/@href')==[
-      u['home']+'#plans',u['home']+'#web-booking',u['home']+'qr-booking/',APP_PAGES[LOCALES[lang]['source']]+'#booking-pos'],
+      u['home']+'pricing/',u['home']+'#web-booking',u['home']+'qr-booking/',APP_PAGES[LOCALES[lang]['source']]+'#booking-pos'],
       'localized pricing, web booking, QR tutorial and point of sale links')
   graph=json.loads(doc.xpath('//script[@type="application/ld+json"]/text()')[0])['@graph']
   page=next(x for x in graph if x['@type']==('WebPage' if slug else 'CollectionPage'))
@@ -95,7 +95,7 @@ for lang,u in UI.items():
   else:
    listing=next(x for x in graph if x['@id']==page['mainEntity']['@id'])
    directory=next(x for x in graph if x['@id']==page['mentions']['@id'])
-   check(doc.xpath('//nav[@class="jump-links"]/a/@href')==['#guides','#who','#booking-facts'],'directory shortcuts')
+   check(doc.xpath('//nav[@class="jump-links"]/a/@href')==['#guides','#who','#booking-facts','#capacity'],'directory shortcuts')
    check(listing['@id']==url+'#guides' and directory['@id']==url+'#who','directory and guide IDs')
    check(doc.xpath('//*[@id="who"]/*/@data-lang')==[lang],'correct catalogue language')
    groups=doc.xpath('//*[@id="who"]//details')

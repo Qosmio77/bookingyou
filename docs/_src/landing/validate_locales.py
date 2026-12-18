@@ -55,7 +55,7 @@ for code,loc in LOCALES.items():
  check(page['inLanguage']==loc['language'] and page['url']==url,code+' schema page')
  app=next(x for x in schema if x['@type']=='SoftwareApplication')
  check(page['mainEntity']=={'@id':app['@id']},code+' schema app reference')
- check(app['offers']['price']==0 and app['offers']['url']==url+'#plans'
+ check(app['offers']['price']==0 and app['offers']['url']==url+'pricing/'
        and app['offers']['name']==doc.xpath('//*[@id="plans"]//h3')[0].text_content().strip(),
        code+' schema offer matches visible core plan')
  faq=next(x for x in schema if x['@type']=='FAQPage')

@@ -12,6 +12,7 @@ from booking_guide.copy import COPY as QR_COPY
 from landing.localization import LOCALES, EXTRA, payload, translated
 from landing.compact_home import catalogue
 from landing.analytics import inject_analytics
+from merchant.build import HERE as MERCHANT, COPY as MERCHANT_COPY, asset, capacity, setup_example
 ROOT=Path(__file__).resolve().parent
 DOCS=ROOT.parents[1]
 BASE='https://bookingyou.app'
@@ -55,6 +56,8 @@ def shortcuts(lang,guide=False):
  items=[('services','menu'),('booking-facts','rules'),('faq','faq')] if guide else [
         ('guides','guides'),('who','catalogue'),('booking-facts','rules')]
  links=''.join(f'<a href="#{target}">{e(NAV[lang][key])}</a>' for target,key in items)
+ if not guide:
+  links+=f'<a href="#capacity">{e(MERCHANT_COPY[lang]["capacityHeading"])}</a>'
  return f'<nav class="jump-links" aria-labelledby="guide-title">{links}</nav>'
 
 def picture(g,loading='lazy',alt=''):
@@ -129,7 +132,7 @@ def product_facts(lang):
  """A visible, localized comparison of the product's actual booking rules."""
  copy=SCOPE[lang];home=UI[lang]['home']
  facts=''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label,value in copy['facts'])
- return f'''<section class="section product-facts" id="booking-facts"><div class="wrap"><h2>{e(copy['facts_heading'])}</h2><dl>{facts}</dl><p class="facts-links"><a href="{home}#plans">{e(copy['plans'])} →</a><a href="{home}#web-booking">{e(copy['web'])} →</a><a href="{home}qr-booking/">{e(QR_COPY[lang].label)} →</a><a href="{APP_PAGES[LOCALES[lang]['source']]}#booking-pos">{e(NAV[lang]['apps'])} →</a></p></div></section>'''
+ return f'''<section class="section product-facts" id="booking-facts"><div class="wrap"><h2>{e(copy['facts_heading'])}</h2><dl>{facts}</dl><p class="facts-links"><a href="{home}pricing/">{e(copy['plans'])} →</a><a href="{home}#web-booking">{e(copy['web'])} →</a><a href="{home}qr-booking/">{e(QR_COPY[lang].label)} →</a><a href="{APP_PAGES[LOCALES[lang]['source']]}#booking-pos">{e(NAV[lang]['apps'])} →</a></p></div></section>'''
 
 def enrich_catalogue(lang, markup):
  """Derive the directory and its schema from the same localized cards."""
@@ -146,6 +149,7 @@ def enrich_catalogue(lang, markup):
   if len(title)!=1:raise ValueError(f'Unexpected industry title in {lang}: {identifier}')
   element=html.Element('span',{'class':'industry-context'});element.text=example
   title[0].append(element)
+  setup_example(card, lang, identifier)
   groups.append({'@type':'ListItem','position':position,'name':title[0].findtext('b'),
                  'description':example,'url':BASE+route(lang)+'#'+card.get('id')})
   for g in GUIDES:
@@ -156,6 +160,7 @@ def enrich_catalogue(lang, markup):
  return html.tostring(doc,encoding='unicode'),groups
 
 def build():
+ calculator=asset('capacity',(MERCHANT/'capacity.js').read_bytes(),'js')
  css_text=(ROOT/'style.css').read_text()+'\n'+(ROOT.parent/'landing/section-titles.css').read_text();css='industry-guides-'+hashlib.sha256(css_text.encode()).hexdigest()[:12]+'.css';(DOCS/'assets'/css).write_text(css_text)
  for lang,u in UI.items():
   for g in GUIDES:
@@ -176,7 +181,7 @@ def build():
   cards=''.join(f'<a class="hub-card" href="{route(lang,g["slug"])}">{picture(g,"eager" if i==0 else "lazy")}<div><h2>{e(g[lang]["name"])}</h2><p>{e(g[lang]["intro"])}</p><span>{u["read"]}</span></div></a>' for i,g in enumerate(GUIDES))
   catalog,groups=enrich_catalogue(lang,catalogue(lang,(ROOT.parent/'landing/template.html').read_text(),TRANSLATIONS[lang]['map'] if lang in EXTRA else None))
   copy=SCOPE[lang]
-  body=f'<section class="hero"><div class="wrap">{crumb(lang)}<h1 id="guide-title">{e(copy["title"])}</h1><p class="intro">{e(copy["intro"])}</p>{shortcuts(lang)}</div></section><section class="section" id="guides"><div class="wrap hub-grid">{cards}</div></section>{catalog}{product_facts(lang)}{download(lang)}'
+  body=f'<section class="hero"><div class="wrap">{crumb(lang)}<h1 id="guide-title">{e(copy["title"])}</h1><p class="intro">{e(copy["intro"])}</p>{shortcuts(lang)}</div></section><section class="section" id="guides"><div class="wrap hub-grid">{cards}</div></section>{catalog}{capacity(lang,calculator)}{product_facts(lang)}{download(lang)}'
   dest=DOCS/route(lang).strip('/');dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(shell(lang,copy['page_title'],copy['intro'],'',body,css,groups=groups))
  extend_sitemap()
  print(f'Built {len(UI)*len(GUIDES)} industry guides and {len(UI)} language hubs')

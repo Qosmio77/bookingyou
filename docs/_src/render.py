@@ -85,7 +85,7 @@ def about_nav(code, home):
     groups = [
         [(home + '#features', d['s_chip']), (home + '#web-booking', WEBBOOK_COPY[code]['chip']),
          (home + 'qr-booking/', QR_COPY[locale].label), ('/apps/' + PATHS[code], label)],
-        [(home + 'industries/', QR_COPY[locale].next_links[1]), (home + '#plans', d['pl_chip']),
+        [(home + 'industries/', QR_COPY[locale].next_links[1]), (home + 'pricing/', d['pl_chip']),
          (home + '#start', e['st_chip']), (home + '#faq', e['faq_chip'])],
         [(home + '#brand', d['m_chip']), (home + '#posts', POSTS_COPY[code]['chip']),
          (home + '#social', SOCIAL_COPY[code]['chip']), ('#mascot', d['y_chip']),
@@ -209,6 +209,9 @@ build_industry_guides()
 
 from booking_guide.build import build as build_booking_guide
 build_booking_guide()
+
+from merchant.build import build as build_pricing
+build_pricing()
 
 from app_suite.build import build as build_app_suite
 build_app_suite()

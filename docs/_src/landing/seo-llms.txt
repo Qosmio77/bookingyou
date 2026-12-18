@@ -7,8 +7,9 @@
 - BookingYou includes free core booking tools and charges no booking commission. Customers pay the shop directly. BookingYou Pro has no published launch price. BOOKING-POS Pro is a separate POS subscription tier.
 - Merchants manage calendars, manually entered bookings, rescheduling, reminders, opening hours and confirmation rules.
 - Customers can submit a booking through a merchant link or QR code in a browser without installing the app. Availability depends on the merchant enabling web booking.
+- A web request requires a name and either a phone number or an email address. A session’s remaining capacity and the maximum group size for one request are separate limits.
 - Web booking submissions always require merchant confirmation. App bookings follow each time slot's instant-confirmation or approval setting.
-- BookingYou is available on iOS, iPadOS and Android. The app and web booking flow have 15 language options, including Hong Kong and Taiwan variants of Traditional Chinese.
+- BookingYou is available on iOS, iPadOS and Android. The web booking page has 15 language options, including Hong Kong and Taiwan variants of Traditional Chinese. Check in-app language settings for the installed version. The marketing site has eight main locales.
 - Merchants can export high-resolution QR booking cards in five designs and three aspect ratios. Only share the public shop link. Each customer keeps their personal booking link private.
 - Contact: contact@bookingyou.app
 
@@ -23,7 +24,10 @@
 - [Thai](https://bookingyou.app/th/): Product information in Thai.
 - [Vietnamese](https://bookingyou.app/vi/): Product information in Vietnamese.
 - [Web booking guide](https://bookingyou.app/#web-booking): How customers submit bookings.
-- [Plans](https://bookingyou.app/#plans): Free core features and planned Pro status.
+
+### BookingYou pricing and booking rules
+
+{{pricing_guides}}
 
 ## QR booking for shops
 

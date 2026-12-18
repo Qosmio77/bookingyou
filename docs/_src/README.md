@@ -88,6 +88,7 @@ BOOKING-POS 官方 Icon 及繁中／英文截圖原檔位於 `docs/apps/assets/`
 
 - `booking_guide/copy.py`、`build.py` 及 `guide.css` 生成八語 `qr-booking/` 教學。核對商戶公開網址、顧客私人連結及網頁申請的確認流程。教學使用現有示範店截圖。
 - `app_suite/metadata.py` 配合系列頁文案，生成兩款 App 的結構化資料。月費及年費表與 `llms.txt` 共用 `app_suite/content.py` 的 PLANS。不要加入未核實的評分或跨 App 同步功能。
-- 八語首頁、關於、行業總覽、五個行業專頁及 QR 教學共 72 頁。連同 15 個系列頁及 2 個法律頁，網站地圖共 89 個網址。八語官網和 App 內 15 個語言選項要分開表述。
+- 八語首頁、關於、行業總覽、五個行業專頁、收費說明及 QR 教學共 80 頁。連同 15 個系列頁及 2 個法律頁，網站地圖共 97 個網址。分開表述八語官網、網頁預約的 15 個語言選項，以及各安裝版本在 App 內可用的語言。
 - 完整重建後執行 `python3 -B docs/_src/validate_search.py`。它會離線檢查網站地圖、語言對應、搜尋引擎存取設定、標題與摘要、結構化資料、站內連結、圖片及頁內錨點。舊有兩組語言與行業測試也要執行。
 - 預覽圖由 Pillow 按原圖生成，小圖使用 srcset，放大時繼續使用原圖。執行兩次完整建置後應沒有新差異。正式收錄進度要另查 Google Search Console 及 Bing Webmaster Tools。
+- `merchant/copy.json` 用於八語收費及預約規則，`examples.json` 提供每個行業的示例。時間及名額均是假設例子。名額試算只在瀏覽器運行，不讀寫預約，亦不代替每次申請的人數及審批限制。改動後執行 `python3 -B docs/_src/merchant/validate.py`。
