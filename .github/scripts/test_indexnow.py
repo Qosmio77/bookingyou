@@ -30,7 +30,7 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(indexnow.valid_url("https://bookingyou.app.evil.example/"))
 
     def test_previous_successful_deployment(self):
-        current = {"id": 8, "workflow_id": 4, "updated_at": "2026-11-19T03:00:00Z"}
+        current = {"id": 8, "workflow_id": 4, "created_at": "2026-11-19T02:50:00Z", "updated_at": "2026-11-19T03:00:00Z"}
         runs = [
             {"id": 2, "workflow_id": 4, "head_branch": "main", "conclusion": "success", "created_at": "2026-11-18T01:00:00Z", "updated_at": "2026-11-18T02:00:00Z"},
             {"id": 3, "workflow_id": 4, "head_branch": "main", "conclusion": "failure", "created_at": "2026-11-19T01:00:00Z", "updated_at": "2026-11-19T02:00:00Z"},
@@ -38,6 +38,26 @@ class ParserTests(unittest.TestCase):
             {"id": 8, "workflow_id": 4, "head_branch": "main", "conclusion": "success", "created_at": "2026-11-19T02:50:00Z", "updated_at": "2026-11-19T03:00:00Z"},
         ]
         self.assertEqual(indexnow.previous_run(runs, current)["id"], 2)
+
+    def test_old_run_metadata_update_does_not_replace_previous_deployment(self):
+        common = {"workflow_id": 4, "head_branch": "main", "conclusion": "success"}
+        stale = dict(common, id=11, run_started_at="2026-08-09T09:20:18Z",
+                     updated_at="2026-12-14T10:15:47Z")
+        prior = dict(common, id=89, run_started_at="2026-12-12T18:26:55Z",
+                     updated_at="2026-12-12T18:27:32Z")
+        current = dict(common, id=90, run_started_at="2026-12-18T01:20:30Z",
+                       updated_at="2026-12-18T01:21:34Z")
+        future = dict(common, id=91, run_started_at="2026-12-18T02:00:00Z")
+        self.assertEqual(indexnow.previous_run([future, current, stale, prior], current), prior)
+        self.assertIsNone(indexnow.previous_run([current, future], current))
+
+    def test_actual_rerun_uses_start_of_attempt_and_ties_use_run_id(self):
+        base = {"workflow_id": 4, "head_branch": "main", "conclusion": "success"}
+        previous = dict(base, id=8, created_at="2026-12-12T10:00:00Z")
+        rerun = dict(base, id=3, created_at="2026-08-01T00:00:00Z",
+                     run_started_at="2026-12-15T09:00:00Z")
+        current = dict(base, id=9, created_at="2026-12-15T09:00:00Z")
+        self.assertEqual(indexnow.previous_run([current, previous, rerun], current), rerun)
 
 
 class GitDiffTests(unittest.TestCase):

@@ -178,14 +178,21 @@ def deployed_revision(api_base, run_id, token):
     return checked_out_revision(job_log(api_base, builds[0]["id"], token))
 
 
+def deployment_order(run):
+    # GitHub can change updated_at months after a completed run. Order actual
+    # attempts instead, including re-runs that retain the original created_at.
+    return run.get("run_started_at") or run["created_at"], run["id"]
+
+
 def previous_run(runs, current):
+    cutoff = deployment_order(current)
     candidates = [r for r in runs
         if r["id"] != current["id"]
         and r.get("workflow_id") == current["workflow_id"]
         and r.get("head_branch") == "main"
         and r.get("conclusion") == "success"
-        and r.get("updated_at", "") <= current["updated_at"]]
-    return max(candidates, key=lambda r: (r["updated_at"], r["created_at"], r["id"]), default=None)
+        and deployment_order(r) < cutoff]
+    return max(candidates, key=deployment_order, default=None)
 
 
 def find_previous_run(api_base, current, token):
@@ -241,6 +248,7 @@ def main():
     token = os.environ["GITHUB_TOKEN"]
     api_base = "https://api.github.com/repos/" + repository
     prior = find_previous_run(api_base, current, token)
+    print(f"Comparing Pages runs {prior['id']} and {current['id']}.")
     before = deployed_revision(api_base, prior["id"], token)
     after = deployed_revision(api_base, current["id"], token)
     urls = changed_urls(before, after)
