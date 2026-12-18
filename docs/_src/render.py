@@ -10,6 +10,8 @@ from posts_wall import POSTS_COPY, POSTS_CSS, posts_markup
 from social import ACCOUNTS, SOCIAL_CSS, SOCIAL_COPY, social_markup, social_footer
 from webbook import WEBBOOK_CSS, webbook_markup, WEBBOOK_COPY
 from about import ABOUT, ABOUT_CSS, about_body
+from booking_guide.copy import COPY as QR_COPY
+from app_suite.build import PARENT_PAGES
 from landing.analytics import inject_analytics
 SRC = os.path.dirname(os.path.abspath(__file__))
 W = os.path.dirname(SRC)
@@ -75,6 +77,27 @@ NAV_GROUPS = {  # 三組下拉：產品 / 商戶 / 品牌
     'th': ('ผลิตภัณฑ์', 'สำหรับร้าน', 'แบรนด์'), 'vi': ('Sản phẩm', 'Dành cho tiệm', 'Thương hiệu'),
 }
 
+def about_nav(code, home):
+    """The legacy template is also used for concepts. Only About links to current sections."""
+    label, _ = PARENT_PAGES[PATHS[code].strip('/')]
+    locale = 'zh' if code == 'zh-HK' else code
+    d, e = L[code], E[code]
+    groups = [
+        [(home + '#features', d['s_chip']), (home + '#web-booking', WEBBOOK_COPY[code]['chip']),
+         (home + 'qr-booking/', QR_COPY[locale].label), ('/apps/' + PATHS[code], label)],
+        [(home + 'industries/', QR_COPY[locale].next_links[1]), (home + '#plans', d['pl_chip']),
+         (home + '#start', e['st_chip']), (home + '#faq', e['faq_chip'])],
+        [(home + '#brand', d['m_chip']), (home + '#posts', POSTS_COPY[code]['chip']),
+         (home + '#social', SOCIAL_COPY[code]['chip']), ('#mascot', d['y_chip']),
+         ('#timeline', ABOUT[code]['tl_h'])],
+    ]
+    result = []
+    for heading, group in zip(NAV_GROUPS[code], groups, strict=True):
+        links = ''.join(f'<a href="{href}">{esc(text.split(" · ")[0])}</a>' for href, text in group)
+        result.append(f'<details class="menu"><summary>{esc(heading)}<span class="lang-chevron" aria-hidden="true"></span></summary><div class="menu-panel">{links}</div></details>')
+    return ''.join(result)
+
+
 def nav_links(code, home=''):
     """頂部三組下拉，每組內跟頁面次序，用區塊自己嘅標籤（「· 新」之類後綴去走）。"""
     d, e = L[code], E[code]
@@ -110,12 +133,24 @@ def write_about(code, path, page):
     header = page[page.index('<header>'):page.index('</header>') + len('</header>')]
     footer = page[page.index('<footer>'):]
     head = re.sub(r'(<link rel="alternate" hreflang="[^"]*" href="https://bookingyou.app/[^"]*?)">', r'\1about/">', head)
+    head = head.replace('</head>', """<style>
+    #mascot,#timeline{scroll-margin-top:155px}
+    .foot-row .right{flex-wrap:wrap}
+    @media(max-width:500px){
+      .nav .links{flex-wrap:wrap;gap:5px}
+      .nav .menu{flex:1 1 28%;min-width:0}
+      .nav .menu summary{padding:8px 3px;gap:4px;justify-content:center;text-align:center;overflow-wrap:anywhere;white-space:normal}
+      .nav .menu-panel a{white-space:normal;overflow-wrap:anywhere}
+      .foot-row .right{gap:12px 18px}
+    }
+    </style></head>""")
+    header = header.replace(nav_links(code, home), about_nav(code, home))
     header = header.replace('href="#top"', f'href="{home}"')
     header = re.sub(r'(<a href="/[a-z-]*/?)("[^>]*hreflang)', r'\1about/\2', header)
     footer = footer[:footer.index('<script')]  # 唔要首頁嘅 GSAP 動畫；下拉選單 script 另外加返
     menu_js = page[page.index('<script>\n  (function(){\n    var menus'):]
     menu_js = menu_js[:menu_js.index('</script>') + len('</script>')]
-    out = head + '<body>\n' + header + '\n' + about_body(code, home) + '\n' + footer + menu_js + '\n</body></html>'
+    out = head + '<body>\n' + header + '\n' + '<main>' + about_body(code, home) + '</main>' + '\n' + footer + menu_js + '\n</body></html>'
     out = out.replace('src="assets/', 'src="/assets/').replace('url("assets/', 'url("/assets/').replace('href="assets/', 'href="/assets/')
     out = page_metadata(out, url=BASE + path + 'about/', title=ABOUT[code]['title'],
                         description=ABOUT[code]['desc'], language=L[code]['lang'],
@@ -171,6 +206,9 @@ build_remaining()
 
 from industry_guides.build import build as build_industry_guides
 build_industry_guides()
+
+from booking_guide.build import build as build_booking_guide
+build_booking_guide()
 
 from app_suite.build import build as build_app_suite
 build_app_suite()

@@ -6,16 +6,49 @@
   <title>$title</title>
   <meta name="description" content="$description">
   <meta name="theme-color" content="#020617">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="$canonical">
   $alternate
-  <link rel="icon" href="/apps/assets/bookingyou-icon.png" type="image/png">
+  <link rel="icon" href="/apps/assets/bookingyou-icon-168.png" type="image/png">
   <link rel="stylesheet" href="/apps/suite.css?v=20261208-demo-products">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BookingYou">
   <meta property="og:title" content="$title">
   <meta property="og:description" content="$description">
   <meta property="og:url" content="$canonical">
+  <meta property="og:locale" content="$og_locale">
   <meta property="og:image" content="$social_image">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="BOOKING-POS">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="$social_image">
+  <meta name="twitter:image:alt" content="BOOKING-POS">
+  <script type="application/ld+json">$structured_data</script>
+  <style>
+    .interactive-demo .demo-steps { margin-bottom: 1rem; max-width: 90ch; color: var(--muted); }
+    .price-comparison { margin-top: 1rem; }
+    .price-comparison table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    .price-comparison :is(th, td) { border-top: 1px solid var(--line); text-align: end; padding: .55rem 1.5%; }
+    .price-comparison :is(th, td):first-child { text-align: start; }
+    .price-comparison thead { color: var(--blue-ink); overflow-wrap: anywhere; }
+    .price-comparison td:last-child { color: var(--green-ink); font-weight: 700; }
+    @media (max-width: 500px) {
+      .price-comparison table { table-layout: fixed; font-size: var(--text-small); line-height: 1.4; }
+      .price-comparison :is(th, td) { padding-inline: .15rem; overflow-wrap: anywhere; }
+    }
+    @media (max-width: 360px) {
+      .price-comparison thead { font-size: .75rem; }
+    }
+  </style>
+  <noscript><style>
+    .industry-picker { display: block; }
+    .industry-controls, .workbench-head, .scene-tabs, .billing, .interactive-demo-frame { display: none; }
+    .industry-panels > [hidden] { display: block !important; margin-top: 1.5rem; }
+  </style></noscript>
   <script src="/apps/suite.js?v=20261208-usd" defer></script>
 </head>
 <body>
@@ -23,7 +56,7 @@
   <header class="site-head">
     <div class="wrap head-inner">
       <a class="suite-brand" href="$home" aria-label="BookingYou">
-        <img src="/apps/assets/bookingyou-icon.png" alt="" width="38" height="38">
+        <img src="/apps/assets/bookingyou-icon-168.png" alt="" width="38" height="38">
         <span>Booking<strong>You</strong></span>
       </a>
       <nav class="primary-nav" aria-label="$menu">$nav_links</nav>
@@ -83,6 +116,7 @@
         <h2 id="interactive-demo-title">$interactive_demo</h2>
         <a class="demo-link" href="/demo/" target="_blank" rel="noopener">$full_demo <span aria-hidden="true">↗</span></a>
       </header>
+      <p class="demo-steps">$demo_steps</p>
       <iframe class="interactive-demo-frame" src="/demo/" title="BOOKING-POS Interactive Demo" loading="lazy"></iframe>
     </section>
 
@@ -93,13 +127,13 @@
       </header>
       <div class="pair">
         <article class="app-intro appointment" id="bookingyou">
-          <header><img src="/apps/assets/bookingyou-icon.png" alt="" width="54" height="54"><h3>$booking_title</h3></header>
+          <header><img src="/apps/assets/bookingyou-icon-168.png" alt="" width="54" height="54"><h3>$booking_title</h3></header>
           <p>$booking_intro</p>
           <ul>$booking_facts_html</ul>
           <a class="inline-link" href="$home">$booking_cta <span aria-hidden="true">↗</span></a>
         </article>
         <article class="app-intro register">
-          <header><img src="/apps/assets/app-icon-1024.png" alt="" width="54" height="54"><h3>$pos_title</h3></header>
+          <header><img src="/apps/assets/app-icon-168.png" alt="" width="54" height="54"><h3>$pos_title</h3></header>
           <p>$pos_intro</p>
           <ul>$pos_facts_html</ul>
           <a class="inline-link" href="#booking-pos">$pos_cta <span aria-hidden="true">↓</span></a>
@@ -150,6 +184,7 @@
         <header class="section-head">
           <h2>$industry_title</h2>
           <p>$industry_intro</p>
+          <a class="inline-link" href="${home}industries/">$guides$guide_language <span aria-hidden="true">↗</span></a>
         </header>
         <div class="industry-picker">
           <div class="industry-controls" role="group" aria-label="$industry_title">$industry_controls</div>
@@ -184,6 +219,15 @@
         </div>
         <div class="plans" aria-live="polite">$plans_html</div>
         <p class="price-note">$price_note</p>
+        <div class="faq-list price-comparison">
+          <details id="compare-plans">
+            <summary id="compare-heading">$compare_prices (USD)</summary>
+            <table aria-labelledby="compare-heading">
+              <thead><tr><th scope="col">$plan_name</th><th scope="col">$monthly</th><th scope="col">$annual</th><th scope="col">$savings</th></tr></thead>
+              <tbody>$price_rows</tbody>
+            </table>
+          </details>
+        </div>
       </section>
 
       <aside class="wrap roadmap">
@@ -202,7 +246,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <a class="footer-brand" href="$home"><img src="/apps/assets/bookingyou-icon.png" alt="" width="30" height="30"><img src="/apps/assets/app-icon-1024.png" alt="" width="30" height="30"><span>$series</span></a>
+        <a class="footer-brand" href="$home"><img src="/apps/assets/bookingyou-icon-168.png" alt="" width="30" height="30"><img src="/apps/assets/app-icon-168.png" alt="" width="30" height="30"><span>$series</span></a>
         <p>© 2026 booking-POS</p>
       </div>
       <nav aria-label="$support"><a href="$home">$back</a><a href="$legal_url">$support</a><a href="$privacy_url">$privacy</a><a href="$terms_url">$terms</a><a href="mailto:ky@live.hk">ky@live.hk</a></nav>

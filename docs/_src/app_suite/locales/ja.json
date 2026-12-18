@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "BookingYou アプリ一覧｜予約管理と BOOKING-POS レジ",
-    "description": "BookingYou で予約管理、BOOKING-POS でオフライン会計、在庫管理、損益・資金繰り予測。",
+    "title": "BookingYou の予約管理と BOOKING-POS のオフラインレジ｜機能・料金",
+    "description": "BookingYou は基本機能無料、予約手数料なしの予約管理アプリです。BOOKING-POS はオフラインでの会計や在庫管理、損益分析に対応。デモを試して、5プランの月額・年額料金を米ドルで比較できます。",
     "language": "言語を切り替える",
     "media_note": "画面の言語",
     "skip": "本文へ移動",
@@ -17,7 +17,7 @@
       "予約からレジへ、",
       "その先の損益まで。"
     ],
-    "intro": "予約管理は BookingYou。レジ、在庫、損益管理はオフラインで使える BOOKING-POS。",
+    "intro": "BookingYou なら予約手数料なしでネット予約を受け付けられます。店頭では BOOKING-POS でオフライン会計、在庫管理、損益分析ができます。",
     "demo": "iPad デモ",
     "try_demo": "オンラインデモを試す",
     "interactive_demo": "操作を試せるデモ",
@@ -88,7 +88,7 @@
     "privacy_title": "業務データはお手元の端末に。",
     "privacy_body": "BOOKING-POS は業務データを端末内に保存し、収集しません。JSON 形式でバックアップを書き出せます。",
     "languages_title": "画面と帳票は 15 言語に対応",
-    "pricing_title": "プランと料金",
+    "pricing_title": "BOOKING-POS の料金プラン",
     "mobile_plan": "iOS・iPadOS・Android アプリ",
     "mobile_trial": "全プランで 14 日間、すべての機能を無料で試用できます。試用中の事前課金はありません。",
     "billing": "モバイル版の請求サイクル",
@@ -104,7 +104,12 @@
     "support": "BOOKING-POS サポート",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
-    "back": "BookingYou に戻る"
+    "back": "BookingYou に戻る",
+    "demo_steps": "言語、業種、機能、プランを選んで、サンプルデータで会計、レシート発行、レジ締めをお試しください。支払いなしでプランを切り替えて機能を比較できます。",
+    "compare_prices": "月払い・年払いの料金と年間の差額を比較",
+    "savings": "年間の節約額",
+    "guides": "BookingYou の業種別予約例を見る",
+    "plan_name": "プラン"
   },
   "frames": [
     "会計と SKU の過去価格",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "BookingYou で予約を受け付けるには BOOKING-POS も必要ですか？",
+      "それぞれ単独で利用できます。BookingYou では予約の受付と確定、BOOKING-POS では会計とレジ締めを行います。予約と売上の記録は別々に管理します。"
+    ],
+    [
+      "QR コードから予約する場合、お客様はアプリを入れる必要がありますか？",
+      "不要です。QR コードを読み取るとブラウザで BookingYou の予約ページが開きます。お客様がメニューと日時を選び、必要事項を送信した後、店舗が確認すると予約が確定します。"
+    ],
+    [
+      "BOOKING-POS の Salon、Retail、Flagship はどう選べばよいですか？",
+      "スタッフの歩合計算には Salon、発注書の作成と入出庫の確認には Retail が適しています。両方を使う場合や、損益分析・資金繰り予測が必要な場合は Flagship を選べます。"
+    ],
     [
       "通信がなくても会計やレポート閲覧はできますか？",
       "はい。会計、在庫、レポート、損益は端末内の DB を使用します。"

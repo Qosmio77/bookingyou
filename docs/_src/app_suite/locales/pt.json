@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Apps BookingYou | Agendamentos e BOOKING-POS",
-    "description": "Gerencie agendamentos no BookingYou e use o BOOKING-POS para caixa offline, estoque, resultados e previsões.",
+    "title": "Agendamentos com BookingYou e caixa offline com BOOKING-POS",
+    "description": "Receba agendamentos sem comissão no BookingYou. Teste o caixa offline e o estoque na demonstração do BOOKING-POS e compare os cinco planos em dólares.",
     "language": "Alterar idioma",
     "media_note": "Idioma das capturas",
     "skip": "Ir para o conteúdo",
@@ -17,7 +17,7 @@
       "Do agendamento à venda,",
       "até o lucro líquido."
     ],
-    "intro": "Organize os agendamentos no BookingYou. Use o BOOKING-POS offline para caixa, estoque e resultados.",
+    "intro": "Receba agendamentos online sem comissão no BookingYou. Use o BOOKING-POS para registrar vendas offline e acompanhar estoque e lucro.",
     "demo": "Demo no iPad",
     "try_demo": "Testar a demonstração online",
     "interactive_demo": "Demonstração interativa",
@@ -88,7 +88,7 @@
     "privacy_title": "Os registros ficam no seu dispositivo.",
     "privacy_body": "O BOOKING-POS armazena os dados no dispositivo e não os coleta. Você pode exportar um backup em JSON.",
     "languages_title": "Interface e recibos em 15 idiomas",
-    "pricing_title": "Planos e preços",
+    "pricing_title": "Planos e preços do BOOKING-POS",
     "mobile_plan": "Aplicativos para iOS, iPadOS e Android",
     "mobile_trial": "Todos os planos incluem 14 dias de teste gratuito completo, sem cobrança antecipada durante o teste.",
     "billing": "Período de cobrança dos planos móveis",
@@ -104,7 +104,12 @@
     "support": "Suporte do BOOKING-POS",
     "privacy": "Política de privacidade",
     "terms": "Termos de uso",
-    "back": "Voltar ao BookingYou"
+    "back": "Voltar ao BookingYou",
+    "demo_steps": "Escolha idioma, setor, funções e plano. Registre uma venda de exemplo, emita o recibo e feche o caixa. Você pode comparar as funções dos planos sem pagar.",
+    "compare_prices": "Comparar preços mensais, anuais e economia",
+    "savings": "Economia anual",
+    "guides": "Ver exemplos de agendamentos por setor no BookingYou",
+    "plan_name": "Plano"
   },
   "frames": [
     "Caixa e histórico de preços por SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Preciso do BOOKING-POS para receber agendamentos pelo BookingYou?",
+      "Você pode usar cada aplicativo de forma independente. O BookingYou organiza e confirma agendamentos. O BOOKING-POS registra as vendas e faz o fechamento do caixa. Os registros ficam separados."
+    ],
+    [
+      "É preciso instalar um aplicativo para agendar pelo QR Code?",
+      "Não. O QR Code abre o BookingYou no navegador. O cliente escolhe o serviço e o horário e envia os dados. O agendamento é confirmado pelo estabelecimento."
+    ],
+    [
+      "Qual plano do BOOKING-POS escolher entre Salon, Retail e Flagship?",
+      "Escolha Salon para calcular comissões da equipe ou Retail para pedidos de compra e auditoria de estoque. Flagship inclui os dois, além da demonstração de resultados e das projeções de fluxo de caixa."
+    ],
     [
       "É possível vender e ver relatórios offline?",
       "Sim. Caixa, estoque, relatórios e resultados usam o banco local."

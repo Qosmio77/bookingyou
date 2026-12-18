@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "BookingYou-Apps | Termine und BOOKING-POS",
-    "description": "BookingYou für Termine, BOOKING-POS für Offline-Kasse, Bestand, GuV und Prognosen.",
+    "title": "BookingYou für Termine und BOOKING-POS als Offline-Kasse",
+    "description": "Mit BookingYou Termine ohne Provision annehmen. Testen Sie Kasse und Lagerverwaltung in der BOOKING-POS-Demo und vergleichen Sie fünf Tarife in US-Dollar.",
     "language": "Sprache wechseln",
     "media_note": "Sprache der Bildschirmfotos",
     "skip": "Zum Inhalt",
@@ -17,7 +17,7 @@
       "Von der Buchung zum Verkauf",
       "und zum Gewinn."
     ],
-    "intro": "Termine verwalten Sie mit BookingYou. Mit BOOKING-POS kassieren Sie offline und verwalten Bestand sowie Gewinn und Verlust.",
+    "intro": "Mit BookingYou nehmen Sie Online-Buchungen ohne Provision an. Mit BOOKING-POS kassieren Sie offline und behalten Lagerbestand und Gewinn im Blick.",
     "demo": "iPad-Demo",
     "try_demo": "Online-Demo ausprobieren",
     "interactive_demo": "Interaktive Demo",
@@ -88,7 +88,7 @@
     "privacy_title": "Geschäftsdaten bleiben auf Ihrem Gerät.",
     "privacy_body": "BOOKING-POS speichert Geschäftsdaten lokal und erhebt sie nicht. Sie können eine JSON-Sicherung exportieren.",
     "languages_title": "Oberfläche und Belege in 15 Sprachen",
-    "pricing_title": "Tarife und Preise",
+    "pricing_title": "BOOKING-POS Tarife und Preise",
     "mobile_plan": "Apps für iOS, iPadOS und Android",
     "mobile_trial": "Alle Tarife bieten 14 kostenlose Testtage mit sämtlichen Funktionen und ohne Vorabzahlung in der Testphase.",
     "billing": "Abrechnungszeitraum für Mobilgeräte",
@@ -104,7 +104,12 @@
     "support": "BOOKING-POS-Support",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen",
-    "back": "Zurück zu BookingYou"
+    "back": "Zurück zu BookingYou",
+    "demo_steps": "Wählen Sie Sprache, Branche, Funktionen und Tarif. Buchen Sie einen Beispielverkauf, drucken Sie einen Beleg und testen Sie den Tagesabschluss. Sie können Tarife kostenlos vergleichen.",
+    "compare_prices": "Monats- und Jahrespreise sowie Ersparnis vergleichen",
+    "savings": "Ersparnis pro Jahr",
+    "guides": "Buchungsbeispiele mit BookingYou nach Branche",
+    "plan_name": "Tarif"
   },
   "frames": [
     "Kasse und Preisverlauf je Artikel",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Brauche ich BOOKING-POS, um Termine mit BookingYou anzunehmen?",
+      "Beide Apps können unabhängig voneinander genutzt werden. Mit BookingYou verwalten und bestätigen Sie Termine. Mit BOOKING-POS erfassen Sie Verkäufe und rechnen die Kasse ab. Die Daten bleiben getrennt."
+    ],
+    [
+      "Ist für die Buchung per QR-Code eine App nötig?",
+      "Nein. Der QR-Code öffnet BookingYou im Browser. Kunden wählen eine Leistung und einen Termin und senden ihre Angaben. Der Termin steht fest, sobald der Betrieb ihn bestätigt."
+    ],
+    [
+      "Welcher BOOKING-POS-Tarif passt zu mir – Salon, Retail oder Flagship?",
+      "Salon berechnet Mitarbeiterprovisionen. Retail unterstützt Bestellungen bei Lieferanten und Bestandsprüfungen. Flagship umfasst beides sowie die Gewinn- und Verlustrechnung und Liquiditätsprognosen."
+    ],
     [
       "Kann ich offline kassieren und Berichte ansehen?",
       "Ja. Kasse, Bestand, Berichte und GuV nutzen die lokale Datenbank."

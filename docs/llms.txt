@@ -1,14 +1,15 @@
 # BookingYou
 
-> BookingYou is a booking management app for appointment-based small shops and independent service providers. The public pages below are the source for these product facts and industry-specific examples.
+> BookingYou helps small businesses and independent professionals manage appointments. BOOKING-POS is a separate mobile point-of-sale app for checkout and reporting. Each app works independently.
 
-## Product facts
+## BookingYou appointments
 
-- Core booking-management features are free; BookingYou charges no booking commission. The Pro plan is planned, not currently available, and its pricing has not been announced.
+- BookingYou includes free core booking tools and charges no booking commission. Customers pay the shop directly. BookingYou Pro has no published launch price. BOOKING-POS Pro is a separate POS subscription tier.
 - Merchants manage calendars, manually entered bookings, rescheduling, reminders, opening hours and confirmation rules.
 - Customers can submit a booking through a merchant link or QR code in a browser without installing the app. Availability depends on the merchant enabling web booking.
 - Web booking submissions always require merchant confirmation. App bookings follow each time slot's instant-confirmation or approval setting.
-- Merchants can use the iOS/iPadOS or Android app. The website and web booking pages are available in a browser; the website is not a desktop merchant-management app.
+- BookingYou is available on iOS, iPadOS and Android. The app and web booking flow have 15 language options, including Hong Kong and Taiwan variants of Traditional Chinese.
+- Merchants can export high-resolution QR booking cards in five designs and three aspect ratios. Only share the public shop link. Each customer keeps their personal booking link private.
 - Contact: contact@bookingyou.app
 
 ## Product pages
@@ -23,6 +24,52 @@
 - [Vietnamese](https://bookingyou.app/vi/): Product information in Vietnamese.
 - [Web booking guide](https://bookingyou.app/#web-booking): How customers submit bookings.
 - [Plans](https://bookingyou.app/#plans): Free core features and planned Pro status.
+
+## QR booking for shops
+
+How to create a card, choose print or social formats and check availability.
+
+- [掃碼預約教學](https://bookingyou.app/qr-booking/)
+- [QR booking guide](https://bookingyou.app/en/qr-booking/)
+- [扫码预约指南](https://bookingyou.app/zh-cn/qr-booking/)
+- [QRコード予約の始め方](https://bookingyou.app/ja/qr-booking/)
+- [QR 예약 가이드](https://bookingyou.app/ko/qr-booking/)
+- [Panduan tempahan QR](https://bookingyou.app/ms/qr-booking/)
+- [คู่มือจองด้วย QR Code](https://bookingyou.app/th/qr-booking/)
+- [Hướng dẫn đặt lịch bằng QR](https://bookingyou.app/vi/qr-booking/)
+
+## BookingYou and BOOKING-POS
+
+- [App comparison](https://bookingyou.app/apps/en/#products) and [interactive demonstration](https://bookingyou.app/apps/en/#interactive-demo).
+- [BOOKING-POS features](https://bookingyou.app/apps/en/#features) include offline sales, inventory, invoicing and reporting. Features depend on the selected plan.
+- [Mobile subscription plans](https://bookingyou.app/apps/en/#pricing) include a 14-day full-feature trial. The US App Store reference prices below are in USD. Check the product page for release status.
+- [BOOKING-POS privacy policy](https://qosmio77.github.io/booking-pos-legal/privacy.html).
+
+| BOOKING-POS | USD per month | USD per year |
+| --- | ---: | ---: |
+| Starter | 6.99 | 69.99 |
+| Salon | 11.99 | 119.99 |
+| Retail | 11.99 | 119.99 |
+| Pro | 14.99 | 149.99 |
+| Flagship | 22.99 | 249.99 |
+
+### App comparison by language
+
+- [繁體中文（香港）](https://bookingyou.app/apps/)
+- [繁體中文（台灣）](https://bookingyou.app/apps/zh-tw/)
+- [简体中文](https://bookingyou.app/apps/zh-cn/)
+- [English](https://bookingyou.app/apps/en/)
+- [日本語](https://bookingyou.app/apps/ja/)
+- [한국어](https://bookingyou.app/apps/ko/)
+- [Español](https://bookingyou.app/apps/es/)
+- [Français](https://bookingyou.app/apps/fr/)
+- [Deutsch](https://bookingyou.app/apps/de/)
+- [Português](https://bookingyou.app/apps/pt/)
+- [Italiano](https://bookingyou.app/apps/it/)
+- [Bahasa Melayu](https://bookingyou.app/apps/ms/)
+- [ไทย](https://bookingyou.app/apps/th/)
+- [Tiếng Việt](https://bookingyou.app/apps/vi/)
+- [Bahasa Indonesia](https://bookingyou.app/apps/id/)
 
 ## Industry booking guides
 

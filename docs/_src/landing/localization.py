@@ -26,8 +26,11 @@ IMAGE_NOTES={
 def payload(code):
  from strings import L
  from landing.compact_home import TEXT
+ from landing.search import HOME
  data=json.loads((ROOT/'locales'/f'{code}.json').read_text())
  data['map'].update(dict(zip(TEXT['zh'],TEXT[code])))
+ data['map'][HOME['zh'].gallery]=HOME[code].gallery
+ data['map'][HOME['zh'].gallery_note]=HOME[code].gallery_note
  extra={
  'en':['Beauty & hair','Tutoring & classes','Customer booking & sharing'],
  'zh-CN':['美容・美发','补习・教学','客户使用・分享预约'],
@@ -68,6 +71,7 @@ def localize_assets(value,loc):
 
 def build_remaining():
  from landing.recent_posts import insert_recent_posts
+ from landing.search import apply as apply_search
  from landing.hero_carousel import configure as configure_hero
  original=html.parse(str(DOCS/'index.html')).getroot()
  for code in EXTRA:
@@ -127,6 +131,7 @@ def build_remaining():
    source=localize_assets(localize_js(source,mapping),loc)
    name='landing-'+hashlib.sha256(source.encode()).hexdigest()[:12]+'.js'
    (DOCS/'assets'/name).write_text(source);script.set('src','assets/'+name)
+  apply_search(doc,code)
   insert_recent_posts(doc,code)
   destination=DOCS/loc['path'];destination.mkdir(parents=True,exist_ok=True)
   (destination/'index.html').write_text(html.tostring(doc,encoding='unicode',doctype='<!doctype html>'))

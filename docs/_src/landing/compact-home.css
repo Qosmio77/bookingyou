@@ -34,3 +34,11 @@ main #posts .content-panel h3{font-size:18px;color:#123b58;margin:0 0 16px}
  main #faq .faq-grid{grid-template-columns:1fr;gap:8px}
  .content-tabs{gap:7px}.content-tabs button{font-size:12px;padding:10px 13px}
 }
+
+#web-booking .qr-guide-link{display:inline-block;margin-top:12px;padding-block:7px;color:#00695e;text-decoration:underline;text-underline-offset:4px;font-weight:700;overflow-wrap:anywhere}
+#pricing .fact strong{display:flex;align-items:baseline;justify-content:center;gap:.12em;flex-wrap:wrap}
+
+@media (max-width: 480px) {
+  #app-screens .section-heading .text-link{white-space:normal;gap:12px;max-width:100%;overflow-wrap:anywhere}
+  .hero-promises{flex-wrap:wrap}
+}

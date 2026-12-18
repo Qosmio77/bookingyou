@@ -11,8 +11,8 @@ h1>span:last-child{display:block}
 .language-menu a{display:block;padding:8px 12px;border-radius:8px;white-space:nowrap}
 .language-menu a:hover,.language-menu a[aria-current]{background:#e8f5f2;color:var(--teal)}
 @media(max-width:620px){.nav{flex-wrap:wrap}.language-menu>div{max-height:65vh;overflow:auto}}
-/* Some locale headers wrap to two rows; anchored headings must stay visible. */
-@media(max-width:620px){html{scroll-padding-top:140px}}
+/* The guide link remains in the breadcrumb on narrow screens. */
+@media(max-width:620px){.bar .nav>a:first-child{display:none}.bar{min-height:68px}}
 /* The full service catalogue lives on the guide hub, not the homepage. */
 .industry-catalogue{background:linear-gradient(120deg,#edf5ff,#eff9f5)}
 .industry-head{display:flex;gap:24px;justify-content:space-between;align-items:start;margin-bottom:28px}
@@ -41,3 +41,12 @@ h1>span:last-child{display:block}
 .facts-links{display:flex;gap:16px 28px;flex-wrap:wrap;margin:24px 0 0}
 .facts-links a{color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:620px){.product-facts dl{grid-template-columns:1fr}.product-facts dl>div{padding:17px 19px}}
+
+/* Deep links are ordinary anchors and work without JavaScript. */
+.jump-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px;font-size:14px}
+.jump-links a,.catalogue-guide{display:inline-block;padding:9px 0;color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.catalogue-guide{display:block;margin:0 20px 10px;font-size:14px;border-top:1px solid var(--line)}
+.industry-card:target{border-color:var(--teal);box-shadow:0 0 0 2px #008f8030}
+h1,h1>span:last-child{white-space:normal;text-wrap:balance}
+:lang(ja) h1>span:last-child{white-space:pre-line;line-break:strict}
+@media(max-width:620px){.jump-links{gap:0 16px}.actions{gap:10px 14px}.actions .secondary{font-size:14px}}

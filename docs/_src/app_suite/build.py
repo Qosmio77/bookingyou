@@ -1,4 +1,5 @@
 """Generate the multilingual app series and link to it from BookingYou."""
+from decimal import Decimal
 from html import escape
 import json
 from pathlib import Path
@@ -6,6 +7,9 @@ import re
 from string import Template
 from xml.etree import ElementTree as ET
 
+from PIL import Image
+
+from app_suite.metadata import OG_LOCALES, page_data
 from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS
 
 HERE = Path(__file__).resolve().parent
@@ -89,13 +93,39 @@ def screenshot(locale, device, scene, alt, *, lazy=False, attrs=''):
             f'decoding="async" {loading} {attrs}>')
 
 
+def build_icon_previews():
+    """Serve the 30–56 px UI icons at up to 3× density. Keep original files for sharing."""
+    folder = DOCS / ASSETS.strip('/')
+    for name, source in (('bookingyou-icon', 'bookingyou-icon.png'), ('app-icon', 'app-icon-1024.png')):
+        with Image.open(folder / source) as icon:
+            icon.resize((168, 168), Image.Resampling.LANCZOS).save(folder / f'{name}-168.png', optimize=True)
+
+
+def compare_prices(locale):
+    """Make both billing terms comparable and readable even with scripting disabled."""
+    def price(amount):
+        value = format(amount, '.2f')
+        label = value.replace('.', ',') if locale in {'de', 'es', 'fr', 'id', 'it', 'pt', 'vi'} else value
+        return f'<td><data value="{value}">{label}</data></td>'
+
+    rows = []
+    for name, monthly, annual, *_ in PLANS:
+        month, year = Decimal(monthly), Decimal(annual)
+        rows.append(f'<tr><th scope="row">{escape(name)}</th>'
+                    f'{price(month)}{price(year)}{price(12 * month - year)}</tr>')
+    return ''.join(rows)
+
+
 def localized_page(locale):
     model = translations(locale)
     raw = model['ui']
     hero_separator = '' if locale.startswith(('zh-', 'ja')) else ' '
     pos_media = image_locale(locale, ('zh-HK', 'en'))
     booking_media = image_locale(locale, BOOKING_HOMES)
-    home = BOOKING_HOMES.get(locale, BOOKING_HOMES['zh-HK' if locale == 'zh-TW' else 'en'])
+    home_locale = locale if locale in BOOKING_HOMES else 'zh-HK' if locale == 'zh-TW' else 'en'
+    home = BOOKING_HOMES[home_locale]
+    guide_language = (f' <span lang="{home_locale}">({escape(NATIVE_NAMES[home_locale])})</span>'
+                      if locale != home_locale else '')
     labels = dict(zip(FRAMES, model['frames'], strict=True))
     t = {key: escape(value) for key, value in raw.items() if isinstance(value, str)}
 
@@ -110,7 +140,7 @@ def localized_page(locale):
         f'<button type="button" class="hardware {device}" data-zoom aria-label="{t["zoom"]}: {label}"'
         + (' hidden' if device == 'iphone' else '') + '>'
         + screenshot(pos_media, device, 'checkout', f'{label} · {labels["checkout"]}',
-                     attrs=f'data-screen="{device}"')
+                     lazy=device == 'iphone', attrs=f'data-screen="{device}"')
         + '</button>'
         for device, label in (('ipad', 'iPad'), ('iphone', 'iPhone'))
     )
@@ -179,6 +209,8 @@ def localized_page(locale):
     )
     return Template((HERE / 'page.html').read_text(encoding='utf-8')).substitute(
         **t, lang=locale, home=home, pos_media=pos_media, locale_current=escape(NATIVE_NAMES[locale]),
+        og_locale=OG_LOCALES[locale], guide_language=guide_language, price_rows=compare_prices(locale),
+        structured_data=page_data(base=BASE, assets=ASSETS, locale=locale, model=model, home=home, pos_media=pos_media),
         all_language_links=all_locale_html, pos_note=media_note(pos_media), booking_note=media_note(booking_media), canonical=BASE + PAGES[locale], alternate=alternate,
         social_image=BASE + ASSETS + '/app-icon-1024.png', nav_links=nav_html, language_links=locale_html,
         hero_title=escape(hero_separator.join(raw['hero'])),
@@ -249,7 +281,6 @@ def extend_sitemap():
     for page in PAGES.values():
         entry = ET.SubElement(root, f'{{{sm}}}url')
         ET.SubElement(entry, f'{{{sm}}}loc').text = BASE + page
-        ET.SubElement(entry, f'{{{sm}}}lastmod').text = '2026-12-08'
         for code, route in {**PAGES, 'x-default': PAGES['zh-HK']}.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=BASE + route)
     ET.indent(tree, space='  ')
@@ -257,6 +288,7 @@ def extend_sitemap():
 
 
 def build():
+    build_icon_previews()
     for locale, route in PAGES.items():
         folder = DOCS / route.strip('/')
         folder.mkdir(parents=True, exist_ok=True)

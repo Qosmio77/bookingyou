@@ -1,4 +1,4 @@
-"""Build useful bilingual industry guides and extend sitemap idempotently."""
+"""Build multilingual industry guides and extend sitemap idempotently."""
 from pathlib import Path
 from html import escape as e
 import hashlib, json
@@ -6,7 +6,9 @@ from lxml import html
 from PIL import Image
 from xml.etree import ElementTree as ET
 from .content import GUIDES
-from .scope import COPY as SCOPE, EDITORIAL_DATE, INDUSTRY_IDS
+from .scope import COPY as SCOPE, EDITORIAL_DATE, INDUSTRY_IDS, NAV
+from app_suite.content import PAGES as APP_PAGES
+from booking_guide.copy import COPY as QR_COPY
 from landing.localization import LOCALES, EXTRA, payload, translated
 from landing.compact_home import catalogue
 from landing.analytics import inject_analytics
@@ -23,7 +25,7 @@ for code,data in TRANSLATIONS.items():
  UI[code].update(lang=LOCALES[code]['language'],home='/'+LOCALES[code]['path'])
  for guide in GUIDES:guide[code]=data['guides'][guide['slug']]
 
-if set(SCOPE) != set(UI):
+if set(SCOPE) != set(UI) or set(NAV) != set(UI):
  raise ValueError('Industry scope copy must cover every supported locale')
 
 def tx(lang,zh,ja):
@@ -31,21 +33,43 @@ def tx(lang,zh,ja):
 
 def language_menu(lang,slug):
  links=''.join(f'<a href="{route(code,slug)}" lang="{loc["language"]}" hreflang="{loc["language"]}"'+(' aria-current="page"' if code==lang else '')+f'>{loc["name"]}</a>' for code,loc in LOCALES.items())
- return f'<details class="language-menu"><summary aria-label="Language">{LOCALES[lang]["name"]} ▾</summary><div>{links}</div></details>'
+ return f'<details class="language-menu"><summary>{LOCALES[lang]["name"]}<span aria-hidden="true"> ▾</span></summary><div>{links}</div></details>'
 
 def route(lang,slug=''):
  return UI[lang]['home']+'industries/'+(slug+'/' if slug else '')
 
-def picture(g,loading='lazy'):
- return f'<img src="/preview-assets/industry-{g["image"]}-v8.webp" width="600" height="600" alt="" loading="{loading}">'
+# Related tutorials sit next to the examples they explain. Other categories
+# remain example services, not standalone pages or extra app features.
+GUIDE_GROUPS={
+ 'beauty-hair':'beauty-personal-care', 'nail-studios':'beauty-personal-care',
+ 'personal-training':'fitness-sports', 'tutoring-classes':'education-training',
+ 'pet-grooming':'pet-services',
+}
 
-def shell(lang,title,description,slug,body,css,faqs=None):
- u=UI[lang];other='ja' if lang=='zh' else 'zh';url=BASE+route(lang,slug)
+def last_modified(lang,slug):
+ # Content dates only. Rebuilding does not imply another editorial update.
+ return max([EDITORIAL_DATE]+[g[lang].get('lastmod','') for g in GUIDES
+                              if not slug or g['slug']==slug])
+
+def shortcuts(lang,guide=False):
+ items=[('services','menu'),('booking-facts','rules'),('faq','faq')] if guide else [
+        ('guides','guides'),('who','catalogue'),('booking-facts','rules')]
+ links=''.join(f'<a href="#{target}">{e(NAV[lang][key])}</a>' for target,key in items)
+ return f'<nav class="jump-links" aria-labelledby="guide-title">{links}</nav>'
+
+def picture(g,loading='lazy',alt=''):
+ priority=' fetchpriority="high"' if loading=='eager' else ''
+ return f'<img src="/preview-assets/industry-{g["image"]}-v8.webp" width="650" height="650" alt="{e(alt)}" loading="{loading}"{priority}>'
+
+def shell(lang,title,description,slug,body,css,faqs=None,groups=None):
+ u=UI[lang];url=BASE+route(lang,slug)
+ modified=last_modified(lang,slug)
  guide=next((item for item in GUIDES if item['slug']==slug),None)
  share_image=BASE+('/preview-assets/industry-'+guide['image']+'-v8.webp' if guide else '/assets/logo.png')
+ image_alt=e(guide[lang]['name']+' · '+u['photo']) if guide else 'BookingYou'
  page={
   '@type':'WebPage' if guide else 'CollectionPage','@id':url+'#webpage','url':url,
-  'name':title,'description':description,'inLanguage':u['lang'],
+  'name':title,'description':description,'inLanguage':u['lang'],'dateModified':modified,
   'isPartOf':{'@id':BASE+'/#website'},'publisher':{'@id':BASE+'/#organization'},
   'about':{'@id':BASE+'/#app'},'breadcrumb':{'@id':url+'#breadcrumb'},
  }
@@ -70,12 +94,17 @@ def shell(lang,title,description,slug,body,css,faqs=None):
  if not guide:
   list_id=url+'#guides'
   page['mainEntity']={'@id':list_id}
-  graph.append({'@type':'ItemList','@id':list_id,'numberOfItems':len(GUIDES),
+  graph.append({'@type':'ItemList','@id':list_id,'name':NAV[lang]['guides'],'numberOfItems':len(GUIDES),
                 'itemListElement':[{'@type':'ListItem','position':i,'name':g[lang]['name'],
                                     'url':BASE+route(lang,g['slug'])} for i,g in enumerate(GUIDES,1)]})
+  # The guides and the industry directory are different visible lists.
+  # A service example must never be advertised as an offer, rating or client.
+  page['mentions']={'@id':url+'#who'}
+  graph.append({'@type':'ItemList','@id':url+'#who','name':NAV[lang]['catalogue'],
+                'numberOfItems':len(groups),'itemListElement':groups})
  data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')
  alts=''.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{BASE+route(l,slug)}">' for l in UI)+f'<link rel="alternate" hreflang="x-default" href="{BASE+route("zh",slug)}">'
- page=f'''<!doctype html><html lang="{u['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}｜BookingYou</title><meta name="description" content="{e(description,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">{alts}<link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/{css}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title,quote=True)}｜BookingYou"><meta property="og:description" content="{e(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{share_image}"><meta property="og:site_name" content="BookingYou"><meta name="twitter:card" content="{'summary_large_image' if guide else 'summary'}"><meta name="twitter:image" content="{share_image}"><script type="application/ld+json">{data}</script></head><body><a class="skip" href="#main">{u['skip']}</a><header class="top"><div class="wrap bar"><a class="logo" href="{u['home']}"><img src="/assets/logo.png" width="35" height="35" alt=""><span>Booking<em>You</em></span></a><nav class="nav" aria-label="{u['hub']}"><a href="{route(lang)}">{u['hub']}</a><a class="optional" href="{u['home']}#app-screens">App</a>{language_menu(lang,slug)}<a class="cta" href="#download">{u['start']}</a></nav></div></header><main id="main">{body}</main><footer class="footer"><div class="wrap"><span>© 2026 BookingYou</span><nav><a href="{u['home']}about/">{u['about']}</a><a href="/privacy/">{u['privacy']}</a><a href="/terms/">{u['terms']}</a><a href="mailto:contact@bookingyou.app">contact@bookingyou.app</a></nav></div></footer></body></html>'''
+ page=f'''<!doctype html><html lang="{u['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}｜BookingYou</title><meta name="description" content="{e(description,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">{alts}<link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/{css}"><meta property="og:type" content="website"><meta property="og:locale" content="{LOCALES[lang]['og']}"><meta property="og:title" content="{e(title,quote=True)}｜BookingYou"><meta property="og:description" content="{e(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{share_image}"><meta property="og:image:alt" content="{image_alt}"><meta property="og:site_name" content="BookingYou"><meta name="twitter:card" content="{'summary_large_image' if guide else 'summary'}"><meta name="twitter:image" content="{share_image}"><meta name="twitter:image:alt" content="{image_alt}"><script type="application/ld+json">{data}</script></head><body><a class="skip" href="#main">{u['skip']}</a><header class="top"><div class="wrap bar"><a class="logo" href="{u['home']}"><img src="/assets/logo.png" width="35" height="35" alt=""><span>Booking<em>You</em></span></a><nav class="nav" aria-label="{u['hub']}"><a href="{route(lang)}">{u['hub']}</a><a class="optional" href="{u['home']}#app-screens">{tx(lang,'App 畫面','アプリ画面')}</a>{language_menu(lang,slug)}<a class="cta" href="#download">{u['start']}</a></nav></div></header><main id="main">{body}</main><footer class="footer"><div class="wrap"><span>© 2026 BookingYou · {e(NAV[lang]['updated'])} <time datetime="{modified}">{modified}</time></span><nav><a href="{u['home']}about/">{u['about']}</a><a href="/privacy/">{u['privacy']}</a><a href="/terms/">{u['terms']}</a><a href="mailto:contact@bookingyou.app">contact@bookingyou.app</a></nav></div></footer></body></html>'''
 
  doc=html.document_fromstring(page)
  for heading in doc.xpath('//main//h2[not(ancestor::a)]'):
@@ -100,22 +129,31 @@ def product_facts(lang):
  """A visible, localized comparison of the product's actual booking rules."""
  copy=SCOPE[lang];home=UI[lang]['home']
  facts=''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label,value in copy['facts'])
- return f'''<section class="section product-facts" id="booking-facts"><div class="wrap"><h2>{e(copy['facts_heading'])}</h2><dl>{facts}</dl><p class="facts-links"><a href="{home}#plans">{e(copy['plans'])} →</a><a href="{home}#web-booking">{e(copy['web'])} →</a></p></div></section>'''
+ return f'''<section class="section product-facts" id="booking-facts"><div class="wrap"><h2>{e(copy['facts_heading'])}</h2><dl>{facts}</dl><p class="facts-links"><a href="{home}#plans">{e(copy['plans'])} →</a><a href="{home}#web-booking">{e(copy['web'])} →</a><a href="{home}qr-booking/">{e(QR_COPY[lang].label)} →</a><a href="{APP_PAGES[LOCALES[lang]['source']]}#booking-pos">{e(NAV[lang]['apps'])} →</a></p></div></section>'''
 
 def enrich_catalogue(lang, markup):
- """Add one practical example to each existing, localized industry card."""
+ """Derive the directory and its schema from the same localized cards."""
  doc=html.fromstring(markup)
+ doc.xpath('./div[@data-lang]')[0].set('data-lang',lang)
+ groups=[]
  cards=doc.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," industry-card ")]')
  examples=SCOPE[lang]['scenarios']
  if len(cards)!=len(INDUSTRY_IDS) or len(examples)!=len(INDUSTRY_IDS):
   raise ValueError(f'Unexpected industry catalogue or examples for {lang}')
- for card,identifier,example in zip(cards,INDUSTRY_IDS,examples):
+ for position,(card,identifier,example) in enumerate(zip(cards,INDUSTRY_IDS,examples),1):
   card.set('id','industry-'+identifier)
   title=card.xpath('./summary/*[contains(concat(" ",normalize-space(@class)," ")," industry-title ")]')
   if len(title)!=1:raise ValueError(f'Unexpected industry title in {lang}: {identifier}')
   element=html.Element('span',{'class':'industry-context'});element.text=example
   title[0].append(element)
- return html.tostring(doc,encoding='unicode')
+  groups.append({'@type':'ListItem','position':position,'name':title[0].findtext('b'),
+                 'description':example,'url':BASE+route(lang)+'#'+card.get('id')})
+  for g in GUIDES:
+   if GUIDE_GROUPS[g['slug']]!=identifier:continue
+   link=html.Element('a',{'class':'catalogue-guide','href':route(lang,g['slug'])})
+   link.text=g[lang]['title']+' →'
+   card.append(link)
+ return html.tostring(doc,encoding='unicode'),groups
 
 def build():
  css_text=(ROOT/'style.css').read_text()+'\n'+(ROOT.parent/'landing/section-titles.css').read_text();css='industry-guides-'+hashlib.sha256(css_text.encode()).hexdigest()[:12]+'.css';(DOCS/'assets'/css).write_text(css_text)
@@ -127,19 +165,19 @@ def build():
    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in c['faqs'])
    related=''.join(f'<a href="{route(lang,x["slug"])}">{picture(x)}<span>{e(x[lang]["name"])} →</span></a>' for x in GUIDES if x!=g)
    shot=LOCALES[lang]['source']
-   body=f'''<section class="hero"><div class="wrap">{crumb(lang,c['name'])}<div class="hero-grid"><div><h1><span class="eyebrow">{e(c['title'])}</span> <span>{e(c['headline'])}</span></h1><p class="intro">{e(c['intro'])}</p><div class="actions"><a class="cta" href="#download">{u['start']}</a><a class="secondary" href="#customer">{u['flow']} ↓</a></div><p class="promise">{u['promise']}</p></div><figure>{picture(g,'eager')}<figcaption>{u['photo']}</figcaption></figure></div></div></section>
+   body=f'''<section class="hero"><div class="wrap">{crumb(lang,c['name'])}<div class="hero-grid"><div><h1 id="guide-title"><span class="eyebrow">{e(c['title'])}</span> <span>{e(c['headline'])}</span></h1><p class="intro">{e(c['description'])}</p><div class="actions"><a class="cta" href="#download">{u['start']}</a><a class="secondary" href="#customer">{u['flow']} ↓</a></div><p class="promise">{u['promise']}</p>{shortcuts(lang,guide=True)}</div><figure>{picture(g,'eager',c['name'])}<figcaption>{u['photo']}</figcaption></figure></div></div></section>
 <section class="section" id="challenges"><div class="wrap"><div class="section-head"><p class="eyebrow">{e(c['name'])}</p><h2>{u['pain']}</h2></div><div class="pain-grid">{pains}</div></div></section>
 
 <section class="section workflow" id="customer"><div class="wrap flow-layout"><div class="flow-copy"><p class="eyebrow">01 / {tx(lang,'客人預約','お客様の操作')}</p><h2>{u['customer']}</h2>{steps(c['customer'])}</div><figure class="shot"><a href="/assets/webbook/{shot}-2.jpg" aria-label="{tx(lang,'查看完整預約畫面','予約画面を拡大')}"><img src="/assets/webbook/{shot}-2.jpg" loading="lazy" alt="{tx(lang,'客人選擇日期及預約時間','お客様が予約日時を選択')}"></a><figcaption>{u['customer_note']}</figcaption></figure></div></section>
 <section class="section" id="merchant"><div class="wrap"><div class="flow-layout reverse"><div class="flow-copy"><p class="eyebrow">02 / {tx(lang,'商戶管理','お店の操作')}</p><h2>{u['merchant']}</h2>{steps(c['merchant'])}</div><figure class="shot"><a href="/assets/deck-dashboard.png" aria-label="{tx(lang,'查看完整商戶畫面','お店の画面を拡大')}"><img src="/assets/deck-dashboard.png" loading="lazy" alt="{tx(lang,'BookingYou 商戶管理首頁','BookingYou お店の管理ホーム')}"></a><figcaption>{u['merchant_note']}</figcaption></figure></div><aside class="status"><h3>{u['status']}</h3><p>{u['status_note']}</p></aside></div></section>
 <section class="section services" id="services"><div class="wrap"><h2>{u['services']}</h2><div class="service-grid">{services}</div><p class="note">{u['service_note']}</p></div></section>
-{product_facts(lang)}<section class="section workflow" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{u['faq']}</h2>{faq}</div></div></section><section class="section" id="related"><div class="wrap"><h2>{u['related']}</h2><div class="related">{related}</div></div></section>{download(lang)}'''
+{product_facts(lang)}<section class="section workflow" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{u['faq']}</h2>{faq}</div></div></section><section class="section" id="related"><div class="wrap"><h2>{u['related']}</h2><div class="related">{related}</div><a class="industry-hub-link" href="{route(lang)}#industry-{GUIDE_GROUPS[slug]}">{e(NAV[lang]['catalogue'])} →</a></div></section>{download(lang)}'''
    dest=DOCS/route(lang,slug).strip('/');dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(shell(lang,c['title'],c['description'],slug,body,css,c['faqs']))
-  cards=''.join(f'<a class="hub-card" href="{route(lang,g["slug"])}">{picture(g)}<div><h2>{e(g[lang]["name"])}</h2><p>{e(g[lang]["intro"])}</p><span>{u["read"]}</span></div></a>' for g in GUIDES)
-  catalog=enrich_catalogue(lang,catalogue(lang,(ROOT.parent/'landing/template.html').read_text(),TRANSLATIONS[lang]['map'] if lang in EXTRA else None))
+  cards=''.join(f'<a class="hub-card" href="{route(lang,g["slug"])}">{picture(g,"eager" if i==0 else "lazy")}<div><h2>{e(g[lang]["name"])}</h2><p>{e(g[lang]["intro"])}</p><span>{u["read"]}</span></div></a>' for i,g in enumerate(GUIDES))
+  catalog,groups=enrich_catalogue(lang,catalogue(lang,(ROOT.parent/'landing/template.html').read_text(),TRANSLATIONS[lang]['map'] if lang in EXTRA else None))
   copy=SCOPE[lang]
-  body=f'<section class="hero"><div class="wrap">{crumb(lang)}<h1>{e(copy["title"])}</h1><p class="intro">{e(copy["intro"])}</p></div></section><section class="section"><div class="wrap hub-grid">{cards}</div></section>{catalog}{product_facts(lang)}{download(lang)}'
-  dest=DOCS/route(lang).strip('/');dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(shell(lang,copy['page_title'],copy['intro'],'',body,css))
+  body=f'<section class="hero"><div class="wrap">{crumb(lang)}<h1 id="guide-title">{e(copy["title"])}</h1><p class="intro">{e(copy["intro"])}</p>{shortcuts(lang)}</div></section><section class="section" id="guides"><div class="wrap hub-grid">{cards}</div></section>{catalog}{product_facts(lang)}{download(lang)}'
+  dest=DOCS/route(lang).strip('/');dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(shell(lang,copy['page_title'],copy['intro'],'',body,css,groups=groups))
  extend_sitemap()
  print(f'Built {len(UI)*len(GUIDES)} industry guides and {len(UI)} language hubs')
 
@@ -152,15 +190,7 @@ def extend_sitemap():
  for slug in ['']+[g['slug'] for g in GUIDES]:
   for lang in UI:
    entry=ET.SubElement(root,'{'+ns+'}url');ET.SubElement(entry,'{'+ns+'}loc').text=BASE+route(lang,slug)
-   # Dates reflect substantive editorial updates, not the time the site is built.
-   if slug:
-    lastmod=next(g for g in GUIDES if g['slug']==slug)[lang].get('lastmod')
-   else:
-    lastmod=max((g[lang].get('lastmod','') for g in GUIDES),default='')
-   # Every guide and hub contains the newly edited booking facts; hubs also
-   # contain localized industry examples.  This is an editorial date, not a build date.
-   lastmod=max(lastmod or '',EDITORIAL_DATE)
-   if lastmod:ET.SubElement(entry,'{'+ns+'}lastmod').text=lastmod
+   ET.SubElement(entry,'{'+ns+'}lastmod').text=last_modified(lang,slug)
    for alt in UI:ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang=UI[alt]['lang'],href=BASE+route(alt,slug))
    ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang='x-default',href=BASE+route('zh',slug))
  ET.indent(tree,space='  ');tree.write(path,encoding='utf-8',xml_declaration=True)

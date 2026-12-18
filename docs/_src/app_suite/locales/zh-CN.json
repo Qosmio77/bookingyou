@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "BookingYou 应用系列｜预约管理与 BOOKING-POS 收银",
-    "description": "BookingYou 管理预约及排期，BOOKING-POS 处理离线结帐、进销存、损益及预测。",
+    "title": "BookingYou 在线预约系统与 BOOKING-POS 离线收银｜功能和价格",
+    "description": "BookingYou 让顾客扫码提交预约，由商家确认，基础功能免费，不收预约佣金。BOOKING-POS 支持离线收银、进销存和盈亏预测。在线体验并比较五个方案的美元月费与年费。",
     "language": "切换语言",
     "media_note": "截图语言",
     "skip": "跳到主要内容",
@@ -17,7 +17,7 @@
       "从预约到收银，",
       "再到盈亏分析。"
     ],
-    "intro": "用 BookingYou 管理预约和日程。BOOKING-POS 支持离线收银、库存管理、日结和盈亏预测。",
+    "intro": "用 BookingYou 接收在线预约，免预约佣金。顾客到店后，用 BOOKING-POS 离线收银、管理库存、查看盈亏。",
     "demo": "iPad 演示",
     "try_demo": "立即在线试用 Demo",
     "interactive_demo": "在线互动体验",
@@ -88,7 +88,7 @@
     "privacy_title": "经营数据保留在您的设备上。",
     "privacy_body": "BOOKING-POS 在本机管理经营数据，且不收集经营数据。您可以导出 JSON 备份。",
     "languages_title": "界面和单据支持 15 种语言",
-    "pricing_title": "方案及价格",
+    "pricing_title": "BOOKING-POS 方案和价格",
     "mobile_plan": "iOS／iPadOS／Android 移动应用",
     "mobile_trial": "五个方案均有 14 天全功能免费试用，试用期间不必预先扣费。",
     "billing": "移动套餐收费周期",
@@ -104,7 +104,12 @@
     "support": "BOOKING-POS 支援",
     "privacy": "隐私政策",
     "terms": "使用条款",
-    "back": "返回 BookingYou 官网"
+    "back": "返回 BookingYou 官网",
+    "demo_steps": "选择语言、行业、功能和方案，用示例数据体验开单、打印收据和日结。切换方案即可比较功能，无需付款。",
+    "compare_prices": "比较月费、年费及全年节省金额",
+    "savings": "全年节省",
+    "guides": "查看 BookingYou 各行业预约示例",
+    "plan_name": "方案"
   },
   "frames": [
     "结帐主界面及 SKU 历史售价",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "用 BookingYou 接收预约，必须同时使用 BOOKING-POS 吗？",
+      "两款应用可以独立使用。BookingYou 用于安排和确认预约，BOOKING-POS 用于开单和结算。预约和销售记录分别管理。"
+    ],
+    [
+      "顾客扫码预约需要安装应用吗？",
+      "无需安装。顾客在浏览器中打开 BookingYou 链接，选择服务和时段，填写资料后提交。网页预约须经商家确认才生效。"
+    ],
+    [
+      "BOOKING-POS 的 Salon、Retail 和 Flagship 该怎么选？",
+      "需要计算员工佣金可选 Salon。需要采购单和库存出入审计可选 Retail。如果两者都需要，或想查看盈亏和现金流预测，可选 Flagship。"
+    ],
     [
       "没有网络时可以收银和查看报表吗？",
       "可以。BOOKING-POS 的结帐、进销存、报表及损益分析使用本机数据库。"

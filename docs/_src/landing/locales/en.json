@@ -271,7 +271,6 @@
     "45分 · 個別指導": "45 min · Individual coaching",
     "60 分鐘 · 一對一服務": "60 minutes · One-to-one service",
     "60 分鐘 · 一對一課堂": "60 minutes · One-to-one lesson",
-    "8 種介面語言": "8 interface languages",
     "90 分鐘 · 美甲服務": "90 minutes · Nail service",
     "App 內預約可按時段選即時確認或審批；網頁預約仍需商戶確認。": "In-app bookings can use instant confirmation or approval by time slot; web bookings still require merchant confirmation.",
     "App 展示素材；店舖、日期及金額為畫面示例。實際版面以使用中的 App 為準。": "App promotional screens; shops, dates and amounts are examples. Refer to the app you are using for the current interface.",
@@ -413,7 +412,6 @@
     "提交申請 → 商戶確認 → 預約成立": "Submit a request → Merchant confirms → Booking confirmed",
     "搵到啱你嘅店": "Find the right shop for you",
     "搵店及服務": "Find shops and services",
-    "支援繁中、英文、簡中、日文、韓文、馬來文、泰文及越南文，按需要切換。": "Switch between Traditional Chinese, English, Simplified Chinese, Japanese, Korean, Malay, Thai and Vietnamese.",
     "收到電話、私訊或上門預約後，商戶可以自行加入記錄，同網上預約放喺同一個日曆管理。": "After receiving a phone, direct-message or walk-in booking, merchants can add it to the same calendar as online bookings.",
     "收費": "Pricing",
     "放大商戶管理首頁": "Enlarge the merchant dashboard",
@@ -521,7 +519,7 @@
       "title": "Booking system for beauty and hair salons",
       "headline": "Treatments and haircuts in progress.\nBookings kept in order.",
       "intro": "One customer needs two hours for colour; another only wants a haircut. Beauty treatments have different preparation needs too. BookingYou brings services, durations and bookings together. Customers request a suitable time, and you confirm it around the day’s schedule.",
-      "description": "How can beauty and hair salons manage bookings with BookingYou? Explore service durations, web bookings without the app, and how merchants review pending requests, notes and rescheduling.",
+      "description": "With BookingYou, salons set a duration for each haircut, colour consultation or facial. Clients request a time without an app and the salon confirms.",
       "pains": [
         [
           "No free hand to answer messages during a service",
@@ -605,7 +603,7 @@
       "title": "Booking system for nail studios",
       "headline": "Removal, plain colour or nail art.\nAllow the right time for every style.",
       "intro": "A customer books plain colour, then arrives needing removal and an intricate design. It is a familiar challenge for nail studios. Make the scope clear when customers choose a service, and review notes before confirming so the schedule reflects the work involved.",
-      "description": "A booking guide for nail studios: set up removal, plain colour and design services, let customers choose a time through your link, and review notes and durations before confirming in one place.",
+      "description": "A nail studio can list a 60-minute manicure or 90 minutes with gel removal on BookingYou. Check the client’s notes before confirming the web request.",
       "pains": [
         [
           "You do not know whether removal is needed",
@@ -689,7 +687,7 @@
       "title": "Booking system for personal trainers and fitness studios",
       "headline": "Keep sessions clearly scheduled.\nFocus on coaching each one well.",
       "intro": "Trials, regular training and small-group sessions need different capacities and arrangements. Working across locations also takes travel time. BookingYou lets clients submit their own requests, then you check the day’s timetable and confirm, leaving more room to discuss their training.",
-      "description": "How can personal trainers manage trials and training bookings? Learn how clients choose slots, how coaches review pending and confirmed sessions, and how to set capacity and allow travel time.",
+      "description": "Personal trainers can set capacity for trials and group classes in BookingYou. Check the venue and allow travel time before confirming web requests.",
       "pains": [
         [
           "Every client asks whether tonight is available",
@@ -773,7 +771,7 @@
       "title": "Booking system for tutors and teaching studios",
       "headline": "Trials, regular lessons and make-ups.\nEvery lesson clearly arranged.",
       "intro": "Parents book trials for their children, students change make-up lesson times, and teachers need room to prepare. BookingYou brings each lesson request and its status together, so you can check the subject, level and time before confirming.",
-      "description": "A booking guide for tutors and teaching studios: how parents or students choose trials, submit details and wait for confirmation, and how teachers review notes, manage make-up lessons and set class capacity.",
+      "description": "Parents can request a trial or regular lesson via a BookingYou link. Tutors review the subject, level and class size before confirming or arranging a new time.",
       "pains": [
         [
           "Parents ask about subjects, then exchange more messages about times",
@@ -857,7 +855,7 @@
       "title": "Booking system for pet grooming salons",
       "headline": "Every pet has different needs.\nCheck the details before booking grooming.",
       "intro": "Bathing and trimming time depends on size, coat and the pet’s condition. Let owners select a service and leave basic notes, then have the groomer check the time and reception arrangements instead of fitting every pet into the same slot.",
-      "description": "A pet grooming booking guide: how owners choose bathing or trimming and add notes, and how merchants review requests, check size and coat, arrange drop-off and collection, and confirm services.",
+      "description": "Pet owners can request a bath or trim via BookingYou. Groomers check notes on size and coat, estimate the time needed and agree on pickup before confirming.",
       "pains": [
         [
           "“Bath” tells you nothing about size or coat until arrival",

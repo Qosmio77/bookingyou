@@ -60,7 +60,7 @@ def write_discovery(root, paths, languages):
     ET.register_namespace('', ns)
     ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element(f'{{{ns}}}urlset')
-    for suffix in ('', 'about/'):
+    for suffix in ('', 'about/', 'qr-booking/'):
         for code, path in paths.items():
             entry = ET.SubElement(sitemap, f'{{{ns}}}url')
             ET.SubElement(entry, f'{{{ns}}}loc').text = BASE + path + suffix

@@ -271,7 +271,6 @@
     "45分 · 個別指導": "45 minit · Bimbingan individu",
     "60 分鐘 · 一對一服務": "60 minit · Perkhidmatan individu",
     "60 分鐘 · 一對一課堂": "60 minit · Kelas individu",
-    "8 種介面語言": "Antara muka dalam 8 bahasa",
     "90 分鐘 · 美甲服務": "90 minit · Perkhidmatan kuku",
     "App 內預約可按時段選即時確認或審批；網頁預約仍需商戶確認。": "Tempahan dalam aplikasi boleh ditetapkan kepada pengesahan segera atau kelulusan mengikut slot. Tempahan web tetap memerlukan pengesahan peniaga.",
     "App 展示素材；店舖、日期及金額為畫面示例。實際版面以使用中的 App 為準。": "Imej pengenalan aplikasi. Kedai, tarikh dan jumlah wang ialah contoh paparan. Rujuk aplikasi yang sedang digunakan untuk susun atur sebenar.",
@@ -413,7 +412,6 @@
     "提交申請 → 商戶確認 → 預約成立": "Hantar permohonan → Peniaga sahkan → Tempahan disahkan",
     "搵到啱你嘅店": "Cari kedai yang sesuai",
     "搵店及服務": "Cari kedai dan perkhidmatan",
-    "支援繁中、英文、簡中、日文、韓文、馬來文、泰文及越南文，按需要切換。": "Menyokong bahasa Cina Tradisional, Inggeris, Cina Ringkas, Jepun, Korea, Melayu, Thai dan Vietnam. Tukar mengikut keperluan.",
     "收到電話、私訊或上門預約後，商戶可以自行加入記錄，同網上預約放喺同一個日曆管理。": "Selepas menerima tempahan telefon, mesej peribadi atau kunjungan, peniaga boleh menambah rekod sendiri dan mengurusnya bersama tempahan dalam talian dalam satu kalendar.",
     "收費": "Harga",
     "放大商戶管理首頁": "Besarkan laman utama pengurusan peniaga",
@@ -521,7 +519,7 @@
       "title": "Sistem tempahan salun kecantikan dan rambut",
       "headline": "Sedang merawat atau menggunting rambut,\ntempahan tetap teratur.",
       "intro": "Seorang pelanggan memerlukan dua jam untuk pewarnaan, manakala seorang lagi hanya mahu potongan rambut. Rawatan kecantikan juga mempunyai keperluan persediaan yang berbeza. BookingYou menyatukan perkhidmatan, tempoh dan tempahan. Pelanggan memohon slot yang sesuai, kemudian anda mengesahkannya mengikut jadual hari tersebut.",
-      "description": "Bagaimanakah salun kecantikan dan rambut mengurus tempahan dengan BookingYou? Ketahui cara menetapkan tempoh rawatan, potongan dan pewarnaan, menerima permohonan web tanpa aplikasi, serta menyemak tempahan menunggu, nota dan penjadualan semula.",
+      "description": "Salun boleh menetapkan tempoh potongan rambut dan rawatan wajah di BookingYou. Pelanggan memohon tanpa aplikasi. Salun menyemak slot dan mengesahkan tempahan.",
       "pains": [
         [
           "Sukar membalas mesej ketika sedang melayani pelanggan",
@@ -605,7 +603,7 @@
       "title": "Sistem tempahan studio kuku",
       "headline": "Penanggalan, warna tunggal atau lukisan tangan,\nsediakan masa yang sesuai untuk setiap rekaan.",
       "intro": "Pelanggan mungkin menempah warna tunggal tetapi hanya memberitahu tentang penanggalan dan rekaan rumit apabila tiba. Jelaskan skop sejak pemilihan perkhidmatan dan baca nota sebelum mengesahkan supaya masa bagi setiap tempahan lebih menepati keperluan sebenar.",
-      "description": "Panduan pengurusan tempahan studio kuku: asingkan perkhidmatan penanggalan, warna tunggal dan rekaan; pelanggan memilih masa melalui pautan, manakala peniaga menyemak nota, memastikan tempoh mencukupi dan mengurus tempahan di satu tempat.",
+      "description": "Di BookingYou, studio kuku boleh menetapkan 60 minit untuk satu warna atau 90 minit jika gel lama perlu dibuang. Semak nota sebelum mengesahkan tempahan.",
       "pains": [
         [
           "Tidak pasti sama ada pelanggan memerlukan penanggalan",
@@ -689,7 +687,7 @@
       "title": "Sistem tempahan jurulatih peribadi dan studio kecergasan",
       "headline": "Jadual kelas yang jelas,\njurulatih fokus pada setiap sesi.",
       "intro": "Sesi percubaan, latihan berkala dan kelas kumpulan kecil mempunyai bilangan peserta serta susunan berbeza. Perjalanan antara lokasi juga memerlukan masa. BookingYou membolehkan pelanggan menghantar permohonan sendiri, kemudian jurulatih menyemak jadual harian sebelum mengesahkan supaya perbincangan tertumpu pada keperluan latihan.",
-      "description": "Bagaimanakah jurulatih peribadi mengurus tempahan percubaan dan latihan? Ketahui cara pelanggan memilih slot, jurulatih menyemak sesi menunggu dan disahkan, menetapkan kapasiti serta menyediakan masa perjalanan antara lokasi.",
+      "description": "Jurulatih boleh menetapkan had peserta sesi percubaan dan kelas berkumpulan di BookingYou. Semak lokasi dan masa perjalanan sebelum mengesahkan tempahan web.",
       "pains": [
         [
           "Setiap pelanggan bertanya “Ada slot malam ini?”",
@@ -773,7 +771,7 @@
       "title": "Sistem tempahan tutor dan studio pengajaran",
       "headline": "Kelas percubaan, biasa atau ganti,\nsetiap sesi tersusun dengan jelas.",
       "intro": "Ibu bapa menempah kelas percubaan untuk anak, pelajar mahu menukar masa kelas ganti, dan guru memerlukan masa persediaan. BookingYou menyatukan permohonan dan status setiap sesi supaya guru dapat menyemak subjek, tahap dan masa sebelum mengesahkan.",
-      "description": "Panduan tempahan tuisyen dan studio pengajaran: cara ibu bapa atau pelajar memilih kelas percubaan, mengisi maklumat dan menunggu pengesahan; serta cara guru menyemak nota subjek, mengurus kelas ganti dan kapasiti setiap sesi.",
+      "description": "Ibu bapa boleh memohon kelas percubaan melalui pautan BookingYou. Guru menyemak subjek, tahap dan bilangan murid sebelum mengesahkan tempahan atau menukar masa.",
       "pains": [
         [
           "Selepas bertanya subjek, ibu bapa berulang kali bertanya slot",
@@ -857,7 +855,7 @@
       "title": "Sistem tempahan salon dandanan haiwan",
       "headline": "Setiap haiwan mempunyai keperluan berbeza,\nsemak dahulu sebelum mengatur dandanan.",
       "intro": "Masa untuk mandi dan menggunting bulu bergantung pada saiz, ketebalan bulu dan keadaan sebenar. Pemilik memilih perkhidmatan dan meninggalkan nota asas, kemudian jurudandan menyemak masa serta kapasiti. Ini lebih jelas daripada memasukkan semua haiwan ke dalam slot yang sama panjang.",
-      "description": "Panduan pengurusan tempahan dandanan haiwan: cara pemilik memilih mandi atau gunting bulu dan mengisi nota; serta cara peniaga melihat tempahan, menyemak saiz dan bulu, mengatur waktu hantar dan ambil, kemudian mengesahkan perkhidmatan.",
+      "description": "Pemilik boleh menempah mandian atau gunting bulu melalui BookingYou. Semak saiz haiwan dan keadaan bulu sebelum mengesahkan tempahan dan masa pengambilan.",
       "pains": [
         [
           "Hanya tertulis “mandi”, saiz dan bulu diketahui apabila tiba",

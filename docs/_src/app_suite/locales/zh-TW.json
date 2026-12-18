@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "BookingYou 應用程式系列｜預約管理與 BOOKING-POS 結帳",
-    "description": "BookingYou 管理預約及排期，BOOKING-POS 處理離線結帳、進銷存、損益及預測。",
+    "title": "BookingYou 線上預約系統與 BOOKING-POS 離線收銀｜功能與費用",
+    "description": "BookingYou 讓顧客掃描 QR Code 送出預約，由店家確認，基本功能免費，不收預約佣金。BOOKING-POS 支援離線結帳、進銷存和損益預測。線上體驗並比較五種方案的美元月費與年費。",
     "language": "切換語言",
     "media_note": "截圖語言",
     "skip": "跳到主要內容",
@@ -17,7 +17,7 @@
       "從預約到結帳，",
       "再到損益分析。"
     ],
-    "intro": "用 BookingYou 管理預約與行程，在 BOOKING-POS 離線結帳、管理庫存、日結與預測損益。",
+    "intro": "用 BookingYou 接受線上預約，不收預約佣金。顧客到店後，用 BOOKING-POS 離線結帳、管理庫存及查看損益。",
     "demo": "iPad 示範",
     "try_demo": "立即線上試玩 Demo",
     "interactive_demo": "線上互動體驗",
@@ -88,7 +88,7 @@
     "privacy_title": "營運資料留在自己的裝置。",
     "privacy_body": "BOOKING-POS 在本機管理營運資料，不收集資料。你可以匯出 JSON 備份。",
     "languages_title": "15 種介面及單據語言",
-    "pricing_title": "方案及價格",
+    "pricing_title": "BOOKING-POS 方案與費用",
     "mobile_plan": "iOS／iPadOS／Android 行動 App",
     "mobile_trial": "五個方案均有 14 日全功能免費試用，試用期間不必預先扣款。",
     "billing": "行動方案收費週期",
@@ -104,7 +104,12 @@
     "support": "BOOKING-POS 支援",
     "privacy": "隱私政策",
     "terms": "使用條款",
-    "back": "返回 BookingYou 官網"
+    "back": "返回 BookingYou 官網",
+    "demo_steps": "選擇語言、行業、功能及方案，用範例資料試著開單、列印收據和日結。可切換方案比較功能，無須付款。",
+    "compare_prices": "比較月費、年費及每年節省金額",
+    "savings": "每年省下",
+    "guides": "查看 BookingYou 各行業預約範例",
+    "plan_name": "方案"
   },
   "frames": [
     "結帳主畫面及 SKU 歷史售價",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "用 BookingYou 接受預約，還需要 BOOKING-POS 嗎？",
+      "兩款 App 可獨立使用。BookingYou 負責安排和確認預約，BOOKING-POS 用於結帳和對帳。預約與銷售紀錄分開管理。"
+    ],
+    [
+      "顧客掃描 QR Code 預約，需要安裝 App 嗎？",
+      "不需要。顧客在瀏覽器開啟 BookingYou 連結，選擇服務及時段，填寫資料並送出。網頁預約須經店家確認才成立。"
+    ],
+    [
+      "BOOKING-POS 的 Salon、Retail 和 Flagship 該怎麼選？",
+      "需要計算員工佣金可選 Salon。需要採購單和庫存異動稽核可選 Retail。若兩者都需要，或想查看損益和現金流預測，可選 Flagship。"
+    ],
     [
       "沒有網路時可以結帳和查看報表嗎？",
       "可以。BOOKING-POS 的結帳、進銷存、報表及損益分析使用本機資料庫。"

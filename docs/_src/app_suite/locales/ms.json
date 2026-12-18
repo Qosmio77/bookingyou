@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Aplikasi BookingYou | Tempahan dan BOOKING-POS",
-    "description": "BookingYou mengurus tempahan. BOOKING-POS mengurus jualan luar talian, stok, untung rugi dan unjuran.",
+    "title": "Tempahan BookingYou dan kaunter luar talian BOOKING-POS",
+    "description": "Terima tempahan tanpa komisen dengan BookingYou. Cuba jualan luar talian dan pengurusan stok dalam demo BOOKING-POS. Bandingkan lima pelan dalam USD.",
     "language": "Tukar bahasa",
     "media_note": "Bahasa tangkapan skrin",
     "skip": "Langkau ke kandungan",
@@ -17,7 +17,7 @@
       "Daripada tempahan ke jualan,",
       "hingga keuntungan."
     ],
-    "intro": "Urus janji temu dalam BookingYou. Gunakan BOOKING-POS untuk kaunter, stok dan untung rugi di luar talian.",
+    "intro": "Terima tempahan dalam talian tanpa komisen dengan BookingYou. Gunakan BOOKING-POS untuk merekod jualan di luar talian, mengurus stok dan menyemak keuntungan.",
     "demo": "Demo iPad",
     "try_demo": "Cuba demo dalam talian",
     "interactive_demo": "Demo interaktif",
@@ -88,7 +88,7 @@
     "privacy_title": "Rekod perniagaan kekal pada peranti anda.",
     "privacy_body": "BOOKING-POS menyimpan rekod secara setempat tanpa mengumpulkannya. Anda boleh mengeksport sandaran JSON.",
     "languages_title": "Antara muka dan resit dalam 15 bahasa",
-    "pricing_title": "Pelan dan harga",
+    "pricing_title": "Pelan dan harga BOOKING-POS",
     "mobile_plan": "Aplikasi iOS, iPadOS dan Android",
     "mobile_trial": "Setiap pelan termasuk percubaan percuma 14 hari dengan semua fungsi tanpa bayaran pendahuluan dalam tempoh percubaan.",
     "billing": "Kitaran bil mudah alih",
@@ -104,7 +104,12 @@
     "support": "Sokongan BOOKING-POS",
     "privacy": "Dasar privasi",
     "terms": "Terma penggunaan",
-    "back": "Kembali ke BookingYou"
+    "back": "Kembali ke BookingYou",
+    "demo_steps": "Pilih bahasa, industri, fungsi dan pelan. Rekod contoh jualan, cetak resit dan tutup kaunter pada akhir hari. Tukar pelan untuk membandingkan fungsi tanpa bayaran.",
+    "compare_prices": "Bandingkan harga bulanan, tahunan dan penjimatan",
+    "savings": "Jimat setahun",
+    "guides": "Lihat contoh tempahan BookingYou mengikut industri",
+    "plan_name": "Pelan"
   },
   "frames": [
     "Kaunter dan sejarah harga SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Adakah saya perlukan BOOKING-POS untuk menerima tempahan melalui BookingYou?",
+      "Kedua-dua aplikasi boleh digunakan secara berasingan. BookingYou mengurus dan mengesahkan tempahan. BOOKING-POS merekod jualan dan menyelaraskan baki tunai. Rekod kedua-duanya disimpan berasingan."
+    ],
+    [
+      "Perlukah pelanggan memasang aplikasi untuk membuat tempahan melalui kod QR?",
+      "Tidak. Kod QR membuka BookingYou dalam pelayar. Pelanggan memilih perkhidmatan serta waktu dan menghantar maklumat mereka. Tempahan hanya sah selepas disahkan oleh kedai."
+    ],
+    [
+      "Pelan BOOKING-POS manakah yang sesuai, Salon, Retail atau Flagship?",
+      "Pilih Salon untuk komisen kakitangan atau Retail untuk pesanan belian dan audit stok. Flagship merangkumi kedua-duanya serta laporan untung rugi dan unjuran aliran tunai."
+    ],
     [
       "Bolehkah saya merekod jualan dan melihat laporan tanpa internet?",
       "Ya. Kaunter, stok, laporan dan untung rugi menggunakan pangkalan data setempat."

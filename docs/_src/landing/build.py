@@ -4,12 +4,14 @@ from lxml import html, etree
 from PIL import Image
 import json, hashlib
 try:
+ from landing.search import apply as apply_search, previews, HOME, product_summary
  from landing.recent_posts import insert_recent_posts
  from landing.localization import language_options
  from landing.hero_carousel import configure as configure_hero
  from landing.compact_home import compact
  from landing.analytics import inject_analytics
 except ModuleNotFoundError:
+ from search import apply as apply_search, previews, HOME, product_summary
  from recent_posts import insert_recent_posts
  from localization import language_options
  from hero_carousel import configure as configure_hero
@@ -67,9 +69,12 @@ def build():
  files=json.loads((ROOT/'assets.json').read_text())
  assets={k:'assets/'+v for k,v in files.items()};assets['photo']='preview-assets/hero-salon-v6.webp'
  source=template.replace('__ASSET_MAP__',json.dumps(assets,ensure_ascii=False))
+ for lang in CONFIG:
+  source=source.replace('__GALLERY_'+lang.upper()+'__',json.dumps([HOME[lang].gallery,HOME[lang].gallery_note],ensure_ascii=False).replace('<','\\u003c'))
  source=source.replace("document.querySelectorAll('[data-i18n]').forEach(el=>copy.zh[el.dataset.i18n]=el.textContent);",'Object.assign(copy.zh,'+json.dumps(zh,ensure_ascii=False).replace('<','\\u003c')+');')
  source=source.replace("setLanguage(new URLSearchParams(location.search).get('lang')||'zh');","setLanguage(document.documentElement.lang==='ja'?'ja':'zh');")
  target=SITE
+ previews(SITE)
  report=[]
  for lang,cfg in CONFIG.items():
   doc=html.document_fromstring(source);head=doc.find('head');body=doc.find('body')
@@ -161,6 +166,7 @@ def build():
   graph.append({'@type':'FAQPage','@id':faq_id,'url':faq_id,
                 'isPartOf':{'@id':webpage['@id']},'mainEntity':questions,'inLanguage':cfg['language']})
   tag(head,'script',json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c'),type='application/ld+json')
+  apply_search(doc,lang)
   # Reserve image space and ship cacheable assets rather than megabytes of base64.
   for img in doc.xpath('//img[@src]'):
    src=img.get('src');f=SITE/src
@@ -182,7 +188,7 @@ def build():
   js='\n;\n'.join(e.text or '' for e in scripts)
   js=js.replace("postLimit=12","postLimit=6").replace("postLimit+=12","postLimit+=6")
   for e in scripts:e.getparent().remove(e)
-  js+='\n'+(ROOT/'seo-runtime.js').read_text().replace('__SEO_CONFIG__',json.dumps(CONFIG,ensure_ascii=False)).replace('__SEO_TRANSLATIONS__',json.dumps(translations,ensure_ascii=False))
+  js+='\n'+(ROOT/'seo-runtime.js').read_text().replace('__SEO_TRANSLATIONS__',json.dumps(translations,ensure_ascii=False))
   js+='\n'+(ROOT/'hero-carousel.js').read_text()
   js+='\n'+(ROOT/'compact-home.js').read_text()
   js_name='landing-'+hashlib.sha256(js.encode()).hexdigest()[:12]+'.js'
@@ -195,7 +201,7 @@ def build():
   (destination/'index.html').write_text(content)
   report.append({'language':lang,'html_bytes':len(content.encode()),'canonical':BASE+cfg['path'],'static_faqs':len(questions),'h1_count':len(doc.xpath('//h1'))})
  (target/'robots.txt').write_text((SITE/'robots.txt').read_text() if release else 'User-agent: *\nAllow: /\n# Local preview HTML carries noindex,nofollow. No preview sitemap.\n')
- (target/'llms.txt').write_text((ROOT/'seo-llms.txt').read_text())
+ (target/'llms.txt').write_text(product_summary((ROOT/'seo-llms.txt').read_text()))
  print(json.dumps({'mode':'production' if release else 'preview','pages':report},ensure_ascii=False))
 
 if __name__=='__main__':

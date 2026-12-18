@@ -8,9 +8,9 @@
 - `social.py` — 首頁「社交平台」區塊＋footer 社交圖示：帳號清單、8 語文案、品牌 glyph（Simple Icons，CC0，黑色單色）。加減帳號改 `ACCOUNTS`
 - `seo.py` — 公開頁面 canonical、Open Graph／Twitter 分享標記、JSON-LD、sitemap 及 robots；品牌資料沿用 `social.py` 嘅帳號清單
 - `landing/seo-llms.txt` — `docs/llms.txt` 嘅來源；產品事實及頁面連結須同公開網站一致。Google AI 搜尋並不要求此檔案，不能代替一般 SEO。
-- `render.py` — 生成器：`PYTHONDONTWRITEBYTECODE=1 python3 docs/_src/render.py`（repo 根目錄執行）會輸出 8 語首頁、8 語關於頁及 noindex 設計方案
+- `render.py` — 生成器：`PYTHONDONTWRITEBYTECODE=1 python3 docs/_src/render.py`（repo 根目錄執行）會重建公開頁面、網站地圖及 noindex 設計方案
 
-改文案改 `strings.py`，改版面改 `template.html`，之後重新生成再 commit。
+共用骨架用 `strings.py` 同 `template.html`。正式首頁另用下列 `landing/` 檔案，修改後要完整重建。
 「關於我們」嘅搜尋摘要獨立放喺 `about.py` 嘅 `desc`；唔好直接用整段 `lead`。
 首頁及關於頁嘅搜尋摘要、分享標題同 JSON-LD 都由同一份文案生成。
 私隱政策及條款保留獨立 HTML；修改時保留預設可見嘅英文內容，避免 JavaScript 未載入時頁面空白。
@@ -20,7 +20,7 @@
 
 ## 新版中文及日文首頁
 
-`landing/template.html` 是完整共用版面及互動程式的來源；中文預設文字在模板，翻譯及覆寫在 `landing/seo-copy.json`。搜尋摘要及產品定義在 `landing/build.py` 的 CONFIG。`landing/seo-v11.css` 補充響應式樣式，`landing/seo-runtime.js` 處理語言路由。
+`landing/template.html` 是完整共用版面及互動程式的來源；中文預設文字在模板，翻譯及覆寫在 `landing/seo-copy.json`。正式首頁的搜尋標題、摘要、主標文字及語言選項在 `landing/search.py` 的 HOME。`landing/seo-v11.css` 補充響應式樣式，`landing/seo-runtime.js` 處理語言路由。
 
 完整生成前需要安裝 `python3 -m pip install -r docs/_src/landing/requirements.txt`。執行原有 `python3 docs/_src/render.py` 會先更新八語共用頁面，再生成新版中文及日文首頁。只修改新版時亦可執行 `python3 docs/_src/landing/build.py`。兩個入口均可重複執行。輸出 CSS/JS 使用內容雜湊檔名；正式首頁不含預覽標籤或 noindex。
 
@@ -30,7 +30,7 @@
 
 `industry_guides/content.py` 維護五個重點行業的繁中及日文專頁內容；`style.css` 為共用響應式樣式。每頁包含獨立痛點、服務設定例子、客人與商戶流程及 FAQ。服務時間是示例，不能寫成標準或自動排程承諾。
 
-完整 `render.py` 會生成 10 個專頁、2 個行業總覽，並在原有 18 個 sitemap 網址上加入 12 個網址。新增行業時，同步更新首頁 `landing/build.py` 的卡片路由。執行 `python3 docs/_src/industry_guides/validate.py` 檢查路由、SEO、圖片、內容及語言配對。
+完整 `render.py` 會生成 40 個專頁及 8 個行業總覽。`industry_guides/scope.py` 提供行業分組同排期例子。新增行業時，同步更新首頁 `landing/build.py` 的卡片路由。執行 `python3 docs/_src/industry_guides/validate.py` 檢查路由、SEO、圖片、內容及語言配對。
 
 ## 內容閱讀次序（2026-10-07 首頁精簡）
 
@@ -46,7 +46,7 @@
 
 ## 八語言新版（2026-10-07）
 
-完整建置現在輸出 8 個新版首頁、8 個行業總覽、40 個行業專頁；連同既有關於頁及法律頁，sitemap 共 66 個網址。使用 `python3 docs/_src/render.py` 一次重建全部語言。
+八語版包括 8 個首頁、8 個行業總覽、40 個行業專頁及 8 個關於頁。使用 `python3 docs/_src/render.py` 一次重建全部語言。
 
 - `landing/localization.py` 集中管理語言代碼、URL、官方下載徽章、原有網頁預約截圖及語言選單。
 - `landing/locales/{en,zh-CN,ko,ms,th,vi}.json` 包含新版精確文字對照及五篇完整行業指南。更新來源文案時同步更新六種翻譯，不能留空或回退中文。
@@ -82,4 +82,12 @@ Rebuild with the existing `render.py`; this work remains a local draft.
 
 `app_suite/content.py` 維護共同產品資料、方案價格、港繁及英文文案。`app_suite/locales/` 維護其餘 13 種語言，生成時會驗證翻譯欄位及項目數。`app_suite/page.html` 為共用模板。完整 `render.py` 會生成 15 語應用系列頁、首頁導覽入口及 sitemap。單獨重建系列頁可從 `docs/_src` 執行 `python3 -B -m app_suite.build`。
 
-BOOKING-POS 官方 Icon、24 張繁中／英文截圖原檔及由真機片段剪輯的 iPhone 示範位於 `docs/apps/assets/`。其他語言頁引用現有原圖並標明截圖語言。BookingYou 使用 `docs/assets/webbook/` 內的官方網頁預約截圖。下載連結依正式發佈狀態更新。
+BOOKING-POS 官方 Icon 及繁中／英文截圖原檔位於 `docs/apps/assets/`。互動示範位於 `docs/demo/`。其他語言頁引用現有原圖並標明截圖語言。BookingYou 使用 `docs/assets/webbook/` 內的官方網頁預約截圖。下載連結依正式發佈狀態更新。
+
+## 搜尋及內容驗證（2026-12-18）
+
+- `booking_guide/copy.py`、`build.py` 及 `guide.css` 生成八語 `qr-booking/` 教學。核對商戶公開網址、顧客私人連結及網頁申請的確認流程。教學使用現有示範店截圖。
+- `app_suite/metadata.py` 配合系列頁文案，生成兩款 App 的結構化資料。月費及年費表與 `llms.txt` 共用 `app_suite/content.py` 的 PLANS。不要加入未核實的評分或跨 App 同步功能。
+- 八語首頁、關於、行業總覽、五個行業專頁及 QR 教學共 72 頁。連同 15 個系列頁及 2 個法律頁，網站地圖共 89 個網址。八語官網和 App 內 15 個語言選項要分開表述。
+- 完整重建後執行 `python3 -B docs/_src/validate_search.py`。它會離線檢查網站地圖、語言對應、搜尋引擎存取設定、標題與摘要、結構化資料、站內連結、圖片及頁內錨點。舊有兩組語言與行業測試也要執行。
+- 預覽圖由 Pillow 按原圖生成，小圖使用 srcset，放大時繼續使用原圖。執行兩次完整建置後應沒有新差異。正式收錄進度要另查 Google Search Console 及 Bing Webmaster Tools。

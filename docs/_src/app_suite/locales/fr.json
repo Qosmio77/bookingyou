@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Applications BookingYou | Réservation et BOOKING-POS",
-    "description": "BookingYou gère les rendez-vous. BOOKING-POS couvre la caisse hors ligne, les stocks, le résultat et les prévisions.",
+    "title": "BookingYou pour les rendez-vous et BOOKING-POS pour la caisse",
+    "description": "Gérez les réservations sans commission avec BookingYou. Testez la caisse hors ligne et les stocks dans la démo de BOOKING-POS. Comparez cinq tarifs en USD.",
     "language": "Changer de langue",
     "media_note": "Langue des captures d’écran",
     "skip": "Aller au contenu",
@@ -17,7 +17,7 @@
       "Des rendez-vous aux ventes,",
       "jusqu’au résultat net."
     ],
-    "intro": "Rendez-vous avec BookingYou. Caisse, stocks et résultat hors ligne avec BOOKING-POS.",
+    "intro": "Prenez des rendez-vous sans commission avec BookingYou. En magasin, utilisez BOOKING-POS pour tenir la caisse hors ligne et suivre les stocks et les bénéfices.",
     "demo": "Démo sur iPad",
     "try_demo": "Essayer la démo en ligne",
     "interactive_demo": "Démo interactive",
@@ -88,7 +88,7 @@
     "privacy_title": "Vos écritures restent sur votre appareil.",
     "privacy_body": "BOOKING-POS conserve vos données localement sans les collecter. Vous pouvez exporter une sauvegarde JSON.",
     "languages_title": "Interface et tickets en 15 langues",
-    "pricing_title": "Formules et tarifs",
+    "pricing_title": "Formules et tarifs de BOOKING-POS",
     "mobile_plan": "Applications iOS, iPadOS et Android",
     "mobile_trial": "Chaque formule donne droit à 14 jours d’essai gratuit avec toutes les fonctions, sans prélèvement à l’avance pendant l’essai.",
     "billing": "Période de facturation mobile",
@@ -104,7 +104,12 @@
     "support": "Assistance BOOKING-POS",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d’utilisation",
-    "back": "Retour à BookingYou"
+    "back": "Retour à BookingYou",
+    "demo_steps": "Choisissez la langue, le secteur, les fonctions et la formule. Enregistrez une vente fictive, imprimez un ticket et clôturez la caisse. Comparez les formules sans payer.",
+    "compare_prices": "Comparer les tarifs mensuels et annuels et les économies",
+    "savings": "Économie par an",
+    "guides": "Voir les exemples de réservation par secteur avec BookingYou",
+    "plan_name": "Formule"
   },
   "frames": [
     "Caisse et historique des prix par référence",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Faut-il BOOKING-POS pour prendre des rendez-vous avec BookingYou ?",
+      "Chaque application peut fonctionner seule. BookingYou gère les rendez-vous et leur confirmation. BOOKING-POS sert à enregistrer les ventes et à clôturer la caisse. Les registres sont distincts."
+    ],
+    [
+      "Faut-il installer une application pour réserver avec un QR code ?",
+      "Non. Le QR code ouvre BookingYou dans le navigateur. Le client choisit la prestation et le créneau, puis envoie ses coordonnées. Le commerce doit confirmer la réservation."
+    ],
+    [
+      "Comment choisir entre les formules Salon, Retail et Flagship de BOOKING-POS ?",
+      "Choisissez Salon pour calculer les commissions du personnel ou Retail pour les commandes fournisseurs et le contrôle des stocks. Flagship inclut les deux, le compte de résultat et les prévisions de trésorerie."
+    ],
     [
       "Puis-je encaisser et lire mes rapports hors ligne ?",
       "Oui. La caisse, le stock, les rapports et le résultat utilisent la base locale."

@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Aplikasi BookingYou | Reservasi dan BOOKING-POS",
-    "description": "Atur reservasi dengan BookingYou dan kelola kasir, stok, laba rugi serta proyeksi secara offline dengan BOOKING-POS.",
+    "title": "Reservasi BookingYou dan kasir offline BOOKING-POS",
+    "description": "Terima reservasi tanpa komisi dengan BookingYou. Coba kasir offline dan pengelolaan stok di demo BOOKING-POS. Bandingkan harga lima paket dalam USD.",
     "language": "Ganti bahasa",
     "media_note": "Bahasa tangkapan layar",
     "skip": "Lewati ke konten",
@@ -17,7 +17,7 @@
       "Dari reservasi ke penjualan,",
       "hingga laba bersih."
     ],
-    "intro": "Kelola janji temu di BookingYou. Gunakan BOOKING-POS untuk kasir, stok, dan laba rugi secara offline.",
+    "intro": "Terima reservasi online tanpa komisi lewat BookingYou. Gunakan BOOKING-POS untuk mencatat penjualan secara offline, mengelola stok, dan melihat laba rugi.",
     "demo": "Demo iPad",
     "try_demo": "Coba demo online",
     "interactive_demo": "Demo interaktif",
@@ -88,7 +88,7 @@
     "privacy_title": "Catatan usaha tetap di perangkat Anda.",
     "privacy_body": "BOOKING-POS menyimpan catatan usaha secara lokal dan tidak mengumpulkannya. Anda dapat mengekspor cadangan JSON.",
     "languages_title": "Antarmuka dan struk dalam 15 bahasa",
-    "pricing_title": "Paket dan harga",
+    "pricing_title": "Paket dan harga BOOKING-POS",
     "mobile_plan": "Aplikasi iOS, iPadOS, dan Android",
     "mobile_trial": "Semua paket mencakup uji coba gratis 14 hari dengan fitur lengkap, tanpa penagihan di muka selama masa uji coba.",
     "billing": "Periode tagihan paket seluler",
@@ -104,7 +104,12 @@
     "support": "Dukungan BOOKING-POS",
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan penggunaan",
-    "back": "Kembali ke BookingYou"
+    "back": "Kembali ke BookingYou",
+    "demo_steps": "Pilih bahasa, bidang usaha, fitur, dan paket. Coba catat penjualan, cetak struk, dan tutup kas harian dengan data contoh. Anda bisa beralih paket untuk membandingkan fitur tanpa membayar.",
+    "compare_prices": "Bandingkan harga bulanan, tahunan, dan penghematan",
+    "savings": "Hemat per tahun",
+    "guides": "Lihat contoh reservasi BookingYou menurut bidang usaha",
+    "plan_name": "Paket"
   },
   "frames": [
     "Kasir dan riwayat harga SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Apakah saya memerlukan BOOKING-POS untuk menerima reservasi lewat BookingYou?",
+      "Kedua aplikasi dapat digunakan secara terpisah. BookingYou mengelola dan mengonfirmasi reservasi. BOOKING-POS mencatat penjualan dan mencocokkan saldo kas. Catatan kedua aplikasi tersimpan terpisah."
+    ],
+    [
+      "Apakah pelanggan harus memasang aplikasi untuk melakukan reservasi lewat kode QR?",
+      "Tidak. Kode QR membuka BookingYou di peramban. Pelanggan memilih layanan dan waktu lalu mengirimkan data mereka. Reservasi berlaku setelah dikonfirmasi oleh toko."
+    ],
+    [
+      "Bagaimana cara memilih paket Salon, Retail, atau Flagship di BOOKING-POS?",
+      "Pilih Salon untuk menghitung komisi staf atau Retail untuk pesanan pembelian dan audit stok. Flagship mencakup keduanya serta laporan laba rugi dan proyeksi arus kas."
+    ],
     [
       "Bisakah saya menjual dan melihat laporan tanpa internet?",
       "Bisa. Kasir, stok, laporan, dan laba rugi menggunakan basis data lokal."

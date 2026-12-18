@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "App BookingYou | Prenotazioni e BOOKING-POS",
-    "description": "Gestisci appuntamenti con BookingYou e cassa offline, scorte, conto economico e previsioni con BOOKING-POS.",
+    "title": "BookingYou per le prenotazioni e BOOKING-POS per la cassa",
+    "description": "Accetta prenotazioni senza commissioni con BookingYou. Prova la cassa offline e la gestione delle scorte di BOOKING-POS e confronta cinque piani in USD.",
     "language": "Cambia lingua",
     "media_note": "Lingua delle schermate",
     "skip": "Vai al contenuto",
@@ -17,7 +17,7 @@
       "Dalla prenotazione alla vendita,",
       "fino all’utile netto."
     ],
-    "intro": "Gestisci gli appuntamenti con BookingYou. Usa BOOKING-POS per cassa offline, scorte e conto economico.",
+    "intro": "Ricevi prenotazioni online senza commissioni con BookingYou. Usa BOOKING-POS per registrare vendite offline e controllare scorte e utili.",
     "demo": "Demo su iPad",
     "try_demo": "Prova la demo online",
     "interactive_demo": "Demo interattiva",
@@ -88,7 +88,7 @@
     "privacy_title": "I dati aziendali restano sul tuo dispositivo.",
     "privacy_body": "BOOKING-POS conserva i dati in locale e non li raccoglie. Puoi esportare un backup JSON.",
     "languages_title": "Interfaccia e ricevute in 15 lingue",
-    "pricing_title": "Piani e prezzi",
+    "pricing_title": "Piani e prezzi di BOOKING-POS",
     "mobile_plan": "App per iOS, iPadOS e Android",
     "mobile_trial": "Ogni piano include 14 giorni di prova gratuita con tutte le funzioni, senza addebiti anticipati durante la prova.",
     "billing": "Periodo di fatturazione delle app mobili",
@@ -104,7 +104,12 @@
     "support": "Assistenza BOOKING-POS",
     "privacy": "Informativa sulla privacy",
     "terms": "Condizioni d’uso",
-    "back": "Torna a BookingYou"
+    "back": "Torna a BookingYou",
+    "demo_steps": "Scegli lingua, settore, funzioni e piano. Registra una vendita di prova, stampa la ricevuta ed esegui la chiusura giornaliera. Confronta i piani senza pagare.",
+    "compare_prices": "Confronta i prezzi mensili e annuali e il risparmio",
+    "savings": "Risparmio annuo",
+    "guides": "Vedi esempi di prenotazione per settore con BookingYou",
+    "plan_name": "Piano"
   },
   "frames": [
     "Cassa e storico dei prezzi per SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Serve BOOKING-POS per ricevere prenotazioni con BookingYou?",
+      "Le due app funzionano anche separatamente. Con BookingYou organizzi e confermi gli appuntamenti. Con BOOKING-POS registri le vendite e fai la chiusura di cassa. I registri restano separati."
+    ],
+    [
+      "Serve un’app per prenotare con un codice QR?",
+      "No. Il codice QR apre BookingYou nel browser. Il cliente sceglie servizio e orario e invia i dati. La prenotazione diventa effettiva dopo la conferma del negozio."
+    ],
+    [
+      "Come scelgo tra i piani Salon, Retail e Flagship di BOOKING-POS?",
+      "Scegli Salon per calcolare le commissioni del personale o Retail per gli ordini di acquisto e le verifiche di magazzino. Flagship include entrambe le opzioni, oltre al conto economico e alle previsioni dei flussi di cassa."
+    ],
     [
       "Posso incassare e consultare i report senza internet?",
       "Sì. Cassa, scorte, report e conto economico usano il database locale."

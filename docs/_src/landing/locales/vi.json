@@ -271,7 +271,6 @@
     "45分 · 個別指導": "45 phút · Hướng dẫn cá nhân",
     "60 分鐘 · 一對一服務": "60 phút · Dịch vụ một kèm một",
     "60 分鐘 · 一對一課堂": "60 phút · Lớp một kèm một",
-    "8 種介面語言": "Giao diện 8 ngôn ngữ",
     "90 分鐘 · 美甲服務": "90 phút · Dịch vụ làm móng",
     "App 內預約可按時段選即時確認或審批；網頁預約仍需商戶確認。": "Lịch đặt trong ứng dụng có thể xác nhận ngay hoặc chờ duyệt theo từng khung giờ; lịch đặt qua web vẫn cần cơ sở xác nhận.",
     "App 展示素材；店舖、日期及金額為畫面示例。實際版面以使用中的 App 為準。": "Hình ảnh minh họa ứng dụng; cơ sở, ngày và mức giá chỉ là ví dụ. Giao diện thực tế phụ thuộc vào phiên bản ứng dụng đang dùng.",
@@ -413,7 +412,6 @@
     "提交申請 → 商戶確認 → 預約成立": "Gửi yêu cầu → Cơ sở xác nhận → Lịch hẹn được xác lập",
     "搵到啱你嘅店": "Tìm cơ sở phù hợp",
     "搵店及服務": "Tìm cơ sở và dịch vụ",
-    "支援繁中、英文、簡中、日文、韓文、馬來文、泰文及越南文，按需要切換。": "Hỗ trợ tiếng Trung phồn thể, Anh, Trung giản thể, Nhật, Hàn, Mã Lai, Thái và Việt; chuyển đổi theo nhu cầu.",
     "收到電話、私訊或上門預約後，商戶可以自行加入記錄，同網上預約放喺同一個日曆管理。": "Sau khi nhận hẹn qua điện thoại, tin nhắn riêng hoặc trực tiếp, cơ sở có thể tự thêm bản ghi và quản lý cùng lịch trực tuyến trong một lịch chung.",
     "收費": "Giá",
     "放大商戶管理首頁": "Phóng to trang chủ quản lý cơ sở",
@@ -521,7 +519,7 @@
       "title": "Hệ thống đặt lịch cho cơ sở làm đẹp và salon tóc",
       "headline": "Dù đang làm liệu trình hay cắt tóc,\nlịch hẹn vẫn được sắp xếp rõ ràng.",
       "intro": "Một khách nhuộm tóc cần hai giờ, khách khác chỉ muốn cắt; mỗi liệu trình làm đẹp lại có thời gian chuẩn bị riêng. BookingYou kết hợp dịch vụ, thời lượng và lịch hẹn để khách gửi yêu cầu giờ phù hợp, rồi bạn xác nhận theo lịch thực tế trong ngày.",
-      "description": "Cơ sở làm đẹp và salon tóc dùng BookingYou thế nào? Tìm hiểu cách đặt thời lượng liệu trình, cắt và nhuộm, để khách đặt qua web không cần ứng dụng, cùng cách cơ sở xem yêu cầu chờ xác nhận, ghi chú và đổi lịch.",
+      "description": "Salon đặt thời lượng cho cắt tóc, tư vấn nhuộm và chăm sóc da trên BookingYou. Khách gửi yêu cầu qua liên kết, không cần cài ứng dụng. Salon xác nhận lịch.",
       "pains": [
         [
           "Đang phục vụ nên không rảnh trả lời tin nhắn",
@@ -605,7 +603,7 @@
       "title": "Hệ thống đặt lịch cho studio làm móng",
       "headline": "Tháo móng, sơn đơn sắc hay vẽ tay,\nmỗi kiểu đều có đủ thời gian.",
       "intro": "Dễ gặp tình huống khách đặt sơn đơn sắc nhưng đến nơi mới yêu cầu tháo móng rồi làm mẫu phức tạp. Nêu rõ phạm vi từ lúc chọn dịch vụ và đọc ghi chú trước khi xác nhận để thời lượng từng lịch sát thực tế hơn.",
-      "description": "Hướng dẫn quản lý lịch studio móng: tạo dịch vụ tháo móng, sơn đơn sắc và tạo kiểu; khách chọn giờ qua liên kết; cơ sở xem ghi chú, xác nhận thời lượng và quản lý lịch tập trung.",
+      "description": "Tiệm nail có thể đặt 60 phút cho sơn một màu hoặc 90 phút nếu cần tháo gel trên BookingYou. Khách chọn dịch vụ trên web. Tiệm xem ghi chú rồi xác nhận.",
       "pains": [
         [
           "Chưa biết khách có cần tháo móng cũ không",
@@ -689,7 +687,7 @@
       "title": "Hệ thống đặt lịch cho huấn luyện viên và studio thể hình",
       "headline": "Lịch tập rõ ràng,\nhuấn luyện viên tập trung từng buổi.",
       "intro": "Buổi thử, buổi tập thường xuyên và lớp nhóm khác nhau về số người và cách tổ chức; chuyển địa điểm cũng cần thời gian đi lại. BookingYou để học viên tự gửi yêu cầu, huấn luyện viên kiểm tra lịch ngày rồi xác nhận, giúp trao đổi tập trung vào nhu cầu tập luyện.",
-      "description": "Huấn luyện viên quản lý buổi thử và lịch tập thế nào? Tìm hiểu cách học viên tự chọn giờ, xem buổi chờ xác nhận và đã xác nhận, đặt số người và chừa thời gian di chuyển.",
+      "description": "Huấn luyện viên đặt số người cho buổi tập thử, tập riêng và tập nhóm trên BookingYou. Hãy kiểm tra địa điểm và thời gian di chuyển trước khi xác nhận lịch.",
       "pains": [
         [
           "Học viên nào cũng hỏi “tối nay còn chỗ không?”",
@@ -773,7 +771,7 @@
       "title": "Hệ thống đặt lịch cho gia sư và studio giảng dạy",
       "headline": "Học thử, học chính thức hay học bù,\nmỗi buổi đều được sắp xếp rõ ràng.",
       "intro": "Phụ huynh đặt học thử cho con, học viên muốn đổi giờ học bù, giáo viên cần chừa giờ soạn bài. BookingYou hiển thị tập trung yêu cầu và trạng thái từng buổi, để giáo viên kiểm tra môn, trình độ và giờ trước khi xác nhận.",
-      "description": "Hướng dẫn đặt lịch gia sư và giảng dạy: phụ huynh hoặc học viên chọn học thử, điền thông tin và chờ xác nhận; giáo viên xem ghi chú môn học, quản lý học bù và số người mỗi buổi.",
+      "description": "Phụ huynh có thể đăng ký học thử qua liên kết BookingYou. Gia sư kiểm tra môn học, trình độ và sĩ số trước khi xác nhận hoặc sắp xếp buổi học bù.",
       "pains": [
         [
           "Hỏi môn xong lại trao đổi nhiều lần về giờ trống",
@@ -857,7 +855,7 @@
       "title": "Hệ thống đặt lịch cho cơ sở chăm sóc thú cưng",
       "headline": "Mỗi thú cưng có nhu cầu riêng,\nhãy kiểm tra rõ trước khi hẹn chăm sóc.",
       "intro": "Thời gian tắm và tỉa lông phụ thuộc kích thước, lượng lông và tình trạng thực tế. Để chủ nuôi chọn dịch vụ và để lại ghi chú cơ bản, rồi người chăm sóc kiểm tra thời gian và khả năng tiếp nhận, sẽ rõ ràng hơn xếp mọi trường hợp vào cùng một khung.",
-      "description": "Hướng dẫn quản lý lịch chăm sóc thú cưng: chủ nuôi chọn tắm, tỉa lông và ghi chú thế nào; cơ sở xem yêu cầu, kiểm tra kích thước và lông, thỏa thuận giờ đưa đón rồi xác nhận dịch vụ.",
+      "description": "Chủ thú cưng đặt lịch tắm hoặc cắt tỉa qua BookingYou. Thợ xem ghi chú về kích thước và bộ lông để ước tính thời lượng, rồi hẹn giờ đón trước khi xác nhận.",
       "pains": [
         [
           "Chỉ ghi “tắm”, đến nơi mới biết kích thước và lượng lông",

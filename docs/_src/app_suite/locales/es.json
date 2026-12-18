@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Aplicaciones BookingYou | Reservas y BOOKING-POS",
-    "description": "Gestiona citas con BookingYou y usa BOOKING-POS para ventas sin conexión, inventario, pérdidas y ganancias y previsiones.",
+    "title": "Citas con BookingYou y caja sin conexión con BOOKING-POS",
+    "description": "BookingYou gestiona citas sin comisión. Prueba la caja sin conexión y el control de inventario de BOOKING-POS. Compara los precios de cinco planes en USD.",
     "language": "Cambiar idioma",
     "media_note": "Idioma de las capturas",
     "skip": "Ir al contenido",
@@ -17,7 +17,7 @@
       "De la reserva al cobro,",
       "y del cobro al beneficio."
     ],
-    "intro": "Organiza las citas con BookingYou. Gestiona ventas sin conexión, existencias y resultados con BOOKING-POS.",
+    "intro": "Recibe reservas sin comisión con BookingYou. Usa BOOKING-POS para registrar ventas sin conexión, controlar el inventario y consultar los beneficios.",
     "demo": "Demo en iPad",
     "try_demo": "Probar la demo en línea",
     "interactive_demo": "Demo interactiva",
@@ -88,7 +88,7 @@
     "privacy_title": "Los registros se quedan en tu dispositivo.",
     "privacy_body": "BOOKING-POS guarda los datos del negocio localmente y no los recopila. Puedes exportar una copia de seguridad en JSON.",
     "languages_title": "Interfaz y recibos en 15 idiomas",
-    "pricing_title": "Planes y precios",
+    "pricing_title": "Planes y precios de BOOKING-POS",
     "mobile_plan": "Aplicaciones para iOS, iPadOS y Android",
     "mobile_trial": "Cada plan incluye 14 días gratis con todas las funciones y sin cobro por adelantado durante la prueba.",
     "billing": "Periodo de facturación móvil",
@@ -104,7 +104,12 @@
     "support": "Soporte de BOOKING-POS",
     "privacy": "Política de privacidad",
     "terms": "Condiciones de uso",
-    "back": "Volver a BookingYou"
+    "back": "Volver a BookingYou",
+    "demo_steps": "Elige idioma, sector, funciones y plan. Registra una venta de ejemplo, imprime un recibo y haz el cierre de caja. Puedes comparar planes sin pagar.",
+    "compare_prices": "Compara los precios mensuales y anuales y el ahorro",
+    "savings": "Ahorro anual",
+    "guides": "Ver ejemplos de reservas por sector en BookingYou",
+    "plan_name": "Plan"
   },
   "frames": [
     "Cobro e historial de precios por SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "¿Necesito BOOKING-POS para recibir reservas con BookingYou?",
+      "Puedes usar cada aplicación por separado. BookingYou gestiona y confirma las citas. BOOKING-POS registra las ventas y permite cuadrar la caja. Los registros se guardan por separado."
+    ],
+    [
+      "¿Hay que instalar una aplicación para reservar con un código QR?",
+      "No. El código QR abre BookingYou en el navegador. El cliente elige el servicio y la hora y envía sus datos. La cita queda reservada cuando el negocio la confirma."
+    ],
+    [
+      "¿Qué plan de BOOKING-POS me conviene entre Salon, Retail y Flagship?",
+      "Elige Salon para calcular las comisiones del personal o Retail para gestionar los pedidos de compra y auditar el inventario. Flagship incluye ambas opciones, la cuenta de resultados y las previsiones de flujo de caja."
+    ],
     [
       "¿Se puede cobrar y consultar informes sin internet?",
       "Sí. La base local gestiona ventas, inventario, informes y resultados."

@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Ứng dụng BookingYou | Đặt lịch và BOOKING-POS",
-    "description": "Quản lý lịch hẹn với BookingYou, bán hàng ngoại tuyến, quản lý kho, lãi lỗ và dự báo với BOOKING-POS.",
+    "title": "Đặt lịch với BookingYou và bán hàng ngoại tuyến với BOOKING-POS",
+    "description": "Nhận lịch hẹn không mất hoa hồng với BookingYou. Dùng thử tính năng bán hàng ngoại tuyến và quản lý kho trong bản demo BOOKING-POS. So sánh giá 5 gói bằng USD.",
     "language": "Đổi ngôn ngữ",
     "media_note": "Ngôn ngữ ảnh chụp",
     "skip": "Chuyển đến nội dung",
@@ -17,7 +17,7 @@
       "Từ đặt lịch đến bán hàng,",
       "từ doanh thu đến lợi nhuận."
     ],
-    "intro": "BookingYou quản lý lịch hẹn. BOOKING-POS thu ngân ngoại tuyến, quản lý kho và lãi lỗ.",
+    "intro": "Nhận lịch hẹn trực tuyến qua BookingYou mà không mất hoa hồng. Dùng BOOKING-POS để ghi nhận giao dịch ngoại tuyến, quản lý kho và xem lãi lỗ.",
     "demo": "Bản demo iPad",
     "try_demo": "Dùng thử bản demo trực tuyến",
     "interactive_demo": "Trải nghiệm tương tác",
@@ -88,7 +88,7 @@
     "privacy_title": "Dữ liệu kinh doanh nằm trên thiết bị của bạn.",
     "privacy_body": "BOOKING-POS lưu dữ liệu tại chỗ và không thu thập dữ liệu kinh doanh. Bạn có thể xuất bản sao lưu JSON.",
     "languages_title": "Giao diện và biên lai bằng 15 ngôn ngữ",
-    "pricing_title": "Gói và bảng giá",
+    "pricing_title": "Các gói và giá BOOKING-POS",
     "mobile_plan": "Ứng dụng iOS, iPadOS và Android",
     "mobile_trial": "Mọi gói đều có 14 ngày dùng thử đầy đủ tính năng, không thu tiền trước trong thời gian dùng thử.",
     "billing": "Chu kỳ thanh toán gói di động",
@@ -104,7 +104,12 @@
     "support": "Hỗ trợ BOOKING-POS",
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
-    "back": "Quay lại BookingYou"
+    "back": "Quay lại BookingYou",
+    "demo_steps": "Chọn ngôn ngữ, ngành, tính năng và gói. Thử bán hàng, in biên lai và chốt sổ cuối ngày bằng dữ liệu mẫu. Bạn có thể chuyển gói để so sánh tính năng mà không cần trả phí.",
+    "compare_prices": "So sánh giá tháng, giá năm và khoản tiết kiệm",
+    "savings": "Tiết kiệm mỗi năm",
+    "guides": "Xem ví dụ đặt lịch qua BookingYou theo ngành",
+    "plan_name": "Gói"
   },
   "frames": [
     "Thu ngân và lịch sử giá SKU",
@@ -238,6 +243,18 @@
     ]
   ],
   "faq": [
+    [
+      "Tôi có cần BOOKING-POS để nhận lịch hẹn qua BookingYou không?",
+      "Hai ứng dụng có thể dùng độc lập. BookingYou dùng để quản lý và xác nhận lịch hẹn. BOOKING-POS ghi nhận giao dịch và đối soát cuối ngày. Mỗi ứng dụng lưu dữ liệu riêng."
+    ],
+    [
+      "Khách có cần cài ứng dụng để đặt lịch bằng mã QR không?",
+      "Không. Mã QR mở trang BookingYou trên trình duyệt. Khách chọn dịch vụ và thời gian rồi gửi thông tin. Lịch hẹn có hiệu lực sau khi cửa hàng xác nhận."
+    ],
+    [
+      "Nên chọn gói Salon, Retail hay Flagship của BOOKING-POS?",
+      "Chọn Salon để tính hoa hồng nhân viên hoặc Retail để lập đơn mua hàng và kiểm tra xuất nhập kho. Flagship bao gồm cả hai cùng báo cáo lãi lỗ và dự báo dòng tiền."
+    ],
     [
       "Có thể thu ngân và xem báo cáo khi mất mạng không?",
       "Có. POS, kho, báo cáo và lãi lỗ dùng cơ sở dữ liệu cục bộ."

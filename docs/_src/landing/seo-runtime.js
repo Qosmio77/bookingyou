@@ -1,6 +1,6 @@
 // Locale URLs are also served as complete static HTML for crawlers and no-JS users.
 (() => {
- const config=__SEO_CONFIG__,translations=__SEO_TRANSLATIONS__;
+ const translations=__SEO_TRANSLATIONS__;
  const locales={zh:{path:'',language:'zh-Hant'},en:{path:'en/',language:'en'},'zh-CN':{path:'zh-cn/',language:'zh-Hans'},ja:{path:'ja/',language:'ja'},ko:{path:'ko/',language:'ko'},ms:{path:'ms/',language:'ms'},th:{path:'th/',language:'th'},vi:{path:'vi/',language:'vi'}};
  const rendered=document.documentElement.dataset.locale || (document.documentElement.lang==='ja'?'ja':'zh');
  const internal=rendered==='ja'?'ja':'zh';
@@ -13,8 +13,6 @@
   document.documentElement.lang=locales[rendered].language;
   document.getElementById('language').value=rendered;
   document.querySelector('[data-page]').href='/'+locales[rendered].path+'about/';
-  const preview=document.documentElement.dataset.seoMode!=='release';
-  document.title=config[internal].title+(preview?(internal==='ja'?' · デザインプレビュー':' · 設計預覽'):'');
  };
  setLanguage(rendered);
 })();
