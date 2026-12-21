@@ -1,7 +1,7 @@
 # 官網「追蹤我哋」區塊 + footer 社交圖示。
 #
 # 帳號：只放已開、有內容、公開頁核實過嘅帳號（2026-09-21 核實）。
-#   韓國 IG（0 帖）同韓國 FB 專頁（得個換頭像）暫時唔放，有內容先加。
+#   Facebook 依照 2026-12-21 已核實嘅語言專頁分流，其餘平台沿用現有設定。
 # 標誌：Simple Icons 16.32.0（CC0）嘅品牌 glyph —— 幾何跟各平台官方 brand guideline，
 #   冇重畫、冇改形狀。一律黑色單色放白底：X／Threads／TikTok／Facebook／YouTube／LINE
 #   嘅規範都容許黑白單色版，Instagram glyph 容許任何純色。唔好改做品牌色以外嘅彩色。
@@ -29,6 +29,24 @@ ACCOUNTS = [
     ('facebook',  'Facebook',  'bookingyoujp',   'https://www.facebook.com/bookingyoujp',    ['033', '043', '059']),
     ('line',      'LINE',      '@504pmlcw',      'https://line.me/R/ti/p/%40504pmlcw',       ['048', '139', '061']),
 ]
+
+# Page links only. Post permalinks and the shared organization ID are unchanged.
+FACEBOOK_PAGES = {
+    'zh-HK': ('BookingYou 繁中', 'https://www.facebook.com/profile.php?id=61595980317212',
+              'Facebook 有繁中專頁，部分其他平台以日文為主。'),
+    'en': ('BookingYou EN', 'https://www.facebook.com/profile.php?id=100063807799701',
+           'Our Facebook page is in English. Some other channels are in Japanese.'),
+    'ko': ('bookingyoukr', 'https://www.facebook.com/bookingyoukr',
+           'Facebook에서 한국어 페이지를 만나보세요. 일부 다른 채널은 일본어로 운영됩니다.'),
+}
+
+
+def facebook_page(code):
+    if code in FACEBOOK_PAGES:
+        return FACEBOOK_PAGES[code]
+    handle, url = next((h, u) for key, _, h, u, _ in ACCOUNTS if key == 'facebook')
+    return handle, url, SOCIAL_COPY[code]['note']
+
 
 SOCIAL_COPY = {
     'zh-HK': dict(chip='社交平台', h2='喺你常用嘅平台追蹤 BookingYou', lead='新功能、使用貼士同各行各業嘅預約例子，第一時間喺社交平台出。', follow='去睇睇', note='而家以日文帳號為主，其他地區嘅帳號陸續開設。', tm='各平台名稱及標誌為其各自擁有者嘅商標。', aria='BookingYou 社交平台'),
@@ -96,8 +114,9 @@ def social_markup(code):
             f'<p class="soc-note">{_esc(c["tm"])}</p>'
             f'</div></section>')
 
-def social_footer(code):
+def social_footer(code, *, localized=True):
     c = SOCIAL_COPY[code]
-    links = ''.join(f'<a href="{_esc(url)}" target="_blank" rel="noopener" aria-label="{_esc(name)}">{_glyph(key)}</a>'
+    _, facebook, _ = facebook_page(code)
+    links = ''.join(f'<a href="{_esc(facebook if localized and key == "facebook" else url)}" target="_blank" rel="noopener" aria-label="{_esc(name)}">{_glyph(key)}</a>'
                     for key, name, _, url, _ in ACCOUNTS)
     return f'<nav class="foot-soc" aria-label="{_esc(c["aria"])}">{links}</nav>'

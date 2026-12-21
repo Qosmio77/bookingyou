@@ -6,14 +6,14 @@ import json, hashlib
 try:
  from landing.search import apply as apply_search, previews, HOME, product_summary
  from landing.recent_posts import insert_recent_posts
- from landing.localization import language_options
+ from landing.localization import language_options, localize_facebook
  from landing.hero_carousel import configure as configure_hero
  from landing.compact_home import compact
  from landing.analytics import inject_analytics
 except ModuleNotFoundError:
  from search import apply as apply_search, previews, HOME, product_summary
  from recent_posts import insert_recent_posts
- from localization import language_options
+ from localization import language_options, localize_facebook
  from hero_carousel import configure as configure_hero
  from compact_home import compact
  from analytics import inject_analytics
@@ -112,6 +112,7 @@ def build():
    tag(frame,'img',src=f'app-screens/{lang}/{i:02d}.webp',alt='BookingYou · '+label,width='1100',height='2390',loading='lazy')
    caption=tag(a,'span',**{'class':'screen-caption'});tag(caption,'strong',label)
   compact(doc,lang,assets)
+  localize_facebook(doc,lang)
   for heading in doc.xpath('//main//h2'):
    heading.set('class',(heading.get('class','')+' section-title-emphasis').strip())
   # Keep downloads and useful sections accessible even if JS is disabled.

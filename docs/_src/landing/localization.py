@@ -69,6 +69,20 @@ def localize_assets(value,loc):
   .replace('badges/apple-zh-hk.svg',f'badges/apple-{loc["apple"]}.svg')
   .replace('badges/google-zh-tw.png',f'badges/google-{loc["google"]}.png'))
 
+def localize_facebook(doc, code):
+ # The six additional locales inherit the Chinese homepage. Resolve every
+ # locale independently so the Chinese destination cannot leak into them.
+ from social import facebook_page
+ source=LOCALES[code]['source']
+ handle,url,note=facebook_page(source)
+ card,=doc.xpath('//a[@class="soc-card"][starts-with(@aria-label,"Facebook ")]')
+ compact,=doc.xpath('//nav[@class="compact-social-links"]/a[starts-with(@href,"https://www.facebook.com/")]')
+ card.set('href',url)
+ card.set('aria-label','Facebook '+handle)
+ card.xpath('.//*[@class="soc-handle"]')[0].text=handle
+ compact.set('href',url)
+ doc.xpath('//*[@class="soc-yu"]/p')[0].text=note
+
 def build_remaining():
  from landing.recent_posts import insert_recent_posts
  from landing.search import apply as apply_search
@@ -132,6 +146,7 @@ def build_remaining():
    name='landing-'+hashlib.sha256(source.encode()).hexdigest()[:12]+'.js'
    (DOCS/'assets'/name).write_text(source);script.set('src','assets/'+name)
   apply_search(doc,code)
+  localize_facebook(doc,code)
   insert_recent_posts(doc,code)
   destination=DOCS/loc['path'];destination.mkdir(parents=True,exist_ok=True)
   (destination/'index.html').write_text(html.tostring(doc,encoding='unicode',doctype='<!doctype html>'))

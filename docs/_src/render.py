@@ -177,6 +177,7 @@ for code, path in PATHS.items():
 # Three visual directions for stakeholder review. These are intentionally
 # isolated from the production homepage and excluded from search indexing.
 v = vals('zh-HK')
+v['social_footer'] = social_footer('zh-HK', localized=False)
 base = re.sub(r'\{\{(\w+)\}\}', lambda m: v[m.group(1)], T)
 base = base.replace('</style>', CSS + POSTS_CSS + SOCIAL_CSS + WEBBOOK_CSS + ABOUT_CSS + '</style>').replace('</head>', '<meta name="robots" content="noindex,nofollow">' + alts + '</head>')
 base = base.replace('</div></header>', switcher('zh-HK') + '</div></header>')
