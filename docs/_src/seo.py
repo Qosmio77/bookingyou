@@ -7,6 +7,19 @@ import re
 BASE = 'https://bookingyou.app/'
 LOGO = BASE + 'assets/logo.png'
 
+# Last content change shared by all locales. Never use a rebuild or checkout date.
+CONTENT_DATES = {
+    '': '2026-12-18',
+    'about/': '2026-12-18',
+    'qr-booking/': '2026-12-18',
+    'pricing/': '2026-12-18',
+}
+# Localized Facebook destinations and explanatory copy changed on these pages.
+LOCALE_DATES = {
+    (code, suffix): '2026-12-21'
+    for code in ('zh-HK', 'en', 'ko') for suffix in ('', 'about/')
+}
+
 def page_metadata(page, *, url, title, description, language, same_as, about=False):
     """Replace metadata when a homepage shell is reused for an about page."""
     page = re.sub(r'<!-- page metadata -->.*?<!-- /page metadata -->\n?', '', page, flags=re.S)
@@ -60,10 +73,11 @@ def write_discovery(root, paths, languages):
     ET.register_namespace('', ns)
     ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element(f'{{{ns}}}urlset')
-    for suffix in ('', 'about/', 'qr-booking/', 'pricing/'):
+    for suffix, shared_date in CONTENT_DATES.items():
         for code, path in paths.items():
             entry = ET.SubElement(sitemap, f'{{{ns}}}url')
             ET.SubElement(entry, f'{{{ns}}}loc').text = BASE + path + suffix
+            ET.SubElement(entry, f'{{{ns}}}lastmod').text = max(shared_date, LOCALE_DATES.get((code, suffix), ''))
             for alt, alt_path in paths.items():
                 ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=languages[alt]['lang'], href=BASE + alt_path + suffix)
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang='x-default', href=BASE + suffix)

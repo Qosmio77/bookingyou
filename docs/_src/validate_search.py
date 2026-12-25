@@ -8,6 +8,7 @@ fetch remote pages, submit URLs or test search engine indexing.
 """
 import argparse
 from collections import Counter, defaultdict
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -48,6 +49,7 @@ class Audit:
         self.docs = docs.resolve()
         self.errors = []
         self.clusters = {}
+        self.modified = {}
         self.anchors = {}
         self.links = defaultdict(set)
         self.texts = {"title": {}, "description": {}}
@@ -80,6 +82,18 @@ class Audit:
                 self.error("/sitemap.xml", f"invalid or duplicate loc {url!r}")
                 continue
             self.clusters[url] = self.alternates(url, entry.findall(XHTML + "link"), "sitemap")
+            dates = entry.findall(SM + "lastmod")
+            if url in LEGAL and not dates:
+                continue
+            try:
+                if len(dates) != 1:
+                    raise ValueError
+                value = dates[0].text or ""
+                if date.fromisoformat(value).isoformat() != value:
+                    raise ValueError
+                self.modified[url] = value
+            except ValueError:
+                self.error(url, "expected exactly one sitemap lastmod date (YYYY-MM-DD)")
         if HOME not in self.clusters:
             self.error("/sitemap.xml", "missing canonical homepage")
         for url, group in self.clusters.items():
@@ -169,6 +183,8 @@ class Audit:
                         self.link(url, url, value)
                 if types & PAGE_TYPES:
                     found = True
+                    if "dateModified" in item and item["dateModified"] != self.modified.get(url):
+                        self.error(url, "JSON-LD dateModified differs from sitemap lastmod")
                     if item.get("url") != url or item.get("inLanguage") != language:
                         self.error(url, f"JSON-LD {kind} must use canonical url and inLanguage={language!r}")
                 if "FAQPage" in types and item.get("inLanguage", language) != language:

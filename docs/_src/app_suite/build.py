@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1]
 BASE = 'https://bookingyou.app'
 ASSETS = '/apps/assets'
+EDITORIAL_DATE = '2026-12-18'  # Last shared product content change, independent of rebuilds.
 
 PARENT_PAGES = {
     '': ('應用系列', 'zh-HK'), 'en': ('Our apps', 'en'), 'zh-cn': ('应用系列', 'zh-CN'),
@@ -281,6 +282,7 @@ def extend_sitemap():
     for page in PAGES.values():
         entry = ET.SubElement(root, f'{{{sm}}}url')
         ET.SubElement(entry, f'{{{sm}}}loc').text = BASE + page
+        ET.SubElement(entry, f'{{{sm}}}lastmod').text = EDITORIAL_DATE
         for code, route in {**PAGES, 'x-default': PAGES['zh-HK']}.items():
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=code, href=BASE + route)
     ET.indent(tree, space='  ')
