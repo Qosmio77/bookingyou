@@ -386,6 +386,7 @@
     S.slots = null; S.slot = null; if (!keepError) S.error = null; render();
     var tz = tzOf(), dateKey = S.date, svc = S.svc, duration = S.duration, party = S.party;
     var request = ++S.slotRequest;
+    var previous = addDays(dateKey, -1);
     var buffer = Math.max(0, svc.buffer_minutes || 0) * 60000;
     var from = zonedToUtc(dateKey, '00:00', tz), to = zonedToUtc(addDays(dateKey, 1), '00:00', tz);
     var q = encodeURIComponent(shopId);
@@ -393,11 +394,21 @@
       // 重疊，唔係包含：跨午夜嘅單都要計。
       rest('busy_slots?business_id=eq.' + q + '&start_time=lt.' + encodeURIComponent(new Date(to.getTime() + buffer).toISOString()) + '&end_time=gt.' +
         encodeURIComponent(new Date(from.getTime() - buffer).toISOString()) + '&select=start_time,end_time,service_id,party_size'),
-      rest('reserved_slot_times?business_id=eq.' + q + '&slot_date=eq.' + dateKey + '&select=start_time,end_time')
+      rest('reserved_slot_times?business_id=eq.' + q + '&slot_date=in.(' + previous + ',' + dateKey + ')&select=slot_date,start_time,end_time')
     ]).then(function (r) {
       if (request !== S.slotRequest || S.date !== dateKey || S.svc !== svc || S.duration !== duration || S.party !== party) return;
       var busy = r[0].map(function (b) { return { s: Date.parse(b.start_time), e: Date.parse(b.end_time), svc: b.service_id, people: b.party_size || 1 }; });
-      var reserved = r[1].map(function (x) { return { s: String(x.start_time).slice(0, 5), e: String(x.end_time).slice(0, 5) }; });
+      // 同資料庫一樣，結束時間早過或等於開始時間代表跨日。只保留揀選當日嘅部分。
+      var reserved = [];
+      r[1].forEach(function (x) {
+        var start = x.start_time.replace(/^(\d{2}:\d{2}):00(?:\.0+)?$/, '$1');
+        var end = x.end_time.replace(/^(\d{2}:\d{2}):00(?:\.0+)?$/, '$1');
+        if (x.slot_date === dateKey) {
+          reserved.push({ s: start, e: end <= start ? '24:00' : end });
+        } else if (x.slot_date === previous && end <= start && end > '00:00') {
+          reserved.push({ s: '00:00', e: end });
+        }
+      });
       var step = svc.custom_duration ? (svc.slot_step_minutes || 15) : duration;
       var now = Date.now(), dow = weekdayOf(dateKey), out = [];
       if (!(duration > 0) || !(step > 0)) { S.slots = []; return render(); }
