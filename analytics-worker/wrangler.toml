@@ -1,0 +1,15 @@
+name = "bookingyou-web-events"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+routes = [{pattern = "https://bookingyou.app/_by/event", zone_name = "bookingyou.app"}]
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bookingyou-web-events"
+database_id = "f0c9a976-e4df-4d8d-b865-c15628ecb7a2"
+migrations_dir = "migrations"

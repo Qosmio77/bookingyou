@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 
 from PIL import Image
 
+from landing.analytics import inject_analytics
 from app_suite.metadata import OG_LOCALES, page_data
 from app_suite.content import COPY, FAQ, FRAMES, INDUSTRIES, LANGUAGES, LEGAL, MODULES, PAGES, PLANS, PLATFORMS
 
@@ -294,7 +295,7 @@ def build():
     for locale, route in PAGES.items():
         folder = DOCS / route.strip('/')
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'index.html').write_text(localized_page(locale), encoding='utf-8')
+        (folder / 'index.html').write_text(inject_analytics(localized_page(locale)), encoding='utf-8')
     link_homepages()
     extend_sitemap()
     print(f'Built BookingYou app series in {len(PAGES)} languages.')
