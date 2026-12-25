@@ -9,7 +9,7 @@ from booking_guide.copy import COPY as QR
 from industry_guides.scope import COPY as SCOPE, INDUSTRY_IDS
 from landing.analytics import inject_analytics
 from landing.localization import LOCALES
-from seo import BASE
+from seo import BASE, content_date
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1]
@@ -32,7 +32,7 @@ def metadata(code, title, description):
     url = root + 'pricing/'
     graph = [
         {'@type': 'WebPage', '@id': url+'#webpage', 'url': url, 'name': title,
-         'inLanguage': locale['language'], 'description': description, 'dateModified': REVIEW,
+         'inLanguage': locale['language'], 'description': description, 'dateModified': content_date(locale['source'], 'pricing/'),
          'isPartOf': {'@id': BASE+'#website'}, 'mainEntity': {'@id': BASE+'#app'},
          'publisher': {'@id': BASE+'#organization'}, 'breadcrumb': {'@id': url+'#breadcrumb'},
          'relatedLink': [root+'industries/', root+'qr-booking/']},
@@ -64,20 +64,21 @@ def pricing(code, stylesheet):
     if code in {'zh','zh-CN','ko','ja'}:
         heading = heading.replace('BookingYou ', '<span class="wordmark">BookingYou</span> ', 1)
     cost = '0円' if code == 'ja' else 'US$0'
-    graph = metadata(code, COPY[code]['heading'], COPY[code]['summary'])
+    description = COPY[code].get('description', COPY[code]['summary'])
+    graph = metadata(code, COPY[code]['heading'], description)
     return inject_analytics(f'''<!doctype html>
 <html lang="{loc['language']}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{c['heading']}</title><meta name="description" content="{c['summary']}">
+<title>{c['heading']}</title><meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">
 {alt}<link rel="alternate" hreflang="x-default" href="{BASE}pricing/">
 <link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/{stylesheet}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BookingYou">
 <meta property="og:url" content="{url}"><meta property="og:locale" content="{loc['og']}">
-<meta property="og:title" content="{c['heading']}"><meta property="og:description" content="{c['summary']}">
+<meta property="og:title" content="{c['heading']}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{BASE}apps/assets/bookingyou-icon.png"><meta property="og:image:alt" content="BookingYou">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{c['heading']}">
-<meta name="twitter:description" content="{c['summary']}"><meta name="twitter:image" content="{BASE}apps/assets/bookingyou-icon.png">
+<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{BASE}apps/assets/bookingyou-icon.png">
 <script type="application/ld+json">{graph}</script></head><body>
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 <header><div class="wrap bar"><a class="brand" href="{home}"><img src="/assets/logo.png" width="40" height="38" alt="">Booking<em>You</em></a>

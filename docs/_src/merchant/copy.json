@@ -87,6 +87,7 @@
   },
   "en": {
     "heading": "BookingYou pricing for small businesses",
+    "description": "BookingYou’s core booking tools cost US$0 a month with 0% commission. Confirm requests in the app and collect payments directly from customers.",
     "summary": "BookingYou’s core appointment tools cost US$0 per month with 0% booking commission. Customers can request a time by link or QR code. You confirm web requests in the app and take payment directly.",
     "badge": "Core",
     "monthly": "Monthly fee",
@@ -216,6 +217,7 @@
   },
   "ms": {
     "heading": "Harga sistem tempahan BookingYou",
+    "description": "Fungsi asas BookingYou percuma dengan komisen 0%. Pelanggan memohon slot melalui pautan atau kod QR. Sahkan tempahan dan terima bayaran terus.",
     "summary": "Fungsi asas BookingYou berharga US$0 sebulan dengan komisen tempahan 0%. Pelanggan memohon slot melalui pautan atau kod QR. Anda mengesahkan tempahan web dalam aplikasi dan menerima bayaran terus.",
     "badge": "Asas",
     "monthly": "Yuran bulanan",
@@ -259,6 +261,7 @@
   },
   "th": {
     "heading": "ราคาของระบบจอง BookingYou",
+    "description": "BookingYou ให้ใช้ฟีเจอร์จองคิวพื้นฐานฟรี ค่าคอมมิชชัน 0% ลูกค้าขอจองผ่านลิงก์หรือ QR Code ร้านยืนยันในแอปและรับเงินจากลูกค้าโดยตรง",
     "summary": "ฟังก์ชันพื้นฐานของ BookingYou มีค่าบริการรายเดือน 0 ดอลลาร์สหรัฐและค่าคอมมิชชันการจอง 0% ลูกค้าส่งคำขอผ่านลิงก์หรือคิวอาร์โค้ด ร้านยืนยันการจองผ่านเว็บในแอปและรับเงินจากลูกค้าโดยตรง",
     "badge": "พื้นฐาน",
     "monthly": "ค่าบริการรายเดือน",
@@ -302,6 +305,7 @@
   },
   "vi": {
     "heading": "Bảng giá hệ thống đặt lịch BookingYou",
+    "description": "BookingYou miễn phí các tính năng đặt lịch cơ bản, hoa hồng 0%. Khách đặt qua liên kết hoặc mã QR. Bạn xác nhận trên ứng dụng và thu tiền trực tiếp.",
     "summary": "Các tính năng cơ bản của BookingYou có phí hằng tháng là 0 USD và hoa hồng đặt lịch 0%. Khách gửi yêu cầu qua liên kết hoặc mã QR. Bạn xác nhận yêu cầu từ web trong ứng dụng và nhận tiền trực tiếp từ khách.",
     "badge": "Cơ bản",
     "monthly": "Phí hằng tháng",

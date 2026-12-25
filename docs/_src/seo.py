@@ -20,6 +20,17 @@ LOCALE_DATES = {
     for code in ('zh-HK', 'en', 'ko') for suffix in ('', 'about/')
 }
 
+# Search descriptions and structured data were revised for these eight pages.
+LOCALE_DATES.update({
+    (code, suffix): '2026-12-25'
+    for code in ('en', 'ms', 'th', 'vi') for suffix in ('qr-booking/', 'pricing/')
+})
+
+
+def content_date(code, suffix):
+    return max(CONTENT_DATES[suffix], LOCALE_DATES.get((code, suffix), ''))
+
+
 def page_metadata(page, *, url, title, description, language, same_as, about=False):
     """Replace metadata when a homepage shell is reused for an about page."""
     page = re.sub(r'<!-- page metadata -->.*?<!-- /page metadata -->\n?', '', page, flags=re.S)
@@ -73,11 +84,11 @@ def write_discovery(root, paths, languages):
     ET.register_namespace('', ns)
     ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element(f'{{{ns}}}urlset')
-    for suffix, shared_date in CONTENT_DATES.items():
+    for suffix in CONTENT_DATES:
         for code, path in paths.items():
             entry = ET.SubElement(sitemap, f'{{{ns}}}url')
             ET.SubElement(entry, f'{{{ns}}}loc').text = BASE + path + suffix
-            ET.SubElement(entry, f'{{{ns}}}lastmod').text = max(shared_date, LOCALE_DATES.get((code, suffix), ''))
+            ET.SubElement(entry, f'{{{ns}}}lastmod').text = content_date(code, suffix)
             for alt, alt_path in paths.items():
                 ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang=languages[alt]['lang'], href=BASE + alt_path + suffix)
             ET.SubElement(entry, f'{{{xhtml}}}link', rel='alternate', hreflang='x-default', href=BASE + suffix)

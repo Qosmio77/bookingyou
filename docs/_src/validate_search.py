@@ -229,7 +229,10 @@ class Audit:
             if len(values) != 1 or not clean(values[0]):
                 self.error(url, f"missing, empty or repeated {key}")
             else:
-                original = self.texts[key].setdefault(clean(values[0]).casefold(), url)
+                text = clean(values[0])
+                if key == "description" and not 25 <= len(text) <= 160:
+                    self.error(url, f"meta description has {len(text)} characters, expected 25–160")
+                original = self.texts[key].setdefault(text.casefold(), url)
                 if original != url:
                     self.error(url, f"duplicate {key} shared with {original}")
         # Decorative images must have explicit alt="", meaningful images

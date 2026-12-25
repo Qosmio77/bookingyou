@@ -14,6 +14,7 @@ class Guide(NamedTuple):
     uses: tuple[str, str, str]
     questions: tuple[tuple[str, str], ...]
     next_links: tuple[str, str, str, str]
+    description: str = ""  # Short preview when the on-page introduction is longer.
 
 
 COPY = {
@@ -44,7 +45,8 @@ COPY = {
         (('Why can customers scan the code but not select a time?', 'Check whether web booking is paused or your shop only accepts in-app bookings. Then check the service duration, opening hours, days off and remaining capacity.'),
          ('Can I print a link from a customer’s confirmation?', 'Print the public shop link from your merchant account. Customers should keep their personal booking links private because those links allow them to view or cancel a specific booking.'),
          ('How much does QR booking cost?', 'The booking page and QR card are included in BookingYou’s free core features. Customers pay your shop directly and BookingYou charges no booking commission.')),
-        ('See the customer journey','Explore industry guides','Check core pricing','Get BookingYou')),
+        ('See the customer journey','Explore industry guides','Check core pricing','Get BookingYou'),
+        description='Create a BookingYou card with a QR code. Enable web booking so customers can scan to request a time without an app. You confirm each appointment.'),
     'ja': Guide(
         'QRコード予約の始め方', 'お店の予約用QRコードを作るには？',
         'BookingYouで予約用QRカードを作成し、店頭に置けます。ウェブ予約を有効にすると、お客様はアプリ不要でメニューと日時を選んで申し込めます。お店が承認すると予約が確定します。',
@@ -100,7 +102,8 @@ COPY = {
         (('Mengapa pelanggan tidak boleh memilih masa selepas mengimbas?', 'Semak sama ada tempahan web dijeda atau kedai hanya menerima tempahan melalui aplikasi. Semak juga tempoh servis, waktu operasi, hari tutup dan baki tempat.'),
          ('Bolehkah saya mencetak pautan pengesahan pelanggan?', 'Cetak pautan awam kedai sahaja. Pelanggan perlu menyimpan pautan peribadi mereka kerana pautan itu boleh digunakan untuk melihat atau membatalkan tempahan tersebut.'),
          ('Berapakah kos tempahan QR?', 'Halaman tempahan dan kad QR termasuk dalam ciri asas percuma BookingYou. Pelanggan membayar terus kepada kedai tanpa komisen tempahan.')),
-        ('Langkah tempahan pelanggan','Panduan mengikut industri','Harga pelan asas','Muat turun BookingYou')),
+        ('Langkah tempahan pelanggan','Panduan mengikut industri','Harga pelan asas','Muat turun BookingYou'),
+        description='Buat kad QR dengan BookingYou. Aktifkan tempahan web supaya pelanggan boleh mengimbas kod dan memohon slot tanpa aplikasi. Kedai mengesahkan tempahan.'),
     'th': Guide(
         'คู่มือจองด้วย QR Code', 'วิธีทำ QR Code สำหรับจองคิวที่ร้าน',
         'สร้างการ์ดจองคิวใน BookingYou แล้ววางไว้ที่เคาน์เตอร์ เมื่อเปิดรับจองผ่านเว็บ ลูกค้าจะสแกน เลือกบริการ และขอจองเวลาได้โดยไม่ต้องติดตั้งแอป การจองผ่านเว็บจะสมบูรณ์เมื่อร้านยืนยัน',
@@ -114,7 +117,8 @@ COPY = {
         (('ทำไมสแกนได้แต่เลือกเวลาไม่ได้', 'ตรวจสอบว่าร้านหยุดรับจองผ่านเว็บชั่วคราวหรือรับจองผ่านแอปเท่านั้น จากนั้นเช็กระยะเวลาบริการ เวลาเปิดร้าน วันหยุด และจำนวนที่ว่าง'),
          ('พิมพ์ลิงก์ยืนยันที่ลูกค้าได้รับได้ไหม', 'ใช้เฉพาะลิงก์จองสาธารณะของร้าน ลิงก์ที่ลูกค้าได้รับหลังส่งคำขอใช้ดูหรือยกเลิกการจองนั้นได้ จึงควรให้ลูกค้าเก็บไว้เป็นส่วนตัว'),
          ('จองด้วย QR Code มีค่าใช้จ่ายเท่าไร', 'หน้าจองและการ์ด QR อยู่ในฟีเจอร์พื้นฐานฟรีของ BookingYou ลูกค้าจ่ายเงินให้ร้านโดยตรงและไม่มีค่าคอมมิชชันการจอง')),
-        ('วิธีจองสำหรับลูกค้า','คู่มือตามประเภทธุรกิจ','ราคาแพ็กเกจพื้นฐาน','ดาวน์โหลด BookingYou')),
+        ('วิธีจองสำหรับลูกค้า','คู่มือตามประเภทธุรกิจ','ราคาแพ็กเกจพื้นฐาน','ดาวน์โหลด BookingYou'),
+        description='สร้างการ์ด QR Code ด้วย BookingYou แล้วเปิดรับจองผ่านเว็บ ลูกค้าสแกนเพื่อเลือกบริการและเวลาได้โดยไม่ต้องลงแอป การจองจะสมบูรณ์เมื่อร้านยืนยัน'),
     'vi': Guide(
         'Hướng dẫn đặt lịch bằng QR', 'Cách tạo mã QR đặt lịch cho cửa hàng',
         'Dùng BookingYou để tạo thẻ đặt lịch cho quầy tiếp khách. Khi bạn bật đặt lịch qua web, khách có thể quét mã, chọn dịch vụ và gửi yêu cầu mà không cần cài ứng dụng. Lịch chỉ được chốt sau khi cửa hàng xác nhận.',
@@ -128,5 +132,6 @@ COPY = {
         (('Vì sao khách quét được mã nhưng không chọn được giờ?', 'Kiểm tra xem cửa hàng có tạm dừng đặt lịch qua web hay chỉ nhận lịch trong ứng dụng. Sau đó xem thời lượng dịch vụ, giờ mở cửa, ngày nghỉ và số chỗ còn lại.'),
          ('Có thể in liên kết xác nhận của khách không?', 'Chỉ in đường dẫn đặt lịch công khai của cửa hàng. Khách nên giữ riêng liên kết nhận được sau khi gửi yêu cầu vì liên kết đó cho phép xem hoặc hủy lịch cụ thể.'),
          ('Đặt lịch bằng QR có mất phí không?', 'Trang đặt lịch và thẻ QR thuộc nhóm tính năng cơ bản miễn phí của BookingYou. Khách thanh toán trực tiếp cho cửa hàng và BookingYou không thu hoa hồng đặt lịch.')),
-        ('Các bước đặt lịch của khách','Hướng dẫn theo ngành','Giá gói cơ bản','Tải BookingYou')),
+        ('Các bước đặt lịch của khách','Hướng dẫn theo ngành','Giá gói cơ bản','Tải BookingYou'),
+        description='Tạo thẻ QR với BookingYou và bật đặt lịch qua web. Khách quét mã, chọn dịch vụ và giờ hẹn mà không cần cài ứng dụng. Cửa hàng xác nhận lịch hẹn.'),
 }

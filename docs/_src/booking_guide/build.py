@@ -20,6 +20,7 @@ PATH = 'qr-booking/'
 
 def guide(code, css):
     lang, c, ui = LOCALES[code], COPY[code], UI[code]
+    description = c.description or c.summary
     home = '/' + lang['path']
     url = BASE + lang['path'] + PATH
     title = c.title + ' | BookingYou'
@@ -39,7 +40,7 @@ def guide(code, css):
     )
     schema = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
-         'description': c.summary, 'inLanguage': lang['language'], 'about': {'@id': BASE + '#app'},
+         'description': description, 'inLanguage': lang['language'], 'about': {'@id': BASE + '#app'},
          'isPartOf': {'@id': BASE + '#website'}, 'publisher': {'@id': BASE + '#organization'},
          'breadcrumb': {'@id': url + '#breadcrumb'}, 'hasPart': {'@id': url + '#faq'},
          'primaryImageOfPage': {'@type': 'ImageObject', 'contentUrl': BASE + screenshot,
@@ -68,12 +69,12 @@ def guide(code, css):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(c.summary)}">
+<meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">{links}
 <link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/{css}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BookingYou">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(c.summary)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:locale" content="{lang['og']}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}{screenshot}"><meta property="og:image:alt" content="{esc(c.caption)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{screenshot}">
